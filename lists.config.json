@@ -1,17 +1,220 @@
 {
-  "$comment": "把 Google Maps 清單的分享連結貼進 url。name 會成為網站上的清單名稱。slug 用於網址。",
   "lists": [
     {
-      "slug": "kaohsiung",
-      "name": "高雄",
-      "url": "",
-      "description": "港都散步與吃食"
+      "slug": "購物・生活",
+      "name": "購物・生活",
+      "url": "https://www.google.com/maps/placelists/list/qWo_tMA0HOc0aBSX1g3YcCtxSD29rA",
+      "description": ""
     },
     {
-      "slug": "taipei-coffee",
-      "name": "台北咖啡",
+      "slug": "Savedplaces",
+      "name": "Saved places",
+      "url": "https://www.google.com/maps/placelists/list/bdPTtjNm4QxRHkfxLb2R7ljLp-Bivw",
+      "description": ""
+    },
+    {
+      "slug": "住宿",
+      "name": "住宿",
+      "url": "https://www.google.com/maps/placelists/list/JO-_HahcwPa8r200pczzmA",
+      "description": ""
+    },
+    {
+      "slug": "咖啡店",
+      "name": "咖啡店",
+      "url": "https://www.google.com/maps/placelists/list/6XoIVJwTlLuDDwluQdBc18tRu43BAA",
+      "description": ""
+    },
+    {
+      "slug": "甜點・烘焙",
+      "name": "甜點・烘焙",
+      "url": "https://www.google.com/maps/placelists/list/UC_YGUK8MiBdCxIDkh3bvqUmHUQH-w",
+      "description": ""
+    },
+    {
+      "slug": "飲品店",
+      "name": "飲品店",
+      "url": "https://www.google.com/maps/placelists/list/WgmnmDKPH05OqiM0zsOBWQ",
+      "description": ""
+    },
+    {
+      "slug": "景點・古蹟",
+      "name": "景點・古蹟",
+      "url": "https://www.google.com/maps/placelists/list/Z7bV06sV0wRzMxUQ1OLCKA",
+      "description": ""
+    },
+    {
+      "slug": "中式・台菜",
+      "name": "中式・台菜",
+      "url": "https://www.google.com/maps/placelists/list/qbGcx8uLqJRixK8duC82pw",
+      "description": ""
+    },
+    {
+      "slug": "異國料理",
+      "name": "異國料理",
+      "url": "https://www.google.com/maps/placelists/list/4uA3Yth5xmP3GgxX8cCHPA",
+      "description": ""
+    },
+    {
+      "slug": "麵食・餃子",
+      "name": "麵食・餃子",
+      "url": "https://www.google.com/maps/placelists/list/oZQ8C9SvGFE4oFbunJkwtg",
+      "description": ""
+    },
+    {
+      "slug": "早午餐・早餐",
+      "name": "早午餐・早餐",
+      "url": "https://www.google.com/maps/placelists/list/yoEVN0pXZRHfa4EIs6iUWrFFRFtssw",
+      "description": ""
+    },
+    {
+      "slug": "綜合餐廳",
+      "name": "綜合餐廳",
+      "url": "https://www.google.com/maps/placelists/list/4mZ-GbN-hg2_OrHSWMrt8LElfGKyjg",
+      "description": ""
+    },
+    {
+      "slug": "酒吧・餐酒",
+      "name": "酒吧・餐酒",
+      "url": "https://www.google.com/maps/placelists/list/MVQvDYcDDOdIwS-_6qlwqg",
+      "description": ""
+    },
+    {
+      "slug": "待探索",
+      "name": "待探索",
+      "url": "https://www.google.com/maps/placelists/list/jXbM9z-Gb46kP-nl9ceTgw",
+      "description": ""
+    },
+    {
+      "slug": "日式料理",
+      "name": "日式料理",
+      "url": "https://www.google.com/maps/placelists/list/uPYNzqlng9v8F4EHj3y0mw",
+      "description": ""
+    },
+    {
+      "slug": "小吃・夜市",
+      "name": "小吃・夜市",
+      "url": "https://www.google.com/maps/placelists/list/LriVQV3EnR5r29rwnhvcQA",
+      "description": ""
+    },
+    {
+      "slug": "火鍋・燒肉",
+      "name": "火鍋・燒肉",
+      "url": "https://www.google.com/maps/placelists/list/5Y7UtTOJntsg9EgX_3NsvA",
+      "description": ""
+    },
+    {
+      "slug": "鐵板燒・排餐",
+      "name": "鐵板燒・排餐",
+      "url": "https://www.google.com/maps/placelists/list/xk8Hfn7gdoqzYz_HmttkDw",
+      "description": ""
+    },
+    {
+      "slug": "漢堡・美式",
+      "name": "漢堡・美式",
+      "url": "https://www.google.com/maps/placelists/list/G6guHZzup8eFVXXy7R-_QQ",
+      "description": ""
+    },
+    {
+      "slug": "戶外・自然",
+      "name": "戶外・自然",
+      "url": "https://www.google.com/maps/placelists/list/GfhamboB_XssphfLMv5Y575XJiAtJQ",
+      "description": ""
+    },
+    {
+      "slug": "義式・西餐",
+      "name": "義式・西餐",
+      "url": "https://www.google.com/maps/placelists/list/DYo6C4YWKVc8JwcjkFxxqg",
+      "description": ""
+    },
+    {
+      "slug": "港式料理",
+      "name": "港式料理",
+      "url": "https://www.google.com/maps/placelists/list/vcPuCBjkzsarKWbueR_RiA",
+      "description": ""
+    },
+    {
+      "slug": "想去的地點",
+      "name": "想去的地點",
+      "url": "https://www.google.com/maps/placelists/list/jGDasecoF0izkfSLTi3-WPZc6UVdmQ",
+      "description": ""
+    },
+    {
+      "slug": "皮克敏明信片地點",
+      "name": "皮克敏明信片地點",
+      "url": "https://www.google.com/maps/placelists/list/DeVHl5EEQJyWJFZiaxhHcQ",
+      "description": ""
+    },
+    {
+      "slug": "皮可敏美片菇",
+      "name": "皮可敏美片菇",
+      "url": "https://www.google.com/maps/placelists/list/fMvRrYSiTDSSHdpvJZPcHg",
+      "description": ""
+    },
+    {
+      "slug": "皮克敏明信片清單(掃描)",
+      "name": "皮克敏明信片清單(掃描)",
+      "url": "https://www.google.com/maps/placelists/list/WTZDrODdQG6Y5pyvf3Pmig",
+      "description": ""
+    },
+    {
+      "slug": "旅遊計畫",
+      "name": "旅遊計畫",
+      "url": "https://www.google.com/maps/placelists/list/RIqoZXUlA1ad_emcoZo-l3OgIWjVMA",
+      "description": ""
+    },
+    {
+      "slug": "喜愛的地點",
+      "name": "喜愛的地點",
+      "url": "https://www.google.com/maps/placelists/list/C6Dz7U08L2eevQ_-WdnJhLu-vRe1mg",
+      "description": ""
+    },
+    {
+      "slug": "已加星號的地點",
+      "name": "已加星號的地點",
       "url": "",
-      "description": "有插座的安靜角落"
+      "description": ""
+    },
+    {
+      "slug": "台灣朝聖地圖",
+      "name": "台灣朝聖地圖",
+      "url": "https://www.google.com/maps/placelists/list/W2rEGl7dxei_U_OSFbV9uTi_usviig",
+      "description": ""
+    },
+    {
+      "slug": "東京好熱-全區地圖",
+      "name": "東京好熱-全區地圖",
+      "url": "https://www.google.com/maps/placelists/list/sC7nFL9NRLOGue5m2UU3HQ",
+      "description": ""
+    },
+    {
+      "slug": "台中",
+      "name": "台中",
+      "url": "https://www.google.com/maps/placelists/list/o6vY2O9D-81rgFl2A6AE248oWa_tEg",
+      "description": ""
+    },
+    {
+      "slug": "颱風就獨立-花蓮",
+      "name": "颱風就獨立-花蓮",
+      "url": "https://www.google.com/maps/placelists/list/QMZk-XfjDHvrKbP_kdl19JKwPi34qQ",
+      "description": ""
+    },
+    {
+      "slug": "皮克敏純點",
+      "name": "皮克敏純點",
+      "url": "https://www.google.com/maps/placelists/list/GW9xcdh8RAW-ySI3aQtk3w",
+      "description": ""
+    },
+    {
+      "slug": "臺南人推薦的地方",
+      "name": "臺南人推薦的地方",
+      "url": "https://www.google.com/maps/placelists/list/KifocWBguUnRzABaAPy8o5BEBt8_pw",
+      "description": ""
+    },
+    {
+      "slug": "野豬加九五-臺東",
+      "name": "野豬加九五-臺東",
+      "url": "https://www.google.com/maps/placelists/list/dGwstBpGvMSN8-PWNtQz2taIg-siFA",
+      "description": ""
     }
   ]
 }

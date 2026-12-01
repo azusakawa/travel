@@ -59,6 +59,65 @@ const groupOfList = (listName) => {
   return '其他';
 };
 
+// 清單名稱 → 預設地點類別（Google 清單列不一定帶類型，用清單本身補）
+const LIST_CATEGORY_RULES = [
+  [/(咖啡)/, '咖啡廳'],
+  [/(甜點|烘焙)/, '甜點店'],
+  [/(飲品|飲料|茶)/, '飲料店'],
+  [/(中式|台菜)/, '中式料理'],
+  [/(異國)/, '異國料理'],
+  [/(麵食|餃子)/, '麵食'],
+  [/(早午餐|早餐)/, '早午餐'],
+  [/(綜合餐廳)/, '餐廳'],
+  [/(酒吧|餐酒)/, '酒吧'],
+  [/(日式)/, '日式料理'],
+  [/(小吃|夜市)/, '小吃'],
+  [/(火鍋|燒肉)/, '火鍋燒肉'],
+  [/(鐵板燒|排餐)/, '鐵板燒'],
+  [/(漢堡|美式)/, '漢堡'],
+  [/(義式|西餐)/, '義式料理'],
+  [/(港式)/, '港式料理'],
+  [/(朝聖|宮廟)/, '宮廟'],
+  [/(皮克敏|皮可敏)/, '遊戲景點'],
+  [/(景點|古蹟|戶外|自然)/, '景點'],
+  [/(住宿|旅宿)/, '住宿'],
+  [/(購物|生活)/, '購物'],
+];
+
+// 同一種地點常有兩種寫法（Google 類型 vs 清單預設），收斂成一個顯示名稱
+const CATEGORY_CANON = {
+  咖啡店: '咖啡廳',
+  甜點店: '甜點',
+  冰品飲料店: '飲料店',
+  早午餐餐廳: '早午餐',
+  台灣餐廳: '台菜',
+  中式料理: '台菜・中式',
+  麵食: '麵食・餃子',
+  小吃: '小吃・夜市',
+};
+
+// 由最終的「地點類別」決定大類，避免城市清單（花蓮、東京…）全掉進「其他」
+const CATEGORY_GROUP_RULES = [
+  [/(景點|宮廟|寺|廟|教堂|公園|博物|美術|步道|山|海|島|湖|觀光|遊戲|遺址|觀景|溫泉|車站|夜市)/, '景點'],
+  [/(餐廳|料理|咖啡|甜點|麵|餃|小吃|酒吧|餐酒|火鍋|燒肉|早午餐|早餐|漢堡|飲料|冰|食堂|美食|烘焙|台菜|港式|日式|義式|異國)/, '美食'],
+  [/(住宿|飯店|旅館|民宿|青旅|露營|酒店)/, '住宿'],
+  [/(購物|商店|百貨|市場|書店|超市|商場|選物)/, '購物'],
+];
+
+const groupOfCategory = (category) => {
+  for (const [re, group] of CATEGORY_GROUP_RULES) if (re.test(category)) return group;
+  return null;
+};
+
+const categoryOfList = (listName) => {
+  for (const [re, category] of LIST_CATEGORY_RULES) {
+    if (re.test(listName)) return category;
+  }
+  return /(台中|臺中|台北|臺北|台南|臺南|高雄|花蓮|台東|臺東|東京|京都|大阪)/.test(listName)
+    ? '景點'
+    : '其他';
+};
+
 const dedupeKey = (p) =>
   `${p.list}|${p.placeId ? `pid:${p.placeId}` : p.name.trim().toLowerCase()}`;
 
@@ -100,18 +159,21 @@ async function main() {
       const haystack = `${rawPlace.name ?? ''} ${rawPlace.address ?? ''} ${rawPlace.rawText ?? ''}`.toLowerCase();
       const hitOn = (text) => keywordMap.find((m) => text.toLowerCase().includes(m.keyword.toLowerCase()));
 
-      // 優先序：手動覆寫 > Google 地點頁的官方類別 > 關鍵字猜測
-      let category = override?.category ?? rawPlace.category ?? null;
+      // 優先序：手動覆寫 > 清單列上像 Google 類型的字串 > 清單名稱對應的預設類別
+      const listCategory = categoryOfList(list.name);
+      let category = override?.category ?? null;
       let categoryGroup = override?.categoryGroup ?? null;
 
-      if (!category) {
-        const hit = hitOn(haystack);
-        category = hit?.category ?? '未分類';
-        categoryGroup ??= hit?.categoryGroup ?? null;
-      } else if (!categoryGroup) {
-        const hit = hitOn(category) ?? hitOn(haystack);
-        categoryGroup = hit?.categoryGroup ?? null;
-      }
+      if (!category && rawPlace.category && hitOn(rawPlace.category)) category = rawPlace.category;
+      if (!category) category = listCategory;
+      category = CATEGORY_CANON[category] ?? category;
+
+      // 清單列的最後一行有時是使用者自己的註記（例如「服務台旁」），不是地點類型
+      const rawNote = (rawPlace.note ?? '').trim();
+      const scrapedNote = rawNote && rawNote !== category && !hitOn(rawNote) ? rawNote : '';
+
+      if (!categoryGroup) categoryGroup = groupOfCategory(category);
+      if (!categoryGroup) categoryGroup = hitOn(category)?.categoryGroup ?? null;
       if (!categoryGroup || !GROUPS.has(categoryGroup)) categoryGroup = groupOfList(list.name);
       if (!GROUPS.has(categoryGroup)) categoryGroup = '其他';
 
@@ -134,7 +196,7 @@ async function main() {
         lat: rawPlace.lat ?? null,
         lng: rawPlace.lng ?? null,
         mapsUrl,
-        notes: override?.notes ?? previous?.notes ?? '',
+        notes: override?.notes || previous?.notes || scrapedNote,
         rating: override?.rating ?? rawPlace.rating ?? previous?.rating ?? null,
         photo: override?.photo ?? previous?.photo ?? null,
         savedAt: rawPlace.savedAt ?? previous?.savedAt ?? null,
