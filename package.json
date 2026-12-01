@@ -8,6 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "scrape": "node scripts/scrape.mjs",
+    "scrape:saved": "node scripts/scrape-saved.mjs",
+    "discover": "node scripts/discover.mjs",
     "enrich": "node scripts/enrich.mjs",
     "normalize": "node scripts/normalize.mjs"
   },

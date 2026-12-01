@@ -26,7 +26,7 @@ const g2 = `hsl(${(h+60)%360}, 35%, 45%)`;
         <span class="px-2 py-0.5 border border-[var(--color-line)] rounded">{place.category}</span>
         <span class="px-2 py-0.5 rounded text-white" style={`background:${listColor};`}>{list?.name ?? place.list}</span>
       </div>
-      <p class="text-sm text-[var(--color-muted)] truncate">{place.address}</p>
+      {place.address && <p class="text-sm text-[var(--color-muted)] truncate">{place.address}</p>}
       {place.notes && <p class="text-sm line-clamp-1">{place.notes}</p>}
     </div>
   </a>

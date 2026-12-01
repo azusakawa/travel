@@ -48,3 +48,9 @@ export function countsByGroup() {
   for (const p of places) counts[p.categoryGroup] = (counts[p.categoryGroup] ?? 0) + 1;
   return counts;
 }
+
+export const placeById = new Map(places.map((p) => [p.id, p]));
+export const listById = new Map(lists.map((l) => [l.id, l]));
+export function listForPlace(p: Place): PlaceList | undefined {
+  return lists.find((l) => l.sourceName === p.list || l.name === p.list || l.id === p.list);
+}

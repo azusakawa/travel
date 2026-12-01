@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
-import { places, lists } from '../../lib/data';
+import { places, lists, placeById, listById, listForPlace } from '../../lib/data';
 export function getStaticPaths() {
   return places.map(p => ({ params: { id: p.id } }));
 }
 const { id } = Astro.params;
-const place = places.find(p=>p.id===id);
-const list = lists.find(l=> l.sourceName===place?.list || l.name===place?.list || l.id===place?.list);
+const place = placeById.get(id);
+const list = listForPlace(place);
 const base = import.meta.env.BASE_URL;
-const bbox = place?.lat != null && place?.lng != null ? `${place.lng-0.01},${place.lat-0.01},${place.lng+0.01},${place.lat+0.01}` : null;
-const sameList = places.filter(p=>p.list===place?.list && p.id!==place?.id).slice(0,6);
+const hasCoords = place?.lat != null && place?.lng != null;
+const osmBbox = hasCoords ? `${place.lng-0.01},${place.lat-0.01},${place.lng+0.01},${place.lat+0.01}` : null;
+const gmapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(place?.name ?? '')}&output=embed&hl=zh-TW`;
+const sameList = places.filter(p => p.list === place?.list && p.id !== place?.id).slice(0,6);
 ---
 <BaseLayout title={place?.name ?? '地點'}>
+  <nav class="text-sm text-[var(--color-muted)] mb-4">
+    <a href={base} class="underline">首頁</a> → {list && <a href={`${base}lists/${list.id}`} class="underline">{list.name}</a>} → <span>{place?.name}</span>
+  </nav>
   <article class="max-w-3xl">
     <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">{place?.category}</p>
     <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">{place?.name}</h1>
@@ -20,21 +25,16 @@ const sameList = places.filter(p=>p.list===place?.list && p.id!==place?.id).slic
       {list && <span class="px-2 py-0.5 rounded text-white" style={`background:${list.color};`}>{list.name}</span>}
       {place?.rating != null && <span class="tabular-nums">★ {place.rating}</span>}
     </div>
-    <p class="mt-6 text-[var(--color-muted)]">{place?.address}</p>
+    {place?.address && <p class="mt-6 text-[var(--color-muted)]">{place.address}</p>}
     {place?.notes && <p class="mt-4 leading-relaxed">{place.notes}</p>}
     <p class="mt-4 text-sm text-[var(--color-muted)]">儲存於 {place?.savedAt ?? '—'}</p>
     <a href={place?.mapsUrl} target="_blank" rel="noopener" class="inline-block mt-6 px-5 py-2.5 bg-[var(--color-ink)] text-[var(--color-paper)] rounded-sm">在 Google Maps 開啟</a>
 
     <div class="mt-8 aspect-video w-full border border-[var(--color-line)] rounded-sm overflow-hidden">
-      {bbox ? (
-        <iframe
-          title={`${place.name} 地圖`}
-          src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&marker=${place.lat},${place.lng}`}
-          loading="lazy"
-          class="w-full h-full border-0"
-        ></iframe>
+      {hasCoords ? (
+        <iframe title={`${place.name} 地圖`} src={`https://www.openstreetmap.org/export/embed.html?bbox=${osmBbox}&marker=${place.lat},${place.lng}`} loading="lazy" class="w-full h-full border-0"></iframe>
       ) : (
-        <div class="w-full h-full flex items-center justify-center text-[var(--color-muted)]">無座標資料</div>
+        <iframe title={`${place.name} 地圖`} src={gmapsEmbed} loading="lazy" class="w-full h-full border-0"></iframe>
       )}
     </div>
   </article>

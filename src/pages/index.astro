@@ -1,115 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PlaceCard from '../components/PlaceCard.astro';
-import { places, lists, countsByGroup } from '../lib/data';
+import { places, lists } from '../lib/data';
 const base = import.meta.env.BASE_URL;
-const cities = new Set(
-  places.map((p) => (p.address || '').replace(/^\d+/, '').slice(0, 3)).filter(Boolean),
-).size;
-const groups = ['全部', '景點', '美食', '購物', '住宿', '其他'];
+const compact = places.map(p => ({ id: p.id, name: p.name, category: p.category, list: p.list }));
+const previews = (listId: string) => {
+  const l = lists.find(x=>x.id===listId);
+  return places.filter(p => p.list === l?.sourceName || p.list === l?.name).slice(0,4).map(p=>p.name);
+};
 ---
 <BaseLayout title="我的旅遊地圖">
-  <section class="mb-10">
+  <section class="mb-8">
     <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">TRAVEL JOURNAL</p>
     <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">我的旅遊地圖</h1>
     <p class="mt-3 text-[var(--color-muted)] max-w-xl">把 Google Maps 儲存清單，整理成一本可以分享的旅遊手冊。</p>
     <div class="mt-6 flex gap-8 text-sm">
       <div><div class="font-serif text-2xl tabular-nums">{places.length}</div><div class="text-[var(--color-muted)]">地點</div></div>
       <div><div class="font-serif text-2xl tabular-nums">{lists.length}</div><div class="text-[var(--color-muted)]">清單</div></div>
-      <div><div class="font-serif text-2xl tabular-nums">{cities}</div><div class="text-[var(--color-muted)]">城市</div></div>
     </div>
   </section>
 
-  <div id="filterbar" class="sticky top-0 z-10 bg-[var(--color-paper)]/90 backdrop-blur border-y border-[var(--color-line)] py-3 mb-6 -mx-5 px-5">
-    <div class="flex flex-col gap-3">
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        <button data-list="all" class="chip list-chip active px-3 py-1 rounded-full border border-[var(--color-line)] text-sm whitespace-nowrap">全部清單</button>
-        {lists.map(l => (
-          <button data-list={l.id} class="chip list-chip px-3 py-1 rounded-full border text-sm whitespace-nowrap" style={`border-color:${l.color};`}>
-            <span class="inline-block w-2 h-2 rounded-full mr-1" style={`background:${l.color};`}></span>{l.name}
-          </button>
-        ))}
-      </div>
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        {groups.map(g => (
-          <button data-group={g} class={`chip group-chip px-3 py-1 rounded-full border border-[var(--color-line)] text-sm whitespace-nowrap ${g==='全部'?'active':''}`}>{g}</button>
-        ))}
-      </div>
-      <div class="flex gap-2 items-center">
-        <input id="search" type="search" placeholder="搜尋名稱、地址、備註…" class="flex-1 min-w-0 px-3 py-2 border border-[var(--color-line)] rounded bg-transparent" />
-        <select id="sort" class="px-3 py-2 border border-[var(--color-line)] rounded bg-transparent">
-          <option value="saved">最近儲存</option>
-          <option value="rating">評分</option>
-          <option value="name">名稱</option>
-        </select>
-      </div>
-    </div>
+  <div class="mb-8">
+    <input id="global-search" type="search" placeholder="搜尋全部地點（名稱、類別）…" class="w-full px-4 py-3 border border-[var(--color-line)] rounded bg-transparent" />
+    <ul id="search-results" class="mt-2 border border-[var(--color-line)] rounded divide-y divide-[var(--color-line)] hidden"></ul>
   </div>
 
-  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    {places.map(p => <PlaceCard place={p} />)}
-  </div>
-  <div id="empty" class="hidden text-center py-20">
-    <p class="font-serif text-2xl mb-2">找不到符合的地點</p>
-    <p class="text-[var(--color-muted)]">試試其他關鍵字或清空篩選</p>
+  <h2 class="font-serif text-2xl font-bold mb-4">清單</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {lists.map(l => {
+      const cnt = places.filter(p => p.list === l.sourceName || p.list === l.name).length;
+      const pv = previews(l.id);
+      return (
+        <a href={`${base}lists/${l.id}`} class="block border border-[var(--color-line)] rounded-sm p-5 hover:-translate-y-1 transition-transform" style={`border-top: 3px solid ${l.color};`}>
+          <h3 class="font-serif text-xl font-semibold" style={`color:${l.color};`}>{l.name}</h3>
+          <p class="text-sm text-[var(--color-muted)] mt-1">{l.description}</p>
+          <p class="text-sm tabular-nums mt-2">{cnt} 個地點</p>
+          <ul class="mt-3 text-sm text-[var(--color-muted)] space-y-1">
+            {pv.map(n => <li class="truncate">· {n}</li>)}
+          </ul>
+        </a>
+      );
+    })}
   </div>
 
-  <script define:vars={{ places, lists, base }}>
-    const cards = [...document.querySelectorAll('#grid article')];
-    const search = document.getElementById('search');
-    const sort = document.getElementById('sort');
-    const empty = document.getElementById('empty');
-    const params = new URLSearchParams(location.search);
-    let state = { q: params.get('q')||'', list: params.get('list')||'all', group: params.get('group')||'全部', sort: params.get('sort')||'saved' };
-    search.value = state.q;
-    sort.value = state.sort;
-    document.querySelectorAll('.list-chip').forEach(b=>{ if(b.dataset.list===state.list) b.classList.add('active'); else b.classList.remove('active'); });
-    document.querySelectorAll('.group-chip').forEach(b=>{ if(b.dataset.group===state.group) b.classList.add('active'); else b.classList.remove('active'); });
-
-    function syncUrl(){
-      const u = new URL(location.href);
-      if(state.q) u.searchParams.set('q', state.q); else u.searchParams.delete('q');
-      if(state.list!=='all') u.searchParams.set('list', state.list); else u.searchParams.delete('list');
-      if(state.group!=='全部') u.searchParams.set('group', state.group); else u.searchParams.delete('group');
-      if(state.sort!=='saved') u.searchParams.set('sort', state.sort); else u.searchParams.delete('sort');
-      history.replaceState(null,'',u);
-    }
-    function apply(){
-      const q = state.q.toLowerCase();
-      const listObj = lists.find(l=>l.id===state.list);
-      let filtered = places.filter(p=>{
-        if(state.list!=='all'){
-          const l = lists.find(x=>x.id===state.list);
-          if(!(p.list===l.sourceName || p.list===l.name)) return false;
-        }
-        if(state.group!=='全部' && p.categoryGroup!==state.group) return false;
-        if(q && !((p.name+p.address+(p.notes||'')).toLowerCase().includes(q))) return false;
-        return true;
-      });
-      if(state.sort==='rating') filtered.sort((a,b)=>(b.rating||0)-(a.rating||0));
-      else if(state.sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
-      else filtered.sort((a,b)=> (b.savedAt||'').localeCompare(a.savedAt||''));
-      const order = filtered.map(p=>p.id);
-      cards.forEach(c=>{
-        const show = order.includes(c.dataset.placeId);
-        c.style.display = show ? '' : 'none';
-      });
-      // reorder
-      const grid = document.getElementById('grid');
-      order.forEach(id=>{
-        const c = cards.find(x=>x.dataset.placeId===id);
-        if(c) grid.appendChild(c);
-      });
-      empty.classList.toggle('hidden', filtered.length>0);
-      syncUrl();
-    }
-    document.querySelectorAll('.list-chip').forEach(b=>b.addEventListener('click',()=>{ state.list=b.dataset.list; document.querySelectorAll('.list-chip').forEach(x=>x.classList.toggle('active', x===b)); apply(); }));
-    document.querySelectorAll('.group-chip').forEach(b=>b.addEventListener('click',()=>{ state.group=b.dataset.group; document.querySelectorAll('.group-chip').forEach(x=>x.classList.toggle('active', x===b)); apply(); }));
-    search.addEventListener('input',()=>{ state.q=search.value; apply(); });
-    sort.addEventListener('change',()=>{ state.sort=sort.value; apply(); });
-    apply();
+  <script define:vars={{ compact, lists, base }}>
+    const input = document.getElementById('global-search');
+    const results = document.getElementById('search-results');
+    const listMap = Object.fromEntries(lists.map(l=>[l.id,l]));
+    const nameToId = Object.fromEntries(lists.map(l=>[l.name,l.id]));
+    function findListName(listName){ const l = lists.find(x=>x.sourceName===listName||x.name===listName); return l; }
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { results.classList.add('hidden'); results.innerHTML=''; return; }
+      const hits = compact.filter(p => (p.name+p.category).toLowerCase().includes(q)).slice(0,20);
+      results.innerHTML = hits.map(p => {
+        const l = findListName(p.list);
+        const color = l?.color ?? '#888';
+        return `<li><a href="${base}places/${p.id}" class="block px-4 py-2 hover:bg-[var(--color-paper)]">
+          <span class="font-medium">${p.name}</span>
+          <span class="text-xs text-[var(--color-muted)] ml-2">${p.category}</span>
+          <span class="text-xs ml-2 px-1.5 py-0.5 rounded text-white" style="background:${color};">${l?.name ?? p.list}</span>
+        </a></li>`;
+      }).join('');
+      results.classList.toggle('hidden', hits.length===0);
+    });
   </script>
-  <style>
-    .chip.active { background: var(--color-ink); color: var(--color-paper); }
-  </style>
 </BaseLayout>

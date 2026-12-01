@@ -33,14 +33,34 @@ const readJson = async (p, fallback = null) => {
   }
 };
 
-const idOf = (placeId, name, lat, lng) => {
+const idOf = (placeId, name, list, lat, lng) => {
   if (placeId) return `p-${placeId.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`;
-  const h = crypto.createHash('sha1').update(`${name}|${lat ?? ''}|${lng ?? ''}`).digest('hex').slice(0, 10);
+  const h = crypto
+    .createHash('sha1')
+    .update(`${list}|${name}|${lat ?? ''}|${lng ?? ''}`)
+    .digest('hex')
+    .slice(0, 10);
   return `h-${h}`;
 };
 
+// 每份清單通常就是使用者自己的分類（咖啡店、甜點・烘焙、景點・古蹟…），
+// 用它決定大類；地點自己的 Google 類別則留著當細節標籤。
+const LIST_GROUP_RULES = [
+  [/(景點|古蹟|公園|步道|山|海|美術|博物|廟|寺|夜市|觀光|展|島|湖)/, '景點'],
+  [/(購物|生活|百貨|市集|書店|選物|超市|商場)/, '購物'],
+  [/(住宿|旅宿|飯店|民宿|旅館|露營|青旅)/, '住宿'],
+  [/(咖啡|甜點|烘焙|飲品|茶|酒|餐|食|料理|麵|餃|小吃|火鍋|燒肉|早餐|漢堡|披薩|壽司|燒臘|港式|早午餐|美食|冰|豆花)/, '美食'],
+];
+
+const groupOfList = (listName) => {
+  for (const [re, group] of LIST_GROUP_RULES) {
+    if (re.test(listName)) return group;
+  }
+  return '其他';
+};
+
 const dedupeKey = (p) =>
-  p.placeId ? `pid:${p.placeId}` : `geo:${p.name.trim().toLowerCase()}|${p.lat ?? ''}|${p.lng ?? ''}`;
+  `${p.list}|${p.placeId ? `pid:${p.placeId}` : p.name.trim().toLowerCase()}`;
 
 async function main() {
   const config = await readJson(CONFIG_PATH, { lists: [] });
@@ -75,6 +95,7 @@ async function main() {
     }
 
     for (const rawPlace of raw.places) {
+      if (!rawPlace?.name || /^[\d\s°'".,NSEW]+$/.test(rawPlace.name)) continue; // 略過純座標的儲存點
       const override = overrides[rawPlace.placeId] ?? overrides[rawPlace.name] ?? null;
       const haystack = `${rawPlace.name ?? ''} ${rawPlace.address ?? ''} ${rawPlace.rawText ?? ''}`.toLowerCase();
       const hitOn = (text) => keywordMap.find((m) => text.toLowerCase().includes(m.keyword.toLowerCase()));
@@ -91,10 +112,16 @@ async function main() {
         const hit = hitOn(category) ?? hitOn(haystack);
         categoryGroup = hit?.categoryGroup ?? null;
       }
-      if (!categoryGroup || !GROUPS.has(categoryGroup)) categoryGroup = '其他';
+      if (!categoryGroup || !GROUPS.has(categoryGroup)) categoryGroup = groupOfList(list.name);
+      if (!GROUPS.has(categoryGroup)) categoryGroup = '其他';
 
-      const id = idOf(rawPlace.placeId, rawPlace.name, rawPlace.lat, rawPlace.lng);
+      const id = idOf(rawPlace.placeId, rawPlace.name, list.name, rawPlace.lat, rawPlace.lng);
       const previous = existingById.get(id) ?? existingByPlace.get(rawPlace.placeId) ?? null;
+      const mapsUrl =
+        rawPlace.mapsUrl ||
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          `${rawPlace.name} ${rawPlace.address ?? ''}`.trim(),
+        )}`;
 
       results.push({
         id,
@@ -106,9 +133,9 @@ async function main() {
         address: rawPlace.address ?? '',
         lat: rawPlace.lat ?? null,
         lng: rawPlace.lng ?? null,
-        mapsUrl: rawPlace.mapsUrl ?? '',
+        mapsUrl,
         notes: override?.notes ?? previous?.notes ?? '',
-        rating: override?.rating ?? previous?.rating ?? null,
+        rating: override?.rating ?? rawPlace.rating ?? previous?.rating ?? null,
         photo: override?.photo ?? previous?.photo ?? null,
         savedAt: rawPlace.savedAt ?? previous?.savedAt ?? null,
       });
