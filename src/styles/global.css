@@ -2,6 +2,11 @@
 
 @theme {
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
+  --color-paper: #f6f1e7;
+  --color-ink: #1c1a17;
+  --color-muted: #6b6256;
+  --color-line: #d9d0bf;
 }
 
 @layer base {
@@ -9,6 +14,25 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply antialiased;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  [data-theme='dark'] body {
+    background-color: #14120f;
+    color: #e8e2d6;
+  }
+  :root[data-theme='dark'] {
+    --color-paper: #14120f;
+    --color-ink: #e8e2d6;
+    --color-muted: #a89e8c;
+    --color-line: #2e2a23;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

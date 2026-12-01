@@ -1,0 +1,8 @@
+{
+  "$comment": "手動覆寫。key 用 placeId 或地點名稱。優先於 enrich 與關鍵字分類。",
+  "範例地點名稱": {
+    "category": "咖啡廳",
+    "categoryGroup": "美食",
+    "notes": "週末下午去，二樓靠窗"
+  }
+}

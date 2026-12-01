@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="找不到頁面">
+  <div class="text-center py-20">
+    <p class="font-serif text-6xl font-bold mb-4">404</p>
+    <p class="text-[var(--color-muted)] mb-6">這個頁面不存在</p>
+    <a href={base} class="underline">返回首頁</a>
+  </div>
+</BaseLayout

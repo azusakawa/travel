@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import { lists, placesOfList } from '../../lib/data';
+export function getStaticPaths() {
+  return lists.map(l => ({ params: { id: l.id } }));
+}
+const { id } = Astro.params;
+const list = lists.find(l=>l.id===id);
+const places = placesOfList(id);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={list?.name ?? '清單'}>
+  <section class="mb-8 rounded-sm overflow-hidden" style={`background: linear-gradient(135deg, ${list?.color}33, ${list?.color}11);`}>
+    <div class="p-8 border border-[var(--color-line)]" style={`border-color:${list?.color};`}>
+      <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">LIST</p>
+      <h1 class="font-serif text-4xl font-bold" style={`color:${list?.color};`}>{list?.name}</h1>
+      <p class="mt-2 text-[var(--color-muted)]">{list?.description}</p>
+      <p class="mt-4 text-sm tabular-nums">{places.length} 個地點</p>
+    </div>
+  </section>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {places.map(p => <PlaceCard place={p} />)}
+  </div>
+  <div class="mt-10">
+    <a href={base} class="text-sm underline">看全部地點 →</a>
+  </div>
+</BaseLayout>

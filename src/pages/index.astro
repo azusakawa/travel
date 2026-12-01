@@ -1,21 +1,115 @@
 ---
-import '../styles/global.css';
-import { places, lists } from '../lib/data';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import { places, lists, countsByGroup } from '../lib/data';
+const base = import.meta.env.BASE_URL;
+const cities = new Set(
+  places.map((p) => (p.address || '').replace(/^\d+/, '').slice(0, 3)).filter(Boolean),
+).size;
+const groups = ['全部', '景點', '美食', '購物', '住宿', '其他'];
 ---
+<BaseLayout title="我的旅遊地圖">
+  <section class="mb-10">
+    <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">TRAVEL JOURNAL</p>
+    <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">我的旅遊地圖</h1>
+    <p class="mt-3 text-[var(--color-muted)] max-w-xl">把 Google Maps 儲存清單，整理成一本可以分享的旅遊手冊。</p>
+    <div class="mt-6 flex gap-8 text-sm">
+      <div><div class="font-serif text-2xl tabular-nums">{places.length}</div><div class="text-[var(--color-muted)]">地點</div></div>
+      <div><div class="font-serif text-2xl tabular-nums">{lists.length}</div><div class="text-[var(--color-muted)]">清單</div></div>
+      <div><div class="font-serif text-2xl tabular-nums">{cities}</div><div class="text-[var(--color-muted)]">城市</div></div>
+    </div>
+  </section>
 
-<!doctype html>
-<html lang="zh-Hant-TW">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>我的旅遊地圖</title>
-  </head>
-  <body>
-    <main class="mx-auto max-w-3xl px-6 py-16">
-      <h1 class="text-3xl font-bold">我的旅遊地圖</h1>
-      <p class="mt-2 text-slate-500">
-        腳架完成 · {places.length} 個地點 · {lists.length} 份清單
-      </p>
-    </main>
-  </body>
-</html>
+  <div id="filterbar" class="sticky top-0 z-10 bg-[var(--color-paper)]/90 backdrop-blur border-y border-[var(--color-line)] py-3 mb-6 -mx-5 px-5">
+    <div class="flex flex-col gap-3">
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button data-list="all" class="chip list-chip active px-3 py-1 rounded-full border border-[var(--color-line)] text-sm whitespace-nowrap">全部清單</button>
+        {lists.map(l => (
+          <button data-list={l.id} class="chip list-chip px-3 py-1 rounded-full border text-sm whitespace-nowrap" style={`border-color:${l.color};`}>
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style={`background:${l.color};`}></span>{l.name}
+          </button>
+        ))}
+      </div>
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        {groups.map(g => (
+          <button data-group={g} class={`chip group-chip px-3 py-1 rounded-full border border-[var(--color-line)] text-sm whitespace-nowrap ${g==='全部'?'active':''}`}>{g}</button>
+        ))}
+      </div>
+      <div class="flex gap-2 items-center">
+        <input id="search" type="search" placeholder="搜尋名稱、地址、備註…" class="flex-1 min-w-0 px-3 py-2 border border-[var(--color-line)] rounded bg-transparent" />
+        <select id="sort" class="px-3 py-2 border border-[var(--color-line)] rounded bg-transparent">
+          <option value="saved">最近儲存</option>
+          <option value="rating">評分</option>
+          <option value="name">名稱</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {places.map(p => <PlaceCard place={p} />)}
+  </div>
+  <div id="empty" class="hidden text-center py-20">
+    <p class="font-serif text-2xl mb-2">找不到符合的地點</p>
+    <p class="text-[var(--color-muted)]">試試其他關鍵字或清空篩選</p>
+  </div>
+
+  <script define:vars={{ places, lists, base }}>
+    const cards = [...document.querySelectorAll('#grid article')];
+    const search = document.getElementById('search');
+    const sort = document.getElementById('sort');
+    const empty = document.getElementById('empty');
+    const params = new URLSearchParams(location.search);
+    let state = { q: params.get('q')||'', list: params.get('list')||'all', group: params.get('group')||'全部', sort: params.get('sort')||'saved' };
+    search.value = state.q;
+    sort.value = state.sort;
+    document.querySelectorAll('.list-chip').forEach(b=>{ if(b.dataset.list===state.list) b.classList.add('active'); else b.classList.remove('active'); });
+    document.querySelectorAll('.group-chip').forEach(b=>{ if(b.dataset.group===state.group) b.classList.add('active'); else b.classList.remove('active'); });
+
+    function syncUrl(){
+      const u = new URL(location.href);
+      if(state.q) u.searchParams.set('q', state.q); else u.searchParams.delete('q');
+      if(state.list!=='all') u.searchParams.set('list', state.list); else u.searchParams.delete('list');
+      if(state.group!=='全部') u.searchParams.set('group', state.group); else u.searchParams.delete('group');
+      if(state.sort!=='saved') u.searchParams.set('sort', state.sort); else u.searchParams.delete('sort');
+      history.replaceState(null,'',u);
+    }
+    function apply(){
+      const q = state.q.toLowerCase();
+      const listObj = lists.find(l=>l.id===state.list);
+      let filtered = places.filter(p=>{
+        if(state.list!=='all'){
+          const l = lists.find(x=>x.id===state.list);
+          if(!(p.list===l.sourceName || p.list===l.name)) return false;
+        }
+        if(state.group!=='全部' && p.categoryGroup!==state.group) return false;
+        if(q && !((p.name+p.address+(p.notes||'')).toLowerCase().includes(q))) return false;
+        return true;
+      });
+      if(state.sort==='rating') filtered.sort((a,b)=>(b.rating||0)-(a.rating||0));
+      else if(state.sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
+      else filtered.sort((a,b)=> (b.savedAt||'').localeCompare(a.savedAt||''));
+      const order = filtered.map(p=>p.id);
+      cards.forEach(c=>{
+        const show = order.includes(c.dataset.placeId);
+        c.style.display = show ? '' : 'none';
+      });
+      // reorder
+      const grid = document.getElementById('grid');
+      order.forEach(id=>{
+        const c = cards.find(x=>x.dataset.placeId===id);
+        if(c) grid.appendChild(c);
+      });
+      empty.classList.toggle('hidden', filtered.length>0);
+      syncUrl();
+    }
+    document.querySelectorAll('.list-chip').forEach(b=>b.addEventListener('click',()=>{ state.list=b.dataset.list; document.querySelectorAll('.list-chip').forEach(x=>x.classList.toggle('active', x===b)); apply(); }));
+    document.querySelectorAll('.group-chip').forEach(b=>b.addEventListener('click',()=>{ state.group=b.dataset.group; document.querySelectorAll('.group-chip').forEach(x=>x.classList.toggle('active', x===b)); apply(); }));
+    search.addEventListener('input',()=>{ state.q=search.value; apply(); });
+    sort.addEventListener('change',()=>{ state.sort=sort.value; apply(); });
+    apply();
+  </script>
+  <style>
+    .chip.active { background: var(--color-ink); color: var(--color-paper); }
+  </style>
+</BaseLayout>
