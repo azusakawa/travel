@@ -1,0 +1,5 @@
+[
+  { "id": "kaohsiung", "name": "高雄", "sourceName": "高雄", "description": "港都散步與吃食", "color": "#0ea5e9" },
+  { "id": "taipei-coffee", "name": "台北咖啡", "sourceName": "台北咖啡", "description": "有插座的安靜角落", "color": "#8b5cf6" },
+  { "id": "tainan", "name": "台南", "sourceName": "台南", "description": "老屋與小吃", "color": "#f59e0b" }
+]

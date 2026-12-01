@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Playwright browser session (contains Google login cookies — never commit)
+.playwright-profile/
+auth.json
+
+# Raw Takeout / scrape dumps (may contain private data)
+data/source/*
+!data/source/.gitkeep
+data/raw/

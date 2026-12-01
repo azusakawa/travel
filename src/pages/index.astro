@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+import { places, lists } from '../lib/data';
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的旅遊地圖</title>
+  </head>
+  <body>
+    <main class="mx-auto max-w-3xl px-6 py-16">
+      <h1 class="text-3xl font-bold">我的旅遊地圖</h1>
+      <p class="mt-2 text-slate-500">
+        腳架完成 · {places.length} 個地點 · {lists.length} 份清單
+      </p>
+    </main>
+  </body>
+</html>

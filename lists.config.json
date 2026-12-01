@@ -1,0 +1,17 @@
+{
+  "$comment": "把 Google Maps 清單的分享連結貼進 url。name 會成為網站上的清單名稱。slug 用於網址。",
+  "lists": [
+    {
+      "slug": "kaohsiung",
+      "name": "高雄",
+      "url": "",
+      "description": "港都散步與吃食"
+    },
+    {
+      "slug": "taipei-coffee",
+      "name": "台北咖啡",
+      "url": "",
+      "description": "有插座的安靜角落"
+    }
+  ]
+}
