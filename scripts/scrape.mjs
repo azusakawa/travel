@@ -305,13 +305,24 @@ async function enrichDetails(ctx, payloads) {
     while (todo.length) {
       const place = todo.shift();
       try {
-        await page.goto(place.mapsUrl, { waitUntil: 'domcontentloaded', timeout: 45_000 });
-        await page.waitForTimeout(900);
+        // 直接開 /maps/place/... 會拿到「精簡版」頁面（沒有類別按鈕）；
+        // 用 CID / place_id 開 app 版才拿得到完整地點面板。
+        const url = place.cid
+          ? `https://www.google.com/maps?cid=${place.cid}&hl=zh-TW`
+          : place.placeId
+            ? `https://www.google.com/maps?q=place_id:${place.placeId}&hl=zh-TW`
+            : `https://www.google.com/maps?q=${encodeURIComponent(`${place.name} ${place.address ?? ''}`.trim())}&hl=zh-TW`;
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+        await page.waitForTimeout(1200);
         await dismissConsent(page);
         await page
           .waitForSelector('button[jsaction*=".category"], [data-item-id="address"]', { timeout: 10_000 })
           .catch(() => {});
-        const detail = await extractDetails(page);
+        let detail = await extractDetails(page);
+        if (!detail.category) {
+          await page.waitForTimeout(2500);
+          detail = await extractDetails(page);
+        }
         if (detail.category) place.category = detail.category;
         if (!place.address && detail.address) place.address = detail.address;
       } catch {
