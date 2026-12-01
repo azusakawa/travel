@@ -140,6 +140,25 @@ async function readRows(page) {
   });
 }
 
+async function loadAllRows(page, expected = 0) {
+  let best = 0;
+  for (let pass = 0; pass < 4; pass++) {
+    const n = await scrollContainer(page, COUNT_ROWS, 500, 10, 800);
+    if (n <= best && pass > 0) {
+      // 沒有再增加：多等一下，Google 有時延遲才補上
+      await page.waitForTimeout(5000);
+      const after = await page.evaluate(COUNT_ROWS);
+      if (after <= best) return after;
+      best = after;
+      continue;
+    }
+    best = n;
+    if (expected && best >= expected) break;
+    await page.waitForTimeout(2500);
+  }
+  return best;
+}
+
 async function scrapeList(page, list) {
   await openList(page, list.name);
   const url = page.url();
@@ -152,7 +171,7 @@ async function scrapeList(page, list) {
 
   await page.waitForTimeout(1200);
   const expected = list.count || 0;
-  const loaded = await scrollContainer(page, COUNT_ROWS, 300, 5, 600);
+  const loaded = await loadAllRows(page, expected);
   const rows = await readRows(page);
 
   if (expected && rows.length < expected * 0.9) {

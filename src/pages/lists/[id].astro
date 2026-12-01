@@ -7,7 +7,8 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const list = lists.find(l=>l.id===id);
 const all = placesOfList(id);
-const first = all.slice(0,48);
+const hasSaved = all.some(p => p.savedAt);
+const defaultSort = hasSaved ? 'saved' : 'name';
 const compact = all.map(p => ({ id:p.id, name:p.name, category:p.category, rating:p.rating, savedAt:p.savedAt, address:p.address, notes:p.notes, list:p.list }));
 const base = import.meta.env.BASE_URL;
 ---
@@ -35,35 +36,32 @@ const base = import.meta.env.BASE_URL;
     <button id="more" class="px-4 py-2 border border-[var(--color-line)] rounded">載入更多</button>
   </div>
 
-  <script define:vars={{ compact, base, listColor: list?.color, listName: list?.name }}>
+  <script define:vars={{ compact, base, listColor: list?.color, listName: list?.name, defaultSort }}>
     const grid = document.getElementById('grid');
     const more = document.getElementById('more');
     const q = document.getElementById('q');
     const sort = document.getElementById('sort');
+    sort.value = defaultSort;
     let shown = 0;
     const PAGE = 48;
     function cardHtml(p) {
       const initial = (p.name||'?').charAt(0);
       let h=0; for(let i=0;i<p.id.length;i++) h=(h*31+p.id.charCodeAt(i))>>>0;
       const g1=`hsl(${h%360},40%,60%)`; const g2=`hsl(${(h+60)%360},35%,45%)`;
-      const rating = p.rating!=null ? `<span class="text-sm tabular-nums text-[var(--color-muted)]">★ ${p.rating}</span>` : '';
-      const addr = p.address ? `<p class="text-sm text-[var(--color-muted)] truncate">${p.address}</p>` : '';
-      const note = p.notes ? `<p class="text-sm line-clamp-1">${p.notes}</p>` : '';
-      return `<article class="group border border-[var(--color-line)] rounded-sm overflow-hidden transition-transform duration-200 hover:-translate-y-1">
-        <a href="${base}places/${p.id}" class="block">
-          <div class="aspect-[4/3] w-full relative overflow-hidden" style="background:linear-gradient(135deg,${g1},${g2});" aria-hidden="true">
-            <span class="absolute inset-0 flex items-center justify-center font-serif text-6xl text-white/80">${initial}</span>
-          </div>
-          <div class="p-4 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-serif text-lg font-semibold leading-tight">${p.name}</h3>
+      const rating = p.rating!=null ? `<span class="text-sm tabular-nums text-[var(--color-muted)] shrink-0">★ ${p.rating}</span>` : '';
+      const notes = (p.notes && p.notes !== p.name) ? p.notes : '';
+      const note = notes ? `<p class="text-xs text-[var(--color-muted)] truncate mt-1">${notes}</p>` : '';
+      return `<article class="group border border-[var(--color-line)] rounded-sm transition-colors hover:bg-[var(--color-paper)]">
+        <a href="${base}places/${p.id}" class="flex items-center gap-3 px-4 py-3">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-medium truncate">${p.name}</h3>
               ${rating}
             </div>
-            <div class="flex flex-wrap gap-2 text-xs">
+            <div class="flex flex-wrap gap-2 text-xs mt-1">
               <span class="px-2 py-0.5 border border-[var(--color-line)] rounded">${p.category}</span>
-              <span class="px-2 py-0.5 rounded text-white" style="background:${listColor};">${listName}</span>
             </div>
-            ${addr}${note}
+            ${note}
           </div>
         </a>
       </article>`;

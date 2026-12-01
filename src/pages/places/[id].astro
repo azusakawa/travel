@@ -27,7 +27,7 @@ const sameList = places.filter(p => p.list === place?.list && p.id !== place?.id
     </div>
     {place?.address && <p class="mt-6 text-[var(--color-muted)]">{place.address}</p>}
     {place?.notes && <p class="mt-4 leading-relaxed">{place.notes}</p>}
-    <p class="mt-4 text-sm text-[var(--color-muted)]">儲存於 {place?.savedAt ?? '—'}</p>
+    {place?.savedAt && <p class="mt-4 text-sm text-[var(--color-muted)]">儲存於 {place.savedAt}</p>}
     <a href={place?.mapsUrl} target="_blank" rel="noopener" class="inline-block mt-6 px-5 py-2.5 bg-[var(--color-ink)] text-[var(--color-paper)] rounded-sm">在 Google Maps 開啟</a>
 
     <div class="mt-8 aspect-video w-full border border-[var(--color-line)] rounded-sm overflow-hidden">
@@ -43,7 +43,7 @@ const sameList = places.filter(p => p.list === place?.list && p.id !== place?.id
     <section class="mt-12">
       <h2 class="font-serif text-2xl font-bold mb-4">同清單其他地點</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {sameList.map(p => <PlaceCard place={p} />)}
+        {sameList.map(p => <PlaceCard place={p} showList={false} />)}
       </div>
     </section>
   )}

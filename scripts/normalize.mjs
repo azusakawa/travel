@@ -168,9 +168,8 @@ async function main() {
       if (!category) category = listCategory;
       category = CATEGORY_CANON[category] ?? category;
 
-      // 清單列的最後一行有時是使用者自己的註記（例如「服務台旁」），不是地點類型
-      const rawNote = (rawPlace.note ?? '').trim();
-      const scrapedNote = rawNote && rawNote !== category && !hitOn(rawNote) ? rawNote : '';
+      // 清單列的最後一行常常是第二個類型字串，無法可靠區分是不是使用者註記，
+      // 因此自動抓取不寫入 notes；要註記請用 data/overrides.json（重新抓取也會保留）。
 
       if (!categoryGroup) categoryGroup = groupOfCategory(category);
       if (!categoryGroup) categoryGroup = hitOn(category)?.categoryGroup ?? null;
@@ -196,7 +195,7 @@ async function main() {
         lat: rawPlace.lat ?? null,
         lng: rawPlace.lng ?? null,
         mapsUrl,
-        notes: override?.notes || previous?.notes || scrapedNote,
+        notes: override?.notes || '',
         rating: override?.rating ?? rawPlace.rating ?? previous?.rating ?? null,
         photo: override?.photo ?? previous?.photo ?? null,
         savedAt: rawPlace.savedAt ?? previous?.savedAt ?? null,
