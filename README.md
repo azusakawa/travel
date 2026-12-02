@@ -85,6 +85,10 @@ npm run dev
 
 `notes`、`photo`、`rating` 手動改過的值，重新抓取時會保留。
 
+> 自動抓取**不會**寫入 `notes`：Google 清單列上的最後一行常常是第二個類型字串（例如「商店」「馬棚」），無法可靠區分是不是你寫的註記，寧可留空。要註記請用 `overrides.json`。
+>
+> 只有座標、沒有名稱的儲存點（例如皮克敏明信片）會被略過，因為無法顯示成有意義的地點。
+
 ### 想用 Google 官方 API 補類型？
 
 `npm run enrich` 支援 Places API (New)：在 `.env` 設定 `GOOGLE_MAPS_API_KEY`，就會用 `placeId` 查 `primaryTypeDisplayName`（需要 `placeId`，目前從清單列抓到的資料沒有，屬於選用功能）。
