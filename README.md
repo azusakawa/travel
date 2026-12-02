@@ -1,11 +1,11 @@
 # 我的旅遊地圖
 
-把 Google Maps 裡「已儲存」的所有清單，變成一個純靜態的旅遊網站：景點、美食、評分、筆記與分類，全部由資料檔驅動，推到 GitHub 就自動上線。
+把 Google Maps 裡「已儲存」的地點，依**每個地點的商家檔案類別**（餐廳、咖啡廳、博物館、飯店…）整理成一個純靜態的旅遊網站，推到 GitHub 就自動上線。
 
 - **框架**：Astro 5（SSG）＋ Tailwind CSS 4
 - **部署**：GitHub Pages（GitHub Actions 自動建置）
-- **資料**：`src/data/places.json`、`src/data/lists.json`（網站唯一資料來源）
-- **抓取**：Playwright 直接讀你已登入的 Google Maps「已儲存」面板
+- **資料**：`src/data/places.json`、`src/data/categories.json`（網站唯一資料來源）
+- **抓取**：Playwright 直接讀已登入的 Google Maps「已儲存」面板，再逐筆查商家類別
 
 ## 本機開發
 
@@ -22,9 +22,12 @@ Google Maps 已儲存面板
         │  npm run scrape:saved   （Playwright，需登入）
         ▼
 data/raw/<清單>.json                 每份清單的原始地點
-        │  npm run normalize       （去重、分類、排序）
+        │  npm run resolve        （逐筆查 Google 商家檔案類別）
         ▼
-src/data/places.json + lists.json    網站資料
+data/categories.json                 名稱 → 商家類別（可中斷續跑）
+        │  npm run normalize       （排除清單、去重、分類、排序）
+        ▼
+src/data/places.json + categories.json
         │  npm run build
         ▼
 dist/                                GitHub Pages
@@ -43,7 +46,8 @@ npm run scrape -- --login           # 開瀏覽器，登入 Google，然後關�
 
 ```bash
 npm run scrape:saved     # 自動探索所有清單並抓取，同時更新 lists.config.json
-npm run normalize        # 產生 src/data/places.json 與 lists.json
+npm run resolve          # 補齊商家類別（不需登入，可中斷續跑）
+npm run normalize        # 產生 src/data/places.json 與 categories.json
 npm run dev
 ```
 
@@ -55,9 +59,11 @@ npm run dev
 | `npm run scrape:saved -- --limit=3` | 只抓前 3 份清單（測試） |
 | `npm run scrape:saved -- --force` | 忽略已有檔案，全部重抓 |
 | `npm run scrape:saved -- --headed` | 顯示瀏覽器，除錯用 |
+| `npm run resolve -- --limit=50` | 只查 50 筆類別（測試） |
+| `npm run resolve -- --concurrency=6` | 調整同時查詢的分頁數 |
 | `npm run discover` | 只列出偵測到的清單與網址，不抓取 |
 
-`scrape:saved` 會跳過已經抓過且筆數足夠的清單，可以中斷後繼續跑。每份清單抓完就立刻寫檔。
+`scrape:saved` 會跳過已經抓過且筆數足夠的清單；`resolve` 會跳過 `data/categories.json` 已查過的名稱。兩者都可以中斷後繼續跑。
 
 ### 抓不到資料時
 
@@ -68,14 +74,29 @@ npm run dev
 
 ## 分類規則
 
-兩個層次：
+網站只有一個分類軸：**商家檔案類別**（`places.category`），大類（`places.categoryGroup`：美食／景點／購物／住宿／其他）由類別名稱推導。清單只用來標示「來源清單」，不再當分類。
 
-1. **清單**（`lists.json`）— 你自己的分類，例如「咖啡店」「甜點・烘焙」「景點・古蹟」。網站的分類頁就是這些清單。
-2. **地點類型**（`places.category`）— Google 地圖上的地點類型，例如「拉麵店」「藝術博物館」「國內機場」，顯示在地點卡片與明細頁。
+類別的優先序（`scripts/normalize.mjs`）：
 
-`places.categoryGroup`（景點／美食／購物／住宿／其他）由清單名稱自動判斷（`scripts/normalize.mjs` 的 `LIST_GROUP_RULES`），可在那裡調整。
+1. `data/overrides.json` 手動指定
+2. 清單列上抓到的 Google 類別
+3. `data/categories.json`（`npm run resolve` 逐筆查到的商家類別）
+4. 清單名稱的預設類別（例如「咖啡店」清單裡的漏網地點）
+5. 未分類
 
-想手動改某個地點，編輯 `data/overrides.json`：
+同一種地點的寫法會收斂（`CATEGORY_CANON`，例如「咖啡店／咖啡專賣店 → 咖啡廳」）；大類判斷在 `CATEGORY_GROUP_RULES`，可自行增減關鍵字。
+
+### 排除清單
+
+不想出現在網站上的清單，列在 `lists.config.json` 的 `excluded` 陣列（比對清單名稱）：
+
+```json
+{ "excluded": ["皮克敏明信片地點", "台灣朝聖地圖"] }
+```
+
+`normalize` 會整份略過，連同裡面的地點一起排除。
+
+### 手動覆寫
 
 ```json
 {
@@ -87,11 +108,9 @@ npm run dev
 
 > 自動抓取**不會**寫入 `notes`：Google 清單列上的最後一行常常是第二個類型字串（例如「商店」「馬棚」），無法可靠區分是不是你寫的註記，寧可留空。要註記請用 `overrides.json`。
 >
-> 只有座標、沒有名稱的儲存點（例如皮克敏明信片）會被略過，因為無法顯示成有意義的地點。
-
-### 想用 Google 官方 API 補類型？
-
-`npm run enrich` 支援 Places API (New)：在 `.env` 設定 `GOOGLE_MAPS_API_KEY`，就會用 `placeId` 查 `primaryTypeDisplayName`（需要 `placeId`，目前從清單列抓到的資料沒有，屬於選用功能）。
+> 只有座標、沒有名稱的儲存點會被略過，因為無法顯示成有意義的地點。
+>
+> 已歇業的地點仍會保留，在地點頁標記「已歇業」。
 
 ## 部署到 GitHub Pages
 
@@ -113,8 +132,9 @@ Workflow 會自動處理 `base`：repo 名稱是 `<帳號>.github.io` 時用根�
 | --- | --- |
 | 找不到清單 | 登入過期，重跑 `npm run scrape -- --login` |
 | 某清單筆數少於 Google 顯示的數字 | 捲動沒載完，重跑該清單（`--only=名稱 --force`） |
-| 分類幾乎都是「其他」 | 清單名稱不含可辨識關鍵字，調整 `LIST_GROUP_RULES` 或 `overrides.json` |
-| 建置很久 | 景點頁數量多（數千頁），正常；Astro 約 1–2 分鐘 |
+| 分類幾乎都是「其他」 | 類別名稱不在 `CATEGORY_GROUP_RULES` 內，補關鍵字或用 `overrides.json` |
+| 地點被歸到清單預設類別 | 該地點查不到商家類別（常見於已歇業），用 `overrides.json` 指定 |
+| 建置很久 | 頁面數量多（數千頁），正常；Astro 約 15–60 秒 |
 | 地圖空白 | 地點沒有座標，改用名稱嵌入 Google Maps；確認名稱正確 |
 
-> 抓取 Google Maps 頁面屬於非官方作法，可能因改版或風控失效，且受 Google 服務條款限制；這是私人備份用途。長期方案是改用 Google Takeout 匯出（「地圖（你的地點）」），再轉成同樣的 `data/raw` 格式。
+> 抓取 Google Maps 頁面屬於非官方作法，可能因改版或風控失效，且受 Google 服務條款限制；這是私人備份用途。

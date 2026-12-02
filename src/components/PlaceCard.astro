@@ -43,6 +43,7 @@ const notes = (place.notes && place.notes !== place.name) ? place.notes : '';
         <div class="flex flex-wrap gap-2 text-xs mt-1">
           <span class="px-2 py-0.5 border border-[var(--color-line)] rounded">{place.category}</span>
           {showList && <span class="px-2 py-0.5 rounded text-white" style={`background:${listColor};`}>{list?.name ?? place.list}</span>}
+          {place.closed && <span class="px-2 py-0.5 border border-[var(--color-line)] rounded text-[var(--color-muted)]">已歇業</span>}
         </div>
         {notes && <p class="text-xs text-[var(--color-muted)] truncate mt-1">{notes}</p>}
       </div>

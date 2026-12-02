@@ -216,5 +216,17 @@
       "url": "https://www.google.com/maps/placelists/list/dGwstBpGvMSN8-PWNtQz2taIg-siFA",
       "description": ""
     }
+  ],
+  "excluded": [
+    "皮克敏明信片地點",
+    "皮可敏美片菇",
+    "皮克敏明信片清單(掃描)",
+    "皮克敏純點",
+    "台灣朝聖地圖",
+    "東京好熱-全區地圖",
+    "台中",
+    "颱風就獨立-花蓮",
+    "臺南人推薦的地方",
+    "野豬加九五-臺東"
   ]
 }

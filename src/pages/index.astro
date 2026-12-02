@@ -1,67 +1,107 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { places, lists } from '../lib/data';
+import { places, categories, GROUP_ORDER, GROUP_COLORS } from '../lib/data';
+
 const base = import.meta.env.BASE_URL;
-const compact = places.map(p => ({ id: p.id, name: p.name, category: p.category, list: p.list }));
-const previews = (listId: string) => {
-  const l = lists.find(x=>x.id===listId);
-  return places.filter(p => p.list === l?.sourceName || p.list === l?.name).slice(0,4).map(p=>p.name);
-};
+const compact = places.map((p) => ({ id: p.id, name: p.name, category: p.category }));
+
+const groupCounts = places.reduce<Record<string, number>>((acc, p) => {
+  acc[p.categoryGroup] = (acc[p.categoryGroup] ?? 0) + 1;
+  return acc;
+}, {});
+
+const groups = GROUP_ORDER.map((group) => {
+  const cats = categories.filter((c) => c.group === group);
+  return {
+    group,
+    color: GROUP_COLORS[group] ?? '#64748b',
+    count: groupCounts[group] ?? 0,
+    cats,
+    top: cats.slice(0, 12),
+    rest: cats.slice(12),
+  };
+}).filter((g) => g.cats.length > 0);
 ---
+
 <BaseLayout title="我的旅遊地圖">
   <section class="mb-8">
     <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">TRAVEL JOURNAL</p>
     <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">我的旅遊地圖</h1>
-    <p class="mt-3 text-[var(--color-muted)] max-w-xl">把 Google Maps 儲存清單，整理成一本可以分享的旅遊手冊。</p>
+    <p class="mt-3 text-[var(--color-muted)] max-w-xl">把 Google Maps 儲存的地點，依商家類別整理成一本可以分享的旅遊手冊。</p>
     <div class="mt-6 flex gap-8 text-sm">
       <div><div class="font-serif text-2xl tabular-nums">{places.length}</div><div class="text-[var(--color-muted)]">地點</div></div>
-      <div><div class="font-serif text-2xl tabular-nums">{lists.length}</div><div class="text-[var(--color-muted)]">清單</div></div>
+      <div><div class="font-serif text-2xl tabular-nums">{categories.length}</div><div class="text-[var(--color-muted)]">類別</div></div>
     </div>
   </section>
 
-  <div class="mb-8">
+  <div class="mb-10">
+    <label for="global-search" class="sr-only">搜尋全部地點</label>
     <input id="global-search" type="search" placeholder="搜尋全部地點（名稱、類別）…" class="w-full px-4 py-3 border border-[var(--color-line)] rounded bg-transparent" />
     <ul id="search-results" class="mt-2 border border-[var(--color-line)] rounded divide-y divide-[var(--color-line)] hidden"></ul>
   </div>
 
-  <h2 class="font-serif text-2xl font-bold mb-4">清單</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    {lists.map(l => {
-      const cnt = places.filter(p => p.list === l.sourceName || p.list === l.name).length;
-      const pv = previews(l.id);
-      return (
-        <a href={`${base}lists/${l.id}`} class="block border border-[var(--color-line)] rounded-sm p-5 hover:-translate-y-1 transition-transform" style={`border-top: 3px solid ${l.color};`}>
-          <h3 class="font-serif text-xl font-semibold" style={`color:${l.color};`}>{l.name}</h3>
-          <p class="text-sm text-[var(--color-muted)] mt-1">{l.description}</p>
-          <p class="text-sm tabular-nums mt-2">{cnt} 個地點</p>
-          <ul class="mt-3 text-sm text-[var(--color-muted)] space-y-1">
-            {pv.map(n => <li class="truncate">· {n}</li>)}
-          </ul>
-        </a>
-      );
-    })}
+  <div class="space-y-10">
+    {groups.map((g) => (
+      <section id={`g-${g.group}`} class="scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-4 border-b border-[var(--color-line)] pb-2 mb-4">
+          <h2 class="font-serif text-2xl font-bold" style={`color:${g.color};`}>{g.group}</h2>
+          <p class="text-sm text-[var(--color-muted)] tabular-nums">{g.cats.length} 個類別 · {g.count} 個地點</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {g.top.map((c) => (
+            <a
+              href={`${base}categories/${c.id}/`}
+              class="flex items-center justify-between gap-3 px-4 py-3 border border-[var(--color-line)] rounded-sm hover:bg-[var(--color-paper)] transition-colors"
+              style={`border-left: 3px solid ${g.color};`}
+            >
+              <span class="truncate">{c.name}</span>
+              <span class="text-sm text-[var(--color-muted)] tabular-nums shrink-0">{c.count}</span>
+            </a>
+          ))}
+        </div>
+        {g.rest.length > 0 && (
+          <details class="mt-3 group">
+            <summary class="cursor-pointer text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
+              顯示全部 {g.cats.length} 個類別
+            </summary>
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {g.rest.map((c) => (
+                <a
+                  href={`${base}categories/${c.id}/`}
+                  class="flex items-center justify-between gap-3 px-4 py-3 border border-[var(--color-line)] rounded-sm hover:bg-[var(--color-paper)] transition-colors"
+                  style={`border-left: 3px solid ${g.color};`}
+                >
+                  <span class="truncate">{c.name}</span>
+                  <span class="text-sm text-[var(--color-muted)] tabular-nums shrink-0">{c.count}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+    ))}
   </div>
 
-  <script define:vars={{ compact, lists, base }}>
+  <script define:vars={{ compact, base }}>
     const input = document.getElementById('global-search');
     const results = document.getElementById('search-results');
-    const listMap = Object.fromEntries(lists.map(l=>[l.id,l]));
-    const nameToId = Object.fromEntries(lists.map(l=>[l.name,l.id]));
-    function findListName(listName){ const l = lists.find(x=>x.sourceName===listName||x.name===listName); return l; }
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
-      if (!q) { results.classList.add('hidden'); results.innerHTML=''; return; }
-      const hits = compact.filter(p => (p.name+p.category).toLowerCase().includes(q)).slice(0,20);
-      results.innerHTML = hits.map(p => {
-        const l = findListName(p.list);
-        const color = l?.color ?? '#888';
-        return `<li><a href="${base}places/${p.id}" class="block px-4 py-2 hover:bg-[var(--color-paper)]">
+      if (!q) {
+        results.classList.add('hidden');
+        results.innerHTML = '';
+        return;
+      }
+      const hits = compact.filter((p) => (p.name + p.category).toLowerCase().includes(q)).slice(0, 20);
+      results.innerHTML = hits
+        .map(
+          (p) => `<li><a href="${base}places/${p.id}" class="block px-4 py-2 hover:bg-[var(--color-paper)]">
           <span class="font-medium">${p.name}</span>
           <span class="text-xs text-[var(--color-muted)] ml-2">${p.category}</span>
-          <span class="text-xs ml-2 px-1.5 py-0.5 rounded text-white" style="background:${color};">${l?.name ?? p.list}</span>
-        </a></li>`;
-      }).join('');
-      results.classList.toggle('hidden', hits.length===0);
+        </a></li>`,
+        )
+        .join('');
+      results.classList.toggle('hidden', hits.length === 0);
     });
   </script>
 </BaseLayout>

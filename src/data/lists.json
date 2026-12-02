@@ -4,251 +4,207 @@
     "name": "購物・生活",
     "sourceName": "購物・生活",
     "description": "",
-    "color": "#0ea5e9"
+    "color": "#0ea5e9",
+    "count": 59
   },
   {
     "id": "Savedplaces",
     "name": "Saved places",
     "sourceName": "Saved places",
     "description": "",
-    "color": "#8b5cf6"
+    "color": "#8b5cf6",
+    "count": 8
   },
   {
     "id": "住宿",
     "name": "住宿",
     "sourceName": "住宿",
     "description": "",
-    "color": "#f59e0b"
+    "color": "#f59e0b",
+    "count": 100
   },
   {
     "id": "咖啡店",
     "name": "咖啡店",
     "sourceName": "咖啡店",
     "description": "",
-    "color": "#10b981"
+    "color": "#10b981",
+    "count": 277
   },
   {
     "id": "甜點・烘焙",
     "name": "甜點・烘焙",
     "sourceName": "甜點・烘焙",
     "description": "",
-    "color": "#f43f5e"
+    "color": "#f43f5e",
+    "count": 254
   },
   {
     "id": "飲品店",
     "name": "飲品店",
     "sourceName": "飲品店",
     "description": "",
-    "color": "#6366f1"
+    "color": "#6366f1",
+    "count": 70
   },
   {
     "id": "景點・古蹟",
     "name": "景點・古蹟",
     "sourceName": "景點・古蹟",
     "description": "",
-    "color": "#14b8a6"
+    "color": "#14b8a6",
+    "count": 323
   },
   {
     "id": "中式・台菜",
     "name": "中式・台菜",
     "sourceName": "中式・台菜",
     "description": "",
-    "color": "#d946ef"
+    "color": "#d946ef",
+    "count": 75
   },
   {
     "id": "異國料理",
     "name": "異國料理",
     "sourceName": "異國料理",
     "description": "",
-    "color": "#0ea5e9"
+    "color": "#0ea5e9",
+    "count": 17
   },
   {
     "id": "麵食・餃子",
     "name": "麵食・餃子",
     "sourceName": "麵食・餃子",
     "description": "",
-    "color": "#8b5cf6"
+    "color": "#8b5cf6",
+    "count": 128
   },
   {
     "id": "早午餐・早餐",
     "name": "早午餐・早餐",
     "sourceName": "早午餐・早餐",
     "description": "",
-    "color": "#f59e0b"
+    "color": "#f59e0b",
+    "count": 89
   },
   {
     "id": "綜合餐廳",
     "name": "綜合餐廳",
     "sourceName": "綜合餐廳",
     "description": "",
-    "color": "#10b981"
+    "color": "#10b981",
+    "count": 691
   },
   {
     "id": "酒吧・餐酒",
     "name": "酒吧・餐酒",
     "sourceName": "酒吧・餐酒",
     "description": "",
-    "color": "#f43f5e"
+    "color": "#f43f5e",
+    "count": 62
   },
   {
     "id": "待探索",
     "name": "待探索",
     "sourceName": "待探索",
     "description": "",
-    "color": "#6366f1"
+    "color": "#6366f1",
+    "count": 1
   },
   {
     "id": "日式料理",
     "name": "日式料理",
     "sourceName": "日式料理",
     "description": "",
-    "color": "#14b8a6"
+    "color": "#14b8a6",
+    "count": 43
   },
   {
     "id": "小吃・夜市",
     "name": "小吃・夜市",
     "sourceName": "小吃・夜市",
     "description": "",
-    "color": "#d946ef"
+    "color": "#d946ef",
+    "count": 82
   },
   {
     "id": "火鍋・燒肉",
     "name": "火鍋・燒肉",
     "sourceName": "火鍋・燒肉",
     "description": "",
-    "color": "#0ea5e9"
+    "color": "#0ea5e9",
+    "count": 58
   },
   {
     "id": "鐵板燒・排餐",
     "name": "鐵板燒・排餐",
     "sourceName": "鐵板燒・排餐",
     "description": "",
-    "color": "#8b5cf6"
+    "color": "#8b5cf6",
+    "count": 5
   },
   {
     "id": "漢堡・美式",
     "name": "漢堡・美式",
     "sourceName": "漢堡・美式",
     "description": "",
-    "color": "#f59e0b"
+    "color": "#f59e0b",
+    "count": 5
   },
   {
     "id": "戶外・自然",
     "name": "戶外・自然",
     "sourceName": "戶外・自然",
     "description": "",
-    "color": "#10b981"
+    "color": "#10b981",
+    "count": 39
   },
   {
     "id": "義式・西餐",
     "name": "義式・西餐",
     "sourceName": "義式・西餐",
     "description": "",
-    "color": "#f43f5e"
+    "color": "#f43f5e",
+    "count": 28
   },
   {
     "id": "港式料理",
     "name": "港式料理",
     "sourceName": "港式料理",
     "description": "",
-    "color": "#6366f1"
+    "color": "#6366f1",
+    "count": 2
   },
   {
     "id": "想去的地點",
     "name": "想去的地點",
     "sourceName": "想去的地點",
     "description": "",
-    "color": "#14b8a6"
-  },
-  {
-    "id": "皮克敏明信片地點",
-    "name": "皮克敏明信片地點",
-    "sourceName": "皮克敏明信片地點",
-    "description": "",
-    "color": "#d946ef"
-  },
-  {
-    "id": "皮可敏美片菇",
-    "name": "皮可敏美片菇",
-    "sourceName": "皮可敏美片菇",
-    "description": "",
-    "color": "#0ea5e9"
-  },
-  {
-    "id": "皮克敏明信片清單(掃描)",
-    "name": "皮克敏明信片清單(掃描)",
-    "sourceName": "皮克敏明信片清單(掃描)",
-    "description": "",
-    "color": "#8b5cf6"
+    "color": "#14b8a6",
+    "count": 0
   },
   {
     "id": "旅遊計畫",
     "name": "旅遊計畫",
     "sourceName": "旅遊計畫",
     "description": "",
-    "color": "#f59e0b"
+    "color": "#d946ef",
+    "count": 0
   },
   {
     "id": "喜愛的地點",
     "name": "喜愛的地點",
     "sourceName": "喜愛的地點",
     "description": "",
-    "color": "#10b981"
+    "color": "#0ea5e9",
+    "count": 0
   },
   {
     "id": "已加星號的地點",
     "name": "已加星號的地點",
     "sourceName": "已加星號的地點",
     "description": "",
-    "color": "#f43f5e"
-  },
-  {
-    "id": "台灣朝聖地圖",
-    "name": "台灣朝聖地圖",
-    "sourceName": "台灣朝聖地圖",
-    "description": "",
-    "color": "#6366f1"
-  },
-  {
-    "id": "東京好熱-全區地圖",
-    "name": "東京好熱-全區地圖",
-    "sourceName": "東京好熱-全區地圖",
-    "description": "",
-    "color": "#14b8a6"
-  },
-  {
-    "id": "台中",
-    "name": "台中",
-    "sourceName": "台中",
-    "description": "",
-    "color": "#d946ef"
-  },
-  {
-    "id": "颱風就獨立-花蓮",
-    "name": "颱風就獨立-花蓮",
-    "sourceName": "颱風就獨立-花蓮",
-    "description": "",
-    "color": "#0ea5e9"
-  },
-  {
-    "id": "皮克敏純點",
-    "name": "皮克敏純點",
-    "sourceName": "皮克敏純點",
-    "description": "",
-    "color": "#8b5cf6"
-  },
-  {
-    "id": "臺南人推薦的地方",
-    "name": "臺南人推薦的地方",
-    "sourceName": "臺南人推薦的地方",
-    "description": "",
-    "color": "#f59e0b"
-  },
-  {
-    "id": "野豬加九五-臺東",
-    "name": "野豬加九五-臺東",
-    "sourceName": "野豬加九五-臺東",
-    "description": "",
-    "color": "#10b981"
+    "color": "#8b5cf6",
+    "count": 0
   }
 ]
