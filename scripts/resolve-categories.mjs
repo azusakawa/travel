@@ -7,7 +7,6 @@
  *
  *   node scripts/resolve-categories.mjs               補齊所有缺類別的地點
  *   node scripts/resolve-categories.mjs --limit=50    只處理前 50 筆（測試）
- *   node scripts/resolve-categories.mjs --retry       重試先前查不到的地點
  *   node scripts/resolve-categories.mjs --headed      顯示瀏覽器
  *
  * 產出：data/categories.json（名稱 → 類別），可中斷續跑。
@@ -26,11 +25,15 @@ const CONFIG_PATH = path.join(ROOT, 'lists.config.json');
 const argv = process.argv.slice(2);
 const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? null;
 const HEADED = argv.includes('--headed');
-const RETRY = argv.includes('--retry');
 const LIMIT = Number(flag('limit') ?? 0);
 const CONCURRENCY = Number(flag('concurrency') ?? 8);
 
 const STATUS_RE = /(永續歇業|永久歇業|已歇業|暫時關閉|暫停營業|停止營業)/;
+// 這些類別太籠統，值得再查一次商家頁面拿更精確的類型（泰國餐廳、漢堡餐廳…）
+const GENERIC = new Set([
+  '餐廳', '餐館', '景點', '商店', '飯店', '酒店', '旅館', '其他', '未分類',
+  '綜合餐廳', '美食', '購物', '住宿',
+]);
 const clean = (s) => (s ?? '').replace(/\s+/g, '').replace(/[（）()【】\[\]｜|・·,，、。.\-—–'"“”]/g, '');
 const similar = (a, b) => {
   const x = clean(a);
@@ -61,7 +64,7 @@ async function main() {
     if (excluded.some((x) => raw.name.includes(x))) continue;
     for (const p of raw.places) {
       if (!p.name || /^[\d\s°'".,NSEW]+$/.test(p.name)) continue;
-      if (p.category && !STATUS_RE.test(p.category)) continue;
+      if (p.category && !STATUS_RE.test(p.category) && !GENERIC.has(p.category)) continue;
       if (seen.has(p.name)) continue;
       seen.add(p.name);
       targets.push(p.name);
@@ -69,7 +72,11 @@ async function main() {
   }
 
   const known = await readJson(OUT_PATH, {});
-  const todo = targets.filter((n) => (RETRY ? !known[n]?.category : !known[n]?.category && known[n] === undefined));
+  const isSpecific = (n) => {
+    const c = known[n]?.category;
+    return Boolean(c) && !GENERIC.has(c);
+  };
+  const todo = targets.filter((n) => !isSpecific(n));
   const list = LIMIT ? todo.slice(0, LIMIT) : todo;
   console.log(`需要查詢 ${todo.length} 筆，本次處理 ${list.length} 筆（併發 ${CONCURRENCY}）`);
 
@@ -104,7 +111,6 @@ async function main() {
     if (!title) return null;
 
     const body = await page.evaluate(() => document.body.innerText).catch(() => '');
-    if (STATUS_RE.test(body)) return null; // 已歇業頁面通常沒有類別
 
     const nameOk =
       similar(expectName, title) ||
@@ -117,24 +123,8 @@ async function main() {
       if (category && nameOk) return { category, title };
     } catch {}
 
-    // 有些面板的類別不是按鈕，而是資訊區的一般文字
-    const lines = await page.evaluate(() => {
-      const out = [];
-      for (const el of document.querySelectorAll('.W4Efsd')) {
-        for (const s of (el.innerText || '').split('\n')) {
-          const t = s.trim();
-          if (t) out.push(t);
-        }
-      }
-      return out;
-    });
-    const typeLike = lines.find(
-      (t) =>
-        t.length <= 15 &&
-        /[\u4e00-\u9fff]/.test(t) &&
-        !/(市|區|路|街|號|樓|電話|營業|歇業|關閉|暫停|評分|評論|\d{2,})/.test(t),
-    );
-    if (typeLike && nameOk) return { category: typeLike, title };
+    // 搜尋結果頁會把「暫時關閉」等字樣列在同一頁，不能據此判定已歇業；
+    // 沒有類別按鈕就不硬猜，交由呼叫端點開第一筆再讀。
     return null;
   };
 

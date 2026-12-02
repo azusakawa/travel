@@ -169,20 +169,39 @@ async function main() {
       let category = null;
       let categorySource = 'unknown';
 
+      // 「餐廳」「景點」這些值本身可能是 Google 的真實類別，不能任意捨棄；
+      // 只有清單名稱推出來的預設值才視為較不可靠。
+      const rawCat = canon(rawCategory);
+      const resolvedCat = resolvedCategory;
+
       if (override?.category) {
         category = canon(override.category);
         categorySource = 'override';
-      } else if (rawCategory && !STATUS_RE.test(rawCategory)) {
-        category = canon(rawCategory);
+      } else if (rawCat && !STATUS_RE.test(rawCategory)) {
+        category = rawCat;
         categorySource = 'google';
-      } else if (resolvedCategory && !STATUS_RE.test(resolvedCategory)) {
-        category = resolvedCategory;
+      } else if (resolvedCat && !STATUS_RE.test(resolvedCategory)) {
+        category = resolvedCat;
         categorySource = 'lookup';
       } else if (listDefault) {
         category = listDefault;
         categorySource = 'list';
       }
-      sources[categorySource] += 1;
+      // Google 只給「餐廳」這種籠統值時，用店名關鍵字補成更細的類別
+      if (category === '餐廳' || category === '餐館') {
+        const hint = keywordMap.find(
+          (m) =>
+            m.categoryGroup === '美食' &&
+            !['餐廳', '食堂', '餐館'].includes(m.category) &&
+            name.includes(m.keyword),
+        );
+        if (hint) {
+          category = canon(hint.category);
+          categorySource = 'name';
+        }
+      }
+
+      sources[categorySource] = (sources[categorySource] ?? 0) + 1;
 
       if (!category) category = '未分類';
 
@@ -275,7 +294,7 @@ async function main() {
       .join('　'),
   );
   console.log(
-    `類別來源：Google 清單列 ${sources.google}　查詢補齊 ${sources.lookup}　清單預設 ${sources.list}　手動 ${sources.override}`,
+    `類別來源：Google 清單列 ${sources.google}　查詢補齊 ${sources.lookup}　名稱補強 ${sources.name ?? 0}　清單預設 ${sources.list}　手動 ${sources.override}`,
   );
   console.log(`類別數：${categories.length}　已歇業：${places.filter((p) => p.closed).length}`);
 }

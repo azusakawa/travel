@@ -1012,16 +1012,16 @@
     "matched": ""
   },
   "大武濱海公園": {
-    "category": null,
-    "matched": null
+    "category": "公園",
+    "matched": "大武濱海公園"
   },
   "澎湖媽祖觀光文化園區": {
     "category": "旅遊景點",
     "matched": "澎湖媽祖觀光文化園區"
   },
   "砂卡礑步道": {
-    "category": null,
-    "matched": null
+    "category": "行山徑",
+    "matched": "砂卡礑步道"
   },
   "澎湖跨海大橋觀景迴廊": {
     "category": "觀景台",
@@ -1092,8 +1092,8 @@
     "matched": "羽粼落羽松"
   },
   "國立自然科學博物館植物園": {
-    "category": null,
-    "matched": null
+    "category": "植物園",
+    "matched": "國立自然科學博物館植物園"
   },
   "303新竹縣湖口鄉湖鏡村湖口老街": {
     "category": null,
@@ -1136,8 +1136,8 @@
     "matched": null
   },
   "旭丘指揮所": {
-    "category": null,
-    "matched": null
+    "category": "歷史遺址",
+    "matched": "旭丘指揮所"
   },
   "WALK IN - 林口檔案館店": {
     "category": "咖啡店",
@@ -1152,8 +1152,8 @@
     "matched": "結果"
   },
   "國立海洋科技博物館": {
-    "category": null,
-    "matched": null
+    "category": "海事博物館",
+    "matched": "國立海洋科技博物館"
   },
   "葉子祕境 森林豪華露營": {
     "category": null,
@@ -1212,8 +1212,8 @@
     "matched": "新竹香山財神廟"
   },
   "金山財神廟": {
-    "category": null,
-    "matched": null
+    "category": "道觀",
+    "matched": "金山財神廟"
   },
   "萬里情月老廟": {
     "category": "宗教場所",
@@ -1296,8 +1296,8 @@
     "matched": "旭海美景"
   },
   "臺南知事官邸": {
-    "category": null,
-    "matched": null
+    "category": "歷史建築",
+    "matched": "臺南知事官邸"
   },
   "淡水滬尾石滬-觀景平台": {
     "category": "觀景台",
@@ -1332,71 +1332,3263 @@
     "matched": "蘭陽博物館"
   },
   "野柳地質公園": {
-    "category": null,
-    "matched": null
+    "category": "自然保護區",
+    "matched": "野柳地質公園"
   },
   "野柳海洋世界": {
-    "category": null,
-    "matched": null
+    "category": "水族館",
+    "matched": "野柳海洋世界"
   },
   "外木山濱海風景區": {
-    "category": null,
-    "matched": null
+    "category": "適合游泳、浮潛，有峭壁景觀",
+    "matched": "結果"
   },
   "翡翠灣海水浴場": {
-    "category": null,
-    "matched": null
+    "category": "沙灘",
+    "matched": "翡翠灣海水浴場"
   },
   "基隆塔": {
-    "category": null,
-    "matched": null
+    "category": "觀景台",
+    "matched": "基隆塔"
   },
   "基隆嶼": {
-    "category": null,
-    "matched": null
+    "category": "島嶼",
+    "matched": "基隆嶼"
   },
   "Hidden Mini Zoo Bali": {
-    "category": null,
-    "matched": null
+    "category": "動物園",
+    "matched": "Hidden Mini Zoo Bali"
   },
   "朱銘美術館": {
-    "category": null,
-    "matched": null
+    "category": "藝術博物館",
+    "matched": "朱銘美術館"
   },
   "南雅奇岩": {
-    "category": null,
-    "matched": null
+    "category": "景點 · ",
+    "matched": "結果"
   },
   "九份老街": {
-    "category": null,
-    "matched": null
+    "category": "旅遊景點",
+    "matched": "九份老街"
   },
   "報時山觀景臺": {
-    "category": null,
-    "matched": null
+    "category": "觀景台",
+    "matched": "報時山觀景臺"
   },
   "陰陽海景觀台": {
-    "category": null,
-    "matched": null
+    "category": "觀景台",
+    "matched": "陰陽海景觀台"
   },
   "潤泰水泥鐵路 | 現存鐵路起點": {
-    "category": null,
-    "matched": null
+    "category": "行山徑",
+    "matched": "結果"
   },
   "大野狼與小綿羊岩": {
-    "category": null,
-    "matched": null
+    "category": "景點",
+    "matched": "大野狼與小綿羊岩"
   },
   "烏岩角觀景處": {
-    "category": null,
-    "matched": null
+    "category": "觀景台",
+    "matched": "烏岩角觀景處"
   },
   "仰角舶物 民權店": {
+    "category": "動物學博物館",
+    "matched": "仰角舶物 民權店"
+  },
+  "碧潭風景區": {
+    "category": "旅遊景點",
+    "matched": "碧潭風景區"
+  },
+  "後湖溪逐浪天梯": {
+    "category": "旅遊景點",
+    "matched": "後湖溪逐浪天梯"
+  },
+  "禾煦熊空茶園": {
+    "category": "有機農場",
+    "matched": "結果"
+  },
+  "國立臺灣歷史博物館": {
+    "category": "歷史博物館",
+    "matched": "國立臺灣歷史博物館"
+  },
+  "北村韓屋村": {
+    "category": "地標",
+    "matched": "北村韓屋村"
+  },
+  "微醺大飯店": {
     "category": null,
     "matched": null
   },
-  "碧潭風景區": {
+  "砂婆噹溪畔公園": {
+    "category": "公園",
+    "matched": "砂婆噹溪畔公園"
+  },
+  "明池": {
+    "category": "池塘",
+    "matched": "明池"
+  },
+  "北埔老街": {
+    "category": "文化地標",
+    "matched": "北埔老街"
+  },
+  "仙湖休閒農場": {
+    "category": "觀光農場",
+    "matched": "仙湖休閒農場"
+  },
+  "鳩之澤溫泉": {
+    "category": "溫泉浴場",
+    "matched": "鳩之澤溫泉"
+  },
+  "太平山林業鐵路|太平山站|": {
+    "category": "歷史地標",
+    "matched": "太平山林業鐵路_太平山站"
+  },
+  "跳石海景公車站牌": {
+    "category": "旅遊景點",
+    "matched": "跳石海景公車站牌"
+  },
+  "宜蘭-斑比山丘": {
+    "category": "動物園",
+    "matched": "宜蘭-斑比山丘"
+  },
+  "青青草原": {
+    "category": "有大片草地和溜滑梯的知名公園",
+    "matched": "結果"
+  },
+  "百果山探索樂園": {
+    "category": "主題公園",
+    "matched": "百果山探索樂園"
+  },
+  "關山隼F１小型賽車場&漆彈場&民宿": {
+    "category": "小型賽車場",
+    "matched": "關山隼F１小型賽車場&漆彈場&民宿"
+  },
+  "野森動物學校": {
+    "category": "動物園",
+    "matched": "結果"
+  },
+  "沙崙海水浴場": {
+    "category": "沙灘",
+    "matched": "沙崙海水浴場"
+  },
+  "芝蘭公園海上觀景平台": {
+    "category": "旅遊景點",
+    "matched": "芝蘭公園海上觀景平台"
+  },
+  "野趣森林": {
     "category": null,
     "matched": null
+  },
+  "橙香森林（橘子貝果/橘子香腸）": {
+    "category": "商店",
+    "matched": "橙香森林（橘子貝果/橘子香腸）"
+  },
+  "逸品町頂級水產鍋物": {
+    "category": null,
+    "matched": null
+  },
+  "阿婆狀元早點": {
+    "category": "早餐店",
+    "matched": "阿婆狀元早點"
+  },
+  "川-麻辣乾香鍋（店休星期一）": {
+    "category": null,
+    "matched": null
+  },
+  "美村點頭冰": {
+    "category": "冰品飲料店",
+    "matched": "美村點頭冰"
+  },
+  "桂山發電廠冰品部": {
+    "category": "冰品飲料店",
+    "matched": "桂山發電廠冰品部"
+  },
+  "蘭陽電廠-蘭陽福利社冰棒": {
+    "category": "冰品飲料店",
+    "matched": "蘭陽電廠-蘭陽福利社冰棒"
+  },
+  "乾媽黑糖冰店": {
+    "category": "餐廳",
+    "matched": "乾媽黑糖冰店"
+  },
+  "冰天地冰城": {
+    "category": "雪糕店",
+    "matched": "冰天地冰城"
+  },
+  "Jin Her 今鶴義式餐酒館公益店 - 早午餐 | 舒芙蕾 | 聚餐 | 台中美食": {
+    "category": null,
+    "matched": null
+  },
+  "金媽媽冰店": {
+    "category": "冰品飲料店",
+    "matched": "金媽媽冰店"
+  },
+  "綠豆皮工作室": {
+    "category": null,
+    "matched": null
+  },
+  "黑秀冰店": {
+    "category": "冰品飲料店",
+    "matched": "黑秀冰店"
+  },
+  "Tim castella": {
+    "category": "餅店",
+    "matched": "Tim castella"
+  },
+  "甜享空間/甜點/麵包蛋糕/伴手禮/基隆甜點/基隆塔伴手禮/義二路美食": {
+    "category": "餅店",
+    "matched": "甜享空間/甜點/麵包蛋糕/伴手禮/基隆甜點/基隆塔伴手禮/義二路美食"
+  },
+  "麵包美美子 Mimiko & Homemade Bread": {
+    "category": "餅店",
+    "matched": "麵包美美子 Mimiko & Homemade Bread"
+  },
+  "娜娜雪花冰 綿綿冰 舒芙蕾 豆花 銀耳蓮湯（‼️舒芙蕾僅平日供應｜假日🈚️供應）": {
+    "category": "冰品飲料店",
+    "matched": "娜娜雪花冰"
+  },
+  "WUYI梧藝花與糕": {
+    "category": "餅店",
+    "matched": "WUYI梧藝花與糕"
+  },
+  "YOGO-優格霜淇淋 信義威秀店": {
+    "category": "雪糕店",
+    "matched": "YOGO-優格霜淇淋 信義威秀店"
+  },
+  "四蒔甜點": {
+    "category": "甜品店",
+    "matched": "四蒔甜點義二店"
+  },
+  "H.YEN": {
+    "category": "甜品店",
+    "matched": "H.YEN"
+  },
+  "米琪淋乳凍蛋糕": {
+    "category": "餅店",
+    "matched": "米琪淋乳凍蛋糕"
+  },
+  "PuffuMomo餅乾泡芙": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "木柵製冰所（夏季限定）": {
+    "category": "冰品飲料店",
+    "matched": "木柵製冰所"
+  },
+  "莉香在淡水 IG：tamsuilovestory": {
+    "category": "甜品店",
+    "matched": "莉香在淡水 IG：tamsuilovestory"
+  },
+  "仌菓Gelato": {
+    "category": "雪糕店",
+    "matched": "仌菓Gelato"
+  },
+  "好正商行 HAO ZHENG": {
+    "category": "雪糕店",
+    "matched": "好正商行 HAO ZHENG"
+  },
+  "溫灶咖雞蛋糕": {
+    "category": "小吃攤",
+    "matched": "溫灶咖雞蛋糕"
+  },
+  "蜷尾家 甘味処": {
+    "category": "雪糕店",
+    "matched": "蜷尾家 甘味処"
+  },
+  "奉口冰室台南府城店（營業時間請看IG）": {
+    "category": "甜品餐廳",
+    "matched": "奉口冰室"
+  },
+  "嚴雪 雪花冰專賣店｜榴槤｜芒果｜草莓｜鬆餅｜下午茶": {
+    "category": "冰品飲料店",
+    "matched": "嚴雪 雪花冰專賣店"
+  },
+  "鹿港新祖宮(勅建天后宮)": {
+    "category": "宗教場所",
+    "matched": "鹿港新祖宮(勅建天后宮)"
+  },
+  "66cheesecake 板橋大遠百": {
+    "category": "餅店",
+    "matched": "66cheesecake 板橋大遠百"
+  },
+  "禾粿豆花": {
+    "category": "甜品餐廳",
+    "matched": "禾粿豆花"
+  },
+  "美雪冰菓室 2.0": {
+    "category": "冰品飲料店",
+    "matched": "美雪冰菓室 2.0"
+  },
+  "C’est bon 好吃派製造所": {
+    "category": "甜品店",
+    "matched": "C’est bon 好吃派製造所"
+  },
+  "悠喜泡芙專賣店": {
+    "category": "甜品店",
+    "matched": "悠喜泡芙專賣店"
+  },
+  "一茶甜品": {
+    "category": "甜品餐廳",
+    "matched": "一茶甜品"
+  },
+  "一碗甜一碗鹹 三重店-手工豆花 關東煮專門店（臨時店休公告於IG)": {
+    "category": "小食/零食吧",
+    "matched": "一碗甜一碗鹹 三重店-手工豆花 關東煮專門店（臨時店休公告於IG)"
+  },
+  "爸媽睡了-PamaSleepLa RetroGame 復古電玩喫茶": {
+    "category": "甜品餐廳",
+    "matched": "爸媽睡了PamaSleepLa - RetroGame Cafe 復古電玩喫茶"
+  },
+  "亞當他媽可麗餅": {
+    "category": "小吃店",
+    "matched": "亞當他媽可麗餅"
+  },
+  "林家茂子白糖粿蕃薯椪（原國華街口）": {
+    "category": "小吃攤",
+    "matched": "林家茂子白糖粿蕃薯椪（原國華街口）"
+  },
+  "章成麥芽餅-東區店": {
+    "category": "曲奇餅店",
+    "matched": "結果"
+  },
+  "比鄰手作美式甜點 (4/29-5/7店休) 泡芙專門店 Neighbors Baking": {
+    "category": "甜品店",
+    "matched": "比鄰手作美式甜點 泡芙專門店 Neighbors Baking"
+  },
+  "阿堯師雞蛋糕": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "Butter Roo": {
+    "category": "甜品店",
+    "matched": "Butter Roo"
+  },
+  "堯平布朗尼一店": {
+    "category": "甜品店",
+    "matched": "堯平布朗尼一店"
+  },
+  "溜溜糖自助剉冰豆花": {
+    "category": "冰品飲料店",
+    "matched": "溜溜糖自助剉冰豆花"
+  },
+  "LUMONE 鹿檬｜大里旗艦店｜檸檬甜點專賣店｜企業團購、彌月禮盒、伴手禮": {
+    "category": "甜品店",
+    "matched": "LUMONE 鹿檬｜大里旗艦店"
+  },
+  "那個年代杏仁豆腐冰": {
+    "category": "甜品餐廳",
+    "matched": "結果"
+  },
+  "蘭苑": {
+    "category": "和菓子餐廳",
+    "matched": "蘭苑"
+  },
+  "捲捲 TRDELNIK（煙囪捲專賣）": {
+    "category": null,
+    "matched": null
+  },
+  "秋甜kakigori 刨冰喫茶｜咖啡｜空間租借｜寵物友善（最後點餐19:30 or 完售）": {
+    "category": "冰品飲料店",
+    "matched": "秋甜kakigori 刨冰喫茶｜咖啡｜空間租借｜寵物友善（最後點餐19:30 or 完售）"
+  },
+  "不貳光車輪餅Mister Wheel (延吉店)客製化車輪餅（台北大安區延吉街必吃下午茶／台北好吃紅豆餅／車輪餅外送外帶推薦／婚禮迎賓企業公關活動點心）": {
+    "category": "甜品店",
+    "matched": "不貳光車輪餅｜台北下午茶外送・企業活動・客製化烙印・婚禮迎賓"
+  },
+  "玉冠嫩仙草-澎湖總店": {
+    "category": "甜品店",
+    "matched": "玉冠嫩仙草-澎湖總店"
+  },
+  "小日室 刨冰": {
+    "category": "冰品飲料店",
+    "matched": "小日室 刨冰"
+  },
+  "走裏冰室ZOULI": {
+    "category": "冰品飲料店",
+    "matched": "走裏冰室ZOULI"
+  },
+  "諾蔓麵包": {
+    "category": "餅店",
+    "matched": "諾蔓麵包"
+  },
+  "懷舊小棧杏仁豆腐冰": {
+    "category": "甜品餐廳",
+    "matched": "懷舊小棧杏仁豆腐冰"
+  },
+  "留酥LIO SUU酥餅專賣-台南店": {
+    "category": "甜品店",
+    "matched": "留酥LIO SUU酥餅專賣-台南店"
+  },
+  "MOGU KABI 夏威夷豆塔專賣店": {
+    "category": "甜品店",
+    "matched": "MOGU KABI 夏威夷豆塔專賣店"
+  },
+  "小滿西點": {
+    "category": "甜品店",
+    "matched": "小滿西點"
+  },
+  "嘉義品安豆漿豆花": {
+    "category": "甜品餐廳",
+    "matched": "嘉義品安豆漿豆花"
+  },
+  "花毛かき氷喫茶": {
+    "category": "冰品飲料店",
+    "matched": "花毛かき氷喫茶"
+  },
+  "BUTTER Hoboku Rakunojo": {
+    "category": "餐廳",
+    "matched": "BUTTER - Biei Pasture Diary Farm - Shop & Cafe"
+  },
+  "嗷嗷待舖": {
+    "category": "甜品店",
+    "matched": "嗷嗷待舖"
+  },
+  "八棟圓仔湯": {
+    "category": "甜品餐廳",
+    "matched": "八棟圓仔湯"
+  },
+  "劉芋仔蛋黃芋餅": {
+    "category": "甜品店",
+    "matched": "劉芋仔蛋黃芋餅"
+  },
+  "冰霖古早味豆花": {
+    "category": "甜品店",
+    "matched": "冰霖古早味豆花"
+  },
+  "慕魚鯛燒": {
+    "category": "甜品餐廳",
+    "matched": "結果"
+  },
+  "三日和菓｜日式手工甜點": {
+    "category": "日式糖果店",
+    "matched": "三日和菓｜日式手工甜點"
+  },
+  "Born Donut 生甜甜圈": {
+    "category": "餅店",
+    "matched": "Born Donut 生甜甜圈"
+  },
+  "寧夏夜市-林振櫂燒麻糬": {
+    "category": "甜品店",
+    "matched": "寧夏夜市-林振櫂燒麻糬"
+  },
+  "陳記泡泡冰創始店": {
+    "category": "甜品餐廳",
+    "matched": "陳記泡泡冰創始店"
+  },
+  "Chaup ! 轉角冰": {
+    "category": "餐廳",
+    "matched": "Chaup ! 轉角冰"
+  },
+  "Bula冷奶油咖椰吐司-台南總店": {
+    "category": "吐司餐廳",
+    "matched": "Bula冷奶油咖椰吐司-台南總店"
+  },
+  "森杉水果室": {
+    "category": "日式糖果店",
+    "matched": "森杉水果室"
+  },
+  "KANSYA Japanese Tea Salon 日本茶專門店": {
+    "category": "茶藝館",
+    "matched": "KANSYA Japanese Tea Salon 日本茶專門店"
+  },
+  "冰鄉": {
+    "category": "甜品餐廳",
+    "matched": "冰鄉"
+  },
+  "L'idée Sweet 時甜（敦化店）": {
+    "category": "甜品店",
+    "matched": "L'idée Sweet 時甜（敦化店）"
+  },
+  "北門號綿綿冰": {
+    "category": "冰品飲料店",
+    "matched": "北門號綿綿冰"
+  },
+  "冰ㄉ• かき氷": {
+    "category": "冰品飲料店",
+    "matched": "結果"
+  },
+  "TaSweet菓子屋": {
+    "category": "甜品店",
+    "matched": "TaSweet菓子屋"
+  },
+  "【烘焙DIY】甘單作-台南崇德店。": {
+    "category": "甜品店",
+    "matched": "【烘焙DIY】甘單作-台南崇德店。"
+  },
+  "BD.Teppanyaki （新鐵板料理）": {
+    "category": "鐵板燒餐廳",
+    "matched": "BD.Teppanyaki （新鐵板料理）"
+  },
+  "御品元冰火湯圓": {
+    "category": "樸實的湯圓店",
+    "matched": "結果"
+  },
+  "獻．烘焙 iminding": {
+    "category": "餅店",
+    "matched": "獻．烘焙 iminding"
+  },
+  "Spirited Bakery": {
+    "category": "甜品店",
+    "matched": "Spirited Bakery"
+  },
+  "想打滾": {
+    "category": "甜品店",
+    "matched": "想打滾"
+  },
+  "飛蘭可可[台灣黑巧克力/蘭花巧克力]": {
+    "category": "朱古力店",
+    "matched": "飛蘭可可[台灣黑巧克力/蘭花巧克力]"
+  },
+  "samooo杉沐冰淇淋": {
+    "category": "雪糕店",
+    "matched": "samooo杉沐冰淇淋"
+  },
+  "名產鶴乃子 石村萬盛堂 本店": {
+    "category": "和菓子餐廳",
+    "matched": "名產鶴乃子 石村萬盛堂 本店"
+  },
+  "Tomato": {
+    "category": null,
+    "matched": null
+  },
+  "這里恬冰菓室｜冷熱甜湯｜豆花｜雪花冰（最後 30 分鐘只剩外帶）": {
+    "category": "甜品餐廳",
+    "matched": "這里恬冰菓室"
+  },
+  "甜思特 高雄崛江店 高雄甜甜圈": {
+    "category": "餅店",
+    "matched": "甜思特 高雄崛江店 高雄甜甜圈"
+  },
+  "貝呢烘焙坊": {
+    "category": "餅店",
+    "matched": "貝呢烘焙坊"
+  },
+  "BREAD, ESPRESSO & 麵包店 咖啡廳 早午餐": {
+    "category": "餅店",
+    "matched": "BREAD, ESPRESSO & 麵包店 咖啡廳 早午餐"
+  },
+  "方人也鮮奶麻糬(江翠店)": {
+    "category": "餅店",
+    "matched": "方人也鮮奶麻糬(江翠店)"
+  },
+  "桑心合作社-桃米總店": {
+    "category": "小吃店",
+    "matched": "桑心合作社-桃米總店"
+  },
+  "Mr. 雪腐 公館店": {
+    "category": "甜品餐廳",
+    "matched": "Mr. 雪腐 公館店"
+  },
+  "偶泥二店出張所": {
+    "category": "餐廳",
+    "matched": "偶泥二店出張所"
+  },
+  "優鮮優格冰磚": {
+    "category": "冰品飲料店",
+    "matched": "Yogurt Ice Cube"
+  },
+  "libreadry 巢屋": {
+    "category": "餅店",
+    "matched": "libreadry 巢屋"
+  },
+  "水月手工冰棒": {
+    "category": "冰品飲料店",
+    "matched": "水月手工冰棒"
+  },
+  "Melting Finger 韓國馬卡龍專賣店(忠孝店)": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "東區粉圓": {
+    "category": "專售客製化冰品的熱鬧店鋪",
+    "matched": "結果"
+  },
+  "睿家米大福鹽埕店": {
+    "category": "甜品店",
+    "matched": "睿家米大福鹽埕店"
+  },
+  "兔子吃甜點（完全沒有現貨，請不要現場跑來購買）": {
+    "category": "餅店",
+    "matched": "兔子吃甜點（完全沒有現貨，請不要現場跑來購買）"
+  },
+  "坪庵": {
+    "category": "中式茶館",
+    "matched": "坪庵"
+  },
+  "C’est Bon十分": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "洋菓宅子 嘉義甜點、嘉義下午茶、老屋甜點": {
+    "category": "甜品店",
+    "matched": "洋菓宅子"
+  },
+  "活力站蒟蒻屋": {
+    "category": "甜品餐廳",
+    "matched": "活力站蒟蒻屋"
+  },
+  "春吉旺來冰": {
+    "category": "冰品飲料店",
+    "matched": "春吉旺來冰"
+  },
+  "克莉斯塔 福玄店": {
+    "category": "甜品店",
+    "matched": "克莉斯塔 福玄店"
+  },
+  "晴。晨甜點咖啡": {
+    "category": "甜品店",
+    "matched": "晴。晨甜點咖啡"
+  },
+  "酥式圈-法式千層甜甜圈｜台中十大伴手禮｜食尚玩家推薦｜台中三井outlet美食｜梧棲甜點伴手禮推薦｜沙鹿甜點｜梧棲童綜合": {
+    "category": "冬甩店",
+    "matched": "酥式圈-法式千層甜甜圈"
+  },
+  "禾雅堂經典乳酪蛋糕": {
+    "category": "餅店",
+    "matched": "禾雅堂經典乳酪蛋糕"
+  },
+  "阿洋義式冰淇淋": {
+    "category": "雪糕店",
+    "matched": "阿洋義式冰淇淋"
+  },
+  "台灣人ㄟ脆皮鮮奶甜甜圈晴光店": {
+    "category": "冬甩店",
+    "matched": "台灣人ㄟ脆皮鮮奶甜甜圈晴光店"
+  },
+  "君曜日奶蓋麻糬 休息日請看IG貼文": {
+    "category": "甜品店",
+    "matched": "君曜日奶蓋麻糬 休息日請看IG貼文"
+  },
+  "找到了可頌小売所": {
+    "category": "甜品店",
+    "matched": "找到了可頌小売所"
+  },
+  "空服員的手作甜點 忠孝店": {
+    "category": "甜品店",
+    "matched": "空服員的手作甜點 忠孝店"
+  },
+  "嗜甜漁港店": {
+    "category": "甜品店",
+    "matched": "嗜甜漁港店"
+  },
+  "王福芋圓": {
+    "category": "甜品餐廳",
+    "matched": "王福芋圓"
+  },
+  "小方糖甜品 Sugar Dessert": {
+    "category": null,
+    "matched": null
+  },
+  "八時神仙草 中山店": {
+    "category": "甜品餐廳",
+    "matched": "八時神仙草 中山店"
+  },
+  "宜蘭南澳建華冰店": {
+    "category": "雪糕店",
+    "matched": "宜蘭南澳建華冰店"
+  },
+  "慕嶼商行": {
+    "category": "甜品店",
+    "matched": "慕嶼商行"
+  },
+  "鹿鹿鬆餅屋": {
+    "category": "班戟店",
+    "matched": "鹿鹿鬆餅屋"
+  },
+  "夥房": {
+    "category": "藝術工作室",
+    "matched": "夥房"
+  },
+  "忘華刨冰": {
+    "category": "冰品飲料店",
+    "matched": "忘華刨冰｜黑糖刨冰 豆漿豆花 萬華燒仙草 萬華豆花"
+  },
+  "初春冰室": {
+    "category": "甜品餐廳",
+    "matched": "初春冰室"
+  },
+  "Nice Cream 勤美店": {
+    "category": "雪糕店",
+    "matched": "Nice Cream 勤美店"
+  },
+  "李克承博士故居 a-moom(新竹市)": {
+    "category": "甜品餐廳",
+    "matched": "李克承博士故居 a-moom(新竹市)"
+  },
+  "甄の豆花": {
+    "category": "甜品餐廳",
+    "matched": "甄の豆花"
+  },
+  "小亀有抹茶（低消每人一品項，可外帶）": {
+    "category": null,
+    "matched": null
+  },
+  "PAI PAI CANNOLI｜義大利卡諾里｜義式冰淇淋｜甜點｜咖啡｜中山站美食": {
+    "category": "甜品店",
+    "matched": "PAI PAI CANNOLI"
+  },
+  "午冬 5.TUNG": {
+    "category": "甜品店",
+    "matched": "午冬 5.TUNG"
+  },
+  "綠皮開心果 冰淇淋工坊": {
+    "category": "雪糕店",
+    "matched": "綠皮開心果"
+  },
+  "鹽埕茶町 Matcha City": {
+    "category": "雪糕店",
+    "matched": "鹽埕茶町 Matcha City"
+  },
+  "金雞母Jingimoo｜永康｜": {
+    "category": "甜品餐廳",
+    "matched": "金雞母Jingimoo｜永康｜"
+  },
+  "榕美樹館": {
+    "category": "甜品餐廳",
+    "matched": "榕美樹館"
+  },
+  "逸茶嶼 YICHA.YU-澎湖夏季飲品|白沙熱門茶飲|必喝茶飲|特色茶飲|人氣茶飲|推薦茶飲|打卡飲品|在地推薦飲料": {
+    "category": "中式茶館",
+    "matched": "逸茶嶼 YICHA.YU-"
+  },
+  "Melting Finger 韓國馬卡龍專賣店(赤峰店)": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "海明漾泰式料理景觀餐廳": {
+    "category": "泰國餐廳",
+    "matched": "海明漾泰式料理景觀餐廳"
+  },
+  "爛漫小料理": {
+    "category": null,
+    "matched": null
+  },
+  "景美山林茶園&山月茶屋": {
+    "category": "餐廳",
+    "matched": "景美山林茶園&山月茶屋"
+  },
+  "上善若水": {
+    "category": "公車站",
+    "matched": "結果"
+  },
+  "加路蘭遊憩區": {
+    "category": "景點",
+    "matched": "結果"
+  },
+  "啄木鳥的家 WPCASA": {
+    "category": null,
+    "matched": null
+  },
+  "大洲馬場": {
+    "category": null,
+    "matched": null
+  },
+  "鹿爺爺": {
+    "category": null,
+    "matched": null
+  },
+  "西米廚房惡魔泡菜": {
+    "category": "商店",
+    "matched": "西米廚房惡魔泡菜"
+  },
+  "北后寺・聽水(營業時間以IG公告為主)": {
+    "category": "咖啡店",
+    "matched": "北后寺・聽水(營業時間以IG公告為主)"
+  },
+  "豐春冰菓店": {
+    "category": "雪糕店",
+    "matched": "豐春冰菓店"
+  },
+  "松園別館": {
+    "category": "舊軍事辦公室中的文化中心",
+    "matched": "結果"
+  },
+  "舞鶴遺址(掃叭石柱)": {
+    "category": "公園",
+    "matched": "舞鶴遺址(掃叭石柱)"
+  },
+  "七星潭": {
+    "category": "沙灘",
+    "matched": "七星潭"
+  },
+  "慕谷慕魚|小天祥隧道": {
+    "category": "行山徑",
+    "matched": "結果"
+  },
+  "富味美之家/臺菜/私房家常料理/最後點餐20:10": {
+    "category": "餐廳",
+    "matched": "富味美之家/臺菜/私房家常料理/最後點餐20:10"
+  },
+  "大無敵烤肉飯-松山南京店": {
+    "category": "餐廳",
+    "matched": "大無敵烤肉飯-松山南京店"
+  },
+  "鯛抵嘉海鮮": {
+    "category": "餐廳",
+    "matched": "鯛抵嘉海鮮"
+  },
+  "捷絲旅 臺南虎山館": {
+    "category": null,
+    "matched": null
+  },
+  "校園小吃": {
+    "category": "餐廳",
+    "matched": "結果"
+  },
+  "沐川海㡳溫泉": {
+    "category": null,
+    "matched": null
+  },
+  "虎山渡假村-台南白河區關子嶺泡湯/泡溫泉 住宿/民宿 大眾湯/湯屋/露天湯池風呂/岩盤浴 不限時泡湯 親子景點/家庭旅遊 2026特色優質訂房推薦 PTT Dcard": {
+    "category": "酒店",
+    "matched": "虎山渡假村-台南白河區關子嶺泡湯/泡溫泉 住宿/民宿 大眾湯/湯屋/露天湯池風呂/岩盤浴 不限時泡湯 親子景點/家庭旅遊 2026特色優質訂房推薦 PTT Dcard"
+  },
+  "呆水溫泉": {
+    "category": "酒店",
+    "matched": "呆水溫泉"
+  },
+  "休日行旅": {
+    "category": null,
+    "matched": null
+  },
+  "帕鉑文旅 PAPO'A LABS": {
+    "category": null,
+    "matched": null
+  },
+  "竹亭咖啡": {
+    "category": "餐廳",
+    "matched": "竹亭咖啡"
+  },
+  "享溫泉": {
+    "category": null,
+    "matched": null
+  },
+  "藍圖咖啡餐廳│落羽松秘境│": {
+    "category": "餐廳",
+    "matched": "藍圖咖啡餐廳│落羽松秘境│"
+  },
+  "星龍花園咖啡": {
+    "category": "餐廳",
+    "matched": "星龍花園咖啡"
+  },
+  "雲頂咖啡": {
+    "category": "餐廳",
+    "matched": "雲頂咖啡"
+  },
+  "Dream House coffee": {
+    "category": "餐廳",
+    "matched": "Dream House coffee"
+  },
+  "樂爾公寓｜LORE HOTEL": {
+    "category": null,
+    "matched": null
+  },
+  "Basement Cafe 樓下咖啡": {
+    "category": "餐廳",
+    "matched": "Basement Cafe 樓下咖啡"
+  },
+  "大胖子水煎包": {
+    "category": "餐廳",
+    "matched": "大胖子水煎包"
+  },
+  "哇尼山海產店": {
+    "category": "中菜館",
+    "matched": "結果"
+  },
+  "萬福居極品紅燒豬腳": {
+    "category": "餐廳",
+    "matched": "萬福居極品紅燒豬腳"
+  },
+  "雲林鴨肉小吃店": {
+    "category": "餐廳",
+    "matched": "雲林鴨肉小吃店"
+  },
+  "廣記小吃店": {
+    "category": "餐廳",
+    "matched": "廣記小吃店"
+  },
+  "多肉系Succulent Curry 濃厚咖哩": {
+    "category": "餐廳",
+    "matched": "多肉系Succulent Curry 濃厚咖哩"
+  },
+  "新迦拿鍋燒專賣店": {
+    "category": "餐廳",
+    "matched": "新迦拿鍋燒專賣店"
+  },
+  "林家豬腳-屏東萬巒豬腳": {
+    "category": "食品製造商",
+    "matched": "結果"
+  },
+  "串在一起平價串燒-東區大安店": {
+    "category": "餐廳",
+    "matched": "串在一起平價串燒-東區大安店"
+  },
+  "厥楓流": {
+    "category": "餐廳",
+    "matched": "厥楓流"
+  },
+  "一抹鹽一點糖": {
+    "category": "餐廳",
+    "matched": "一抹鹽一點糖"
+  },
+  "傑克早點.便當店": {
+    "category": "餐廳",
+    "matched": "傑克早點.便當店"
+  },
+  "盧杯杯大腸滷肉飯早午餐": {
+    "category": "餐廳",
+    "matched": "盧杯杯大腸滷肉飯早午餐"
+  },
+  "望古瀑布": {
+    "category": "景點",
+    "matched": "望古瀑布"
+  },
+  "景觀餐廳(宜蘭狐狸村)": {
+    "category": "供應精緻餐點的高檔餐廳",
+    "matched": "結果"
+  },
+  "小東臭臭鍋": {
+    "category": "餐廳",
+    "matched": "小東臭臭鍋"
+  },
+  "小尚品精制鍋物-錦西店": {
+    "category": "餐廳",
+    "matched": "小尚品精制鍋物-錦西店"
+  },
+  "臥龍崗": {
+    "category": null,
+    "matched": null
+  },
+  "DOUZOU豆花": {
+    "category": "餐廳",
+    "matched": "DOUZOU豆花"
+  },
+  "巧克力雲莊": {
+    "category": "餐廳 · ",
+    "matched": "結果"
+  },
+  "溪頭自然教育園區": {
+    "category": "自然保護區",
+    "matched": "溪頭自然教育園區"
+  },
+  "滇發哥·雲南臭豆腐火鍋 忠孝店": {
+    "category": "餐廳",
+    "matched": "滇發哥·雲南臭豆腐火鍋 忠孝店"
+  },
+  "泰蝦小棧活蝦料理": {
+    "category": "餐廳",
+    "matched": "泰蝦小棧活蝦料理"
+  },
+  "老陳海南雞飯 逢甲店": {
+    "category": "餐廳",
+    "matched": "老陳海南雞飯 逢甲店"
+  },
+  "深森夏威夷生魚飯專賣店": {
+    "category": "夏威夷蓋飯專賣店",
+    "matched": "結果"
+  },
+  "蝶工坊": {
+    "category": "餐廳",
+    "matched": "蝶工坊"
+  },
+  "大風埕觀日峰": {
+    "category": "景點",
+    "matched": "大風埕觀日峰"
+  },
+  "鐵道藝術村": {
+    "category": "旅行社",
+    "matched": "贊助商廣告\n"
+  },
+  "阿布泡芙 シュークリーム cream puff": {
+    "category": "餅店",
+    "matched": "阿布泡芙 シュークリーム cream puff"
+  },
+  "隨意吃土羊料理店": {
+    "category": "餐廳",
+    "matched": "結果"
+  },
+  "湯棧 中清店": {
+    "category": "餐廳",
+    "matched": "湯棧 中清店"
+  },
+  "忘憂亭": {
+    "category": "觀景台 · ",
+    "matched": "結果"
+  },
+  "桃李河畔": {
+    "category": "餐廳",
+    "matched": "桃李河畔"
+  },
+  "國立東華大學": {
+    "category": "大學",
+    "matched": "國立東華大學"
+  },
+  "Mr. Moan 莫恩先生布丁店": {
+    "category": "甜品餐廳",
+    "matched": "Mr. Moan 莫恩先生布丁店"
+  },
+  "鯉魚潭": {
+    "category": "湖泊",
+    "matched": "鯉魚潭"
+  },
+  "清水斷崖": {
+    "category": "懸崖",
+    "matched": "清水斷崖"
+  },
+  "將軍好宅": {
+    "category": "古蹟博物館",
+    "matched": "將軍好宅"
+  },
+  "珍芳烏魚子見學工廠(需預約)": {
+    "category": "旅遊景點",
+    "matched": "珍芳烏魚子見學工廠(需預約)"
+  },
+  "宏裕行花枝丸館": {
+    "category": "旅遊景點",
+    "matched": "宏裕行花枝丸館"
+  },
+  "黃家粉圓冰": {
+    "category": "甜品店",
+    "matched": "黃家粉圓冰"
+  },
+  "台電北部展示館": {
+    "category": "博物館",
+    "matched": "台電北部展示館"
+  },
+  "逍遙園": {
+    "category": "歷史建築",
+    "matched": "逍遙園"
+  },
+  "臺灣鳳梨工場": {
+    "category": "博物館",
+    "matched": "臺灣鳳梨工場"
+  },
+  "彪琥 高雄民族店": {
+    "category": "鞋舖",
+    "matched": "彪琥 高雄民族店"
+  },
+  "三和瓦窯": {
+    "category": "歷史建築",
+    "matched": "三和瓦窯"
+  },
+  "袋寶觀光工場": {
+    "category": "旅遊景點",
+    "matched": "袋寶觀光工場"
+  },
+  "紅磚園邸": {
+    "category": "餐廳",
+    "matched": "紅磚園邸"
+  },
+  "紅頂穀創穀物文創樂園": {
+    "category": "旅遊景點",
+    "matched": "紅頂穀創穀物文創樂園"
+  },
+  "NineSky 九天": {
+    "category": "咖啡店",
+    "matched": "NineSky 九天"
+  },
+  "聖德宮": {
+    "category": "道觀",
+    "matched": "結果"
+  },
+  "三鶯之心": {
+    "category": "公園",
+    "matched": "三鶯之心"
+  },
+  "SUMMER’S TIME": {
+    "category": "咖啡店",
+    "matched": "SUMMER’S TIME"
+  },
+  "馥森阪治Trio": {
+    "category": "日式溫泉",
+    "matched": "馥森阪治Trio"
+  },
+  "金點草里驛棧": {
+    "category": "咖啡店",
+    "matched": "金點草里驛棧"
+  },
+  "石門婚紗廣場": {
+    "category": "旅遊景點",
+    "matched": "石門婚紗廣場"
+  },
+  "氧森谷花園餐廳": {
+    "category": "餐廳",
+    "matched": "氧森谷花園餐廳"
+  },
+  "空軍三重一村": {
+    "category": "歷史重演場域",
+    "matched": "結果"
+  },
+  "烘爐地南山福德宮": {
+    "category": "道觀",
+    "matched": "烘爐地南山福德宮"
+  },
+  "海想來": {
+    "category": "咖啡店",
+    "matched": "海想來"
+  },
+  "中角灣遊客中心": {
+    "category": "遊客中心",
+    "matched": "中角灣遊客中心"
+  },
+  "國立臺灣科學教育館": {
+    "category": "科學館",
+    "matched": "國立臺灣科學教育館"
+  },
+  "莎貝莉娜精靈印畫學院": {
+    "category": "旅遊景點",
+    "matched": "莎貝莉娜精靈印畫學院"
+  },
+  "宜蘭頭等倉 Heads Up": {
+    "category": "旅遊景點",
+    "matched": "宜蘭頭等倉 Heads Up"
+  },
+  "蘭楊蟹莊 親子釣蝦場": {
+    "category": "釣蝦場",
+    "matched": "蘭楊蟹莊 親子釣蝦場"
+  },
+  "森學苑": {
+    "category": "手工藝博物館",
+    "matched": "森學苑"
+  },
+  "宜蘭餅發明館": {
+    "category": "餡餅店",
+    "matched": "宜蘭餅發明館"
+  },
+  "蘭陽原創館": {
+    "category": "旅遊景點",
+    "matched": "蘭陽原創館"
+  },
+  "蜡藝蜡筆城堡": {
+    "category": "旅遊景點",
+    "matched": "蜡藝蜡筆城堡"
+  },
+  "得恩亞納社區": {
+    "category": "公共住宅",
+    "matched": "得恩亞納社區"
+  },
+  "歪歪球 Wild Wild Ball": {
+    "category": "旅遊景點",
+    "matched": "歪歪球 Wild Wild Ball"
+  },
+  "白日夢 自拍館 DayJaVu": {
+    "category": "攝影服務",
+    "matched": "白日夢 自拍館 DayJaVu"
+  },
+  "金車噶瑪蘭酒廠": {
+    "category": "蒸餾廠",
+    "matched": "金車噶瑪蘭酒廠"
+  },
+  "大鯖魚夢工廠": {
+    "category": "罐頭食品工廠",
+    "matched": "大鯖魚夢工廠"
+  },
+  "橘之鄉蜜餞形象館": {
+    "category": "旅遊景點",
+    "matched": "橘之鄉蜜餞形象館"
+  },
+  "安永心食館": {
+    "category": "旅遊景點",
+    "matched": "安永心食館"
+  },
+  "宜蘭忍者村": {
+    "category": "旅遊景點",
+    "matched": "宜蘭忍者村"
+  },
+  "宜蘭金特務007": {
+    "category": "室內遊樂場",
+    "matched": "宜蘭金特務007"
+  },
+  "霧裡村喫茶會所❗️為避免撲空，平日請提早預約！❗️平日不供餐": {
+    "category": "茶藝館",
+    "matched": "霧裡村喫茶會所❗️為避免撲空，平日請提早預約！❗️平日不供餐"
+  },
+  "養蜂人家蜂采館": {
+    "category": "養蜂農場",
+    "matched": "養蜂人家蜂采館"
+  },
+  "優遊吧斯鄒族文化部落": {
+    "category": "景點",
+    "matched": "優遊吧斯鄒族文化部落"
+  },
+  "蔡大頭甕烤雞": {
+    "category": "雞肉料理餐廳",
+    "matched": "蔡大頭甕烤雞"
+  },
+  "多林車站": {
+    "category": "火車站",
+    "matched": "多林車站"
+  },
+  "十字路車站": {
+    "category": "火車站",
+    "matched": "十字路車站"
+  },
+  "愛玉伯ㄟ厝 （沒有外帶）": {
+    "category": "甜品店",
+    "matched": "愛玉伯ㄟ厝 （沒有外帶）"
+  },
+  "貝兒絲樂園－悠遊英國主題館": {
+    "category": "主題公園",
+    "matched": "湯姆貝貝親子樂園-台中文心店"
+  },
+  "游芭絲鄒宴餐廳-YUPASU Tsou Restaurant-yupasu eabobonʉ": {
+    "category": null,
+    "matched": null
+  },
+  "HANA廚房": {
+    "category": "西餐廳",
+    "matched": "HANA廚房"
+  },
+  "五結燒餅宜蘭店": {
+    "category": "餐廳",
+    "matched": "五結燒餅宜蘭店"
+  },
+  "佐一茶屋": {
+    "category": null,
+    "matched": null
+  },
+  "空氣圖書館 AIR LIBRARY": {
+    "category": "火鍋餐廳",
+    "matched": "空氣圖書館 AIR LIBRARY"
+  },
+  "阿宏の家": {
+    "category": "親子餐廳",
+    "matched": "阿宏の家"
+  },
+  "新社梯田": {
+    "category": "旅遊景點",
+    "matched": "新社梯田"
+  },
+  "赤科山": {
+    "category": "山峰",
+    "matched": "赤科山"
+  },
+  "逐鹿傳說梅花鹿園": {
+    "category": "旅遊景點",
+    "matched": "逐鹿傳說梅花鹿園"
+  },
+  "旺萊山-愛情大草原": {
+    "category": "旅遊景點",
+    "matched": "旺萊山-愛情大草原"
+  },
+  "半天岩紫雲寺": {
+    "category": "宗教場所",
+    "matched": "半天岩紫雲寺"
+  },
+  "太平雲梯服務中心": {
+    "category": "旅客中心",
+    "matched": "太平雲梯服務中心"
+  },
+  "駁二藝術特區": {
+    "category": "藝術中心",
+    "matched": "駁二藝術特區"
+  },
+  "集集綠色隧道": {
+    "category": "旅遊景點",
+    "matched": "結果"
+  },
+  "碧湖山觀光茶園": {
+    "category": "3 星級飯店",
+    "matched": "結果"
+  },
+  "龍王金殿": {
+    "category": "歷史建築",
+    "matched": "龍王金殿"
+  },
+  "梅山太和振興宮": {
+    "category": "宗教場所",
+    "matched": "梅山太和振興宮"
+  },
+  "櫻之道": {
+    "category": "行山徑",
+    "matched": "櫻之道"
+  },
+  "豊合豐禾 景觀餐廳": {
+    "category": "台灣餐廳",
+    "matched": "豊合豐禾 景觀餐廳"
+  },
+  "文峰遊客中心": {
+    "category": "遊客中心",
+    "matched": "文峰遊客中心"
+  },
+  "朴子配天宮": {
+    "category": "宗教場所",
+    "matched": "朴子配天宮"
+  },
+  "如意檀香朴子店": {
+    "category": "宗教用品店",
+    "matched": "如意檀香朴子店"
+  },
+  "真好味 鴨滷飯": {
+    "category": null,
+    "matched": null
+  },
+  "佐登妮絲城堡": {
+    "category": "旅遊景點",
+    "matched": "佐登妮絲城堡"
+  },
+  "養樂多冰沙": {
+    "category": "冰沙店",
+    "matched": "養樂多冰沙"
+  },
+  "霞之道 北口": {
+    "category": "行山徑",
+    "matched": "霞之道 北口"
+  },
+  "清木屋せいもくや": {
+    "category": "カフェ・喫茶",
+    "matched": "清木屋せいもくや"
+  },
+  "嘉藝點水道頭文創聚落": {
+    "category": "旅遊景點",
+    "matched": "嘉藝點水道頭文創聚落"
+  },
+  "北歐工坊複合式餐廳": {
+    "category": null,
+    "matched": null
+  },
+  "國立故宮博物院南部院區": {
+    "category": "博物館",
+    "matched": "國立故宮博物院南部院區"
+  },
+  "成功食品廠(手工餅乾)": {
+    "category": "曲奇餅店",
+    "matched": "成功食品廠(手工餅乾)"
+  },
+  "阿美鳳梨": {
+    "category": "農場",
+    "matched": "阿美鳳梨"
+  },
+  "咩咩上樹萌寵樂園": {
+    "category": "主題公園",
+    "matched": "咩咩上樹萌寵樂園"
+  },
+  "嘉大昆蟲館": {
+    "category": "博物館",
+    "matched": "嘉大昆蟲館"
+  },
+  "國家廣播文物館": {
+    "category": "博物館",
+    "matched": "國家廣播文物館"
+  },
+  "幸福山丘": {
+    "category": "餅店",
+    "matched": "幸福山丘"
+  },
+  "冷研碳索館": {
+    "category": "旅遊景點",
+    "matched": "冷研碳索館"
+  },
+  "布袋五四三 布袋小鎮展示所": {
+    "category": "旅遊景點",
+    "matched": "布袋五四三 布袋小鎮展示所"
+  },
+  "口湖遊客中心": {
+    "category": "遊客中心",
+    "matched": "口湖遊客中心"
+  },
+  "布袋陳姐妹魚丸": {
+    "category": "熟食店",
+    "matched": "布袋陳姐妹魚丸"
+  },
+  "白水湖壽島": {
+    "category": "旅遊景點",
+    "matched": "白水湖壽島"
+  },
+  "蘿莎玫瑰山莊": {
+    "category": "花園",
+    "matched": "蘿莎玫瑰山莊"
+  },
+  "海綿集團-芋泥餅(布袋總店)": {
+    "category": "小吃店",
+    "matched": "結果"
+  },
+  "臺灣玻璃館": {
+    "category": "博物館",
+    "matched": "臺灣玻璃館"
+  },
+  "五元兩角": {
+    "category": null,
+    "matched": null
+  },
+  "國立臺灣工藝研究發展中心": {
+    "category": "設計、藝術和手工藝的現代中心",
+    "matched": "結果"
+  },
+  "千巧谷牛樂園牧場": {
+    "category": "旅遊景點",
+    "matched": "千巧谷牛樂園牧場"
+  },
+  "樂米工坊": {
+    "category": "旅遊景點",
+    "matched": "樂米工坊"
+  },
+  "雲林布袋戲館": {
+    "category": "古蹟博物館",
+    "matched": "雲林布袋戲館"
+  },
+  "福家草莓果園": {
+    "category": "果園",
+    "matched": "福家草莓果園"
+  },
+  "黃金蝙蝠生態館": {
+    "category": "動物學博物館",
+    "matched": "黃金蝙蝠生態館"
+  },
+  "椬梧滯洪池": {
+    "category": "旅遊景點 · ",
+    "matched": "結果"
+  },
+  "鵝媽媽鵝童驛站": {
+    "category": "商場",
+    "matched": "鵝媽媽鵝童驛站"
+  },
+  "劍湖山世界主題樂園": {
+    "category": "主題公園",
+    "matched": "劍湖山世界主題樂園"
+  },
+  "源順芝麻觀光油廠": {
+    "category": "食品供應商",
+    "matched": "源順芝麻觀光油廠"
+  },
+  "桂林映象會館": {
+    "category": "泰國餐廳",
+    "matched": "桂林映象會館"
+  },
+  "靈台山 建德寺 (地母廟)": {
+    "category": "道觀",
+    "matched": "古坑小坑仔-靈台山建德寺 (地母廟)"
+  },
+  "古坑服務區": {
+    "category": "收費道路休息站",
+    "matched": "古坑服務區"
+  },
+  "三秀園": {
+    "category": "花園",
+    "matched": "三秀園"
+  },
+  "鵝媽媽 鵝童樂園": {
+    "category": "主題公園",
+    "matched": "鵝媽媽 鵝童樂園"
+  },
+  "金鵬巾緻親子館 毛巾文創館": {
+    "category": "旅遊景點",
+    "matched": "金鵬巾緻親子館 毛巾文創館"
+  },
+  "馬蹄蛤主題館": {
+    "category": "海鮮餐廳",
+    "matched": "馬蹄蛤主題館"
+  },
+  "虎珍堂本舖｜雲林地瓜糕點專賣店": {
+    "category": "精品店",
+    "matched": "虎珍堂本舖｜雲林地瓜糕點專賣店"
+  },
+  "箔子寮喔熊藝術村": {
+    "category": "旅遊景點",
+    "matched": "箔子寮喔熊藝術村"
+  },
+  "雲嶺之丘": {
+    "category": "旅遊景點",
+    "matched": "雲嶺之丘"
+  },
+  "和田順奶酪製作所": {
+    "category": "甜品店",
+    "matched": "和田順奶酪製作所"
+  },
+  "欣欣生技食品股份有限公司": {
+    "category": "旅遊景點",
+    "matched": "欣欣生技食品股份有限公司"
+  },
+  "地耕味-玩味蕃樂園": {
+    "category": "旅遊景點",
+    "matched": "地耕味-玩味蕃樂園"
+  },
+  "苗栗陶瓷農創園區，穿龍驛站": {
+    "category": "博物館",
+    "matched": "苗栗陶瓷農創園區，穿龍驛站"
+  },
+  "虎珍堂 菓寮店": {
+    "category": "甜品店",
+    "matched": "結果"
+  },
+  "花蓮將軍府1936(免預約入園，加LINE官方好友享優惠)": {
+    "category": "旅遊景點",
+    "matched": "花蓮將軍府1936"
+  },
+  "芭崎休息區": {
+    "category": "公路休息站",
+    "matched": "芭崎休息區"
+  },
+  "山度空間": {
+    "category": "旅遊景點",
+    "matched": "山度空間"
+  },
+  "蜂之鄉 - 鳳林蜜蜂生態教育館": {
+    "category": "養蜂農場",
+    "matched": "蜂之鄉 - 鳳林蜜蜂生態教育館"
+  },
+  "理想PAARK水岸生活": {
+    "category": "旅遊景點",
+    "matched": "理想PAARK水岸生活"
+  },
+  "富興小火車": {
+    "category": "超級市場",
+    "matched": "富興小火車"
+  },
+  "花蓮縣消防局第二大隊豐濱分隊": {
+    "category": "消防局",
+    "matched": "花蓮縣消防局第二大隊豐濱分隊"
+  },
+  "花蓮縣富里鄉農會": {
+    "category": "食品供應商",
+    "matched": "結果"
+  },
+  "石門班哨角休憩區": {
+    "category": "公路休息站",
+    "matched": "石門班哨角休憩區"
+  },
+  "吉安好客藝術村": {
+    "category": "古蹟博物館",
+    "matched": "吉安好客藝術村"
+  },
+  "花蓮猛哥天空之鏡沙灘車": {
+    "category": "旅遊景點",
+    "matched": "花蓮猛哥天空之鏡沙灘車"
+  },
+  "張家樹園": {
+    "category": "觀光農場",
+    "matched": "張家樹園"
+  },
+  "花蓮雲山水夢幻湖": {
+    "category": "旅遊景點",
+    "matched": "花蓮雲山水夢幻湖"
+  },
+  "吉蒸牧場": {
+    "category": "牧牛場",
+    "matched": "吉蒸牧場"
+  },
+  "花蓮觀光糖廠": {
+    "category": "電動汽車充電站",
+    "matched": "花蓮觀光糖廠"
+  },
+  "二崁聚落保存區": {
+    "category": "歷史建築",
+    "matched": "二崁聚落保存區"
+  },
+  "蘭陽動植物王國": {
+    "category": "動物園",
+    "matched": "蘭陽動植物王國"
+  },
+  "奎壁山摩西分海": {
+    "category": "旅遊景點",
+    "matched": "奎壁山摩西分海"
+  },
+  "池東大菓葉玄武岩": {
+    "category": "旅遊景點",
+    "matched": "池東大菓葉玄武岩"
+  },
+  "風櫃聽濤": {
+    "category": "旅遊景點",
+    "matched": "風櫃聽濤"
+  },
+  "養樂多Yakult (中壢工廠)": {
+    "category": "鮮乳配送服務",
+    "matched": "結果"
+  },
+  "三仙塔": {
+    "category": "旅遊景點",
+    "matched": "三仙塔"
+  },
+  "兔樂園（同理心動物協會）": {
+    "category": "旅遊景點",
+    "matched": "兔樂園（同理心動物協會）"
+  },
+  "康倪海洋生技-丑丑館": {
+    "category": "旅遊景點",
+    "matched": "康倪海洋生技-丑丑館"
+  },
+  "西瀛虹橋": {
+    "category": "旅遊景點",
+    "matched": "西瀛虹橋"
+  },
+  "菓葉灰窯旅遊資訊站": {
+    "category": "旅遊景點",
+    "matched": "菓葉灰窯旅遊資訊站"
+  },
+  "菜園3D彩繪情人灣": {
+    "category": "旅遊景點",
+    "matched": "菜園3D彩繪情人灣"
+  },
+  "西吉嶼藍洞(北岸海蝕洞)": {
+    "category": "旅遊景點",
+    "matched": "西吉嶼藍洞(北岸海蝕洞)"
+  },
+  "中角灣國際衝浪基地": {
+    "category": "旅遊景點",
+    "matched": "中角灣國際衝浪基地"
+  },
+  "澎湖跨海大橋": {
+    "category": null,
+    "matched": null
+  },
+  "海上皇宮海洋牧場": {
+    "category": "養殖魚場",
+    "matched": "結果"
+  },
+  "南寮古厝": {
+    "category": "歷史建築",
+    "matched": "南寮古厝"
+  },
+  "小池角雙曲橋": {
+    "category": "橋樑",
+    "matched": "小池角雙曲橋"
+  },
+  "隘門沙灘": {
+    "category": "沙灘",
+    "matched": "隘門沙灘"
+  },
+  "半日閑馬公店 Leisure Time Dining": {
+    "category": "餐廳",
+    "matched": "半日閑馬公店 Leisure Time Dining"
+  },
+  "鯨魚洞": {
+    "category": "旅遊景點",
+    "matched": "鯨魚洞"
+  },
+  "澎湖水族館": {
+    "category": "水族館",
+    "matched": "澎湖水族館"
+  },
+  "篤行十村": {
+    "category": "歷史遺址",
+    "matched": "結果"
+  },
+  "後寮天堂路": {
+    "category": "海濱長廊",
+    "matched": "後寮天堂路"
+  },
+  "石油探索館": {
+    "category": "博物館",
+    "matched": "石油探索館"
+  },
+  "老梅迷宮": {
+    "category": "景點",
+    "matched": "老梅迷宮"
+  },
+  "大山休閒牧場": {
+    "category": "餐廳",
+    "matched": "大山休閒牧場"
+  },
+  "轉角秘密基地 【平、假日 皆為現場後位 無預約！】": {
+    "category": "餐廳",
+    "matched": "轉角秘密基地 【平、假日 皆為現場後位 無預約！】"
+  },
+  "白沙灣海水浴場": {
+    "category": "沙灘",
+    "matched": "白沙灣海水浴場"
+  },
+  "仙徠山莊景觀餐廳": {
+    "category": "餐廳",
+    "matched": "仙徠山莊景觀餐廳"
+  },
+  "新北市政府石門區山溪市民活動中心": {
+    "category": "表演場地",
+    "matched": "新北市政府石門區山溪市民活動中心"
+  },
+  "元寶土地公廟": {
+    "category": "宗教場所",
+    "matched": "元寶土地公廟"
+  },
+  "水銡利廚衛生活村": {
+    "category": "旅遊景點",
+    "matched": "水銡利廚衛生活村"
+  },
+  "安妮公主花園餐廳": {
+    "category": "餐廳",
+    "matched": "安妮公主花園餐廳"
+  },
+  "綠盈牧場": {
+    "category": "酪農場",
+    "matched": "綠盈牧場"
+  },
+  "友愛閤睏漫旅": {
+    "category": null,
+    "matched": null
+  },
+  "南岸山‧綺": {
+    "category": null,
+    "matched": null
+  },
+  "中山73影視藝文空間": {
+    "category": "文化中心",
+    "matched": "中山73影視藝文空間"
+  },
+  "臺中監獄矯正教育館": {
+    "category": "博物館",
+    "matched": "臺中監獄矯正教育館"
+  },
+  "司令大院子": {
+    "category": "當地歷史博物館",
+    "matched": "司令大院子"
+  },
+  "無待": {
+    "category": null,
+    "matched": null
+  },
+  "Canaan Beach Home": {
+    "category": "海灘俱樂部",
+    "matched": "Canaan Beach Home"
+  },
+  "Mây House Grandworld": {
+    "category": "3 星級飯店",
+    "matched": "結果"
+  },
+  "綠島涵館TUBE18": {
+    "category": null,
+    "matched": null
+  },
+  "Panslut": {
+    "category": "餐廳",
+    "matched": "Panslut"
+  },
+  "草山夜未眠景觀餐廳": {
+    "category": "餐廳",
+    "matched": "結果"
+  },
+  "初衣食午": {
+    "category": "西餐廳",
+    "matched": "初衣食午"
+  },
+  "豆邑室DOUYI": {
+    "category": "藝術工作室",
+    "matched": "豆邑室DOUYI"
+  },
+  "松柏軒景觀餐廳": {
+    "category": "餐廳",
+    "matched": "松柏軒景觀餐廳"
+  },
+  "YMS onefifteen 初衣食午": {
+    "category": "西餐廳",
+    "matched": "YMS onefifteen 初衣食午"
+  },
+  "POUYUENJI HILLS 寶元紀之丘": {
+    "category": "旅遊景點",
+    "matched": "POUYUENJI HILLS 寶元紀之丘"
+  },
+  "台南硓𥑮石．芳宅｜開放時間公告於官方社群": {
+    "category": "藝術中心",
+    "matched": "台南硓𥑮石．芳宅｜開放時間公告於官方社群"
+  },
+  "Entô": {
+    "category": null,
+    "matched": null
+  },
+  "Solar Table 於光": {
+    "category": null,
+    "matched": null
+  },
+  "坐看雲起時人文空間": {
+    "category": "餐廳",
+    "matched": "坐看雲起時人文空間"
+  },
+  "275飛揚俱樂部餐廳": {
+    "category": "餐廳",
+    "matched": "275飛揚俱樂部餐廳"
+  },
+  "艾米利亞 Western Cuisine": {
+    "category": "餐廳",
+    "matched": "艾米利亞 Western Cuisine"
+  },
+  "緩慢 大鵬灣": {
+    "category": null,
+    "matched": null
+  },
+  "不厝": {
+    "category": "文化地標",
+    "matched": "不厝"
+  },
+  "敬.人生": {
+    "category": null,
+    "matched": null
+  },
+  "平和居": {
+    "category": null,
+    "matched": null
+  },
+  "沐蒔居 Serene Musha": {
+    "category": null,
+    "matched": null
+  },
+  "CityHouse VIBE City Oasis": {
+    "category": null,
+    "matched": null
+  },
+  "美滿日光": {
+    "category": "餐廳",
+    "matched": "美滿日光"
+  },
+  "微漪金工": {
+    "category": "藝術工作室",
+    "matched": "微漪金工"
+  },
+  "天授庵": {
+    "category": "寺廟",
+    "matched": "天授庵"
+  },
+  "帕鉑舍旅": {
+    "category": null,
+    "matched": null
+  },
+  "星晨食坊": {
+    "category": "餐廳",
+    "matched": "星晨食坊"
+  },
+  "頭城": {
+    "category": null,
+    "matched": null
+  },
+  "由志園": {
+    "category": "花園",
+    "matched": "由志園"
+  },
+  "日月作物 老欉紅玉專門店 Sun Moon Crop Black Tea": {
+    "category": "茶葉店",
+    "matched": "日月作物 老欉紅玉專門店 Sun Moon Crop Black Tea"
+  },
+  "郭金山花生店": {
+    "category": null,
+    "matched": null
+  },
+  "兔宅子 | 以預約為主 |": {
+    "category": null,
+    "matched": null
+  },
+  "至善園": {
+    "category": "旅遊景點",
+    "matched": "至善園"
+  },
+  "Peppa": {
+    "category": "小餐館",
+    "matched": "Peppa"
+  },
+  "哈比雪兒親子餐廳｜平日預約制": {
+    "category": "親子餐廳",
+    "matched": "哈比雪兒親子餐廳"
+  },
+  "光之間 art space": {
+    "category": "藝術中心",
+    "matched": "光之間 art space"
+  },
+  "池上嗨咖電動車-台東池上旗艦館": {
+    "category": "租賃服務",
+    "matched": "池上嗨咖電動車-台東池上旗艦館"
+  },
+  "山川序足體養生會館(民生旗艦館)": {
+    "category": "按摩師",
+    "matched": "結果"
+  },
+  "山角鐵茶屋（預約制）": {
+    "category": "茶藝館",
+    "matched": "山角鐵茶屋（預約制）"
+  },
+  "太平圓山觀星平台 雲境心園": {
+    "category": "觀景台",
+    "matched": "太平圓山觀星平台 雲境心園"
+  },
+  "老梅綠石槽": {
+    "category": "自然保護區",
+    "matched": "老梅綠石槽"
+  },
+  "禪機山仙佛寺": {
+    "category": "宗教組織",
+    "matched": "禪機山仙佛寺"
+  },
+  "NIPPONIA 鞆 港町": {
+    "category": null,
+    "matched": null
+  },
+  "Bouillon 布雍家": {
+    "category": "小餐館",
+    "matched": "Bouillon 布雍家"
+  },
+  "蘭亭敘": {
+    "category": "按摩治療師",
+    "matched": "結果"
+  },
+  "Bun Bun 棒棒 中山店": {
+    "category": null,
+    "matched": null
+  },
+  "嗆司餐盒 Chance Bento Box": {
+    "category": "外送速遞餐廳",
+    "matched": "嗆司餐盒 Chance Bento Box"
+  },
+  "餅夫人煎餅果子豆腐腦": {
+    "category": "台灣餐廳",
+    "matched": "餅夫人煎餅果子豆腐腦"
+  },
+  "桂在禾理 SHIKAMOO": {
+    "category": "按摩治療師",
+    "matched": "桂在禾理 SHIKAMOO"
+  },
+  "柒息地串燒居酒屋 延吉店": {
+    "category": "日式串燒餐廳",
+    "matched": "柒息地串燒居酒屋 延吉店"
+  },
+  "珍珠坊 Pearl River - 台北福華大飯店": {
+    "category": "粵菜館",
+    "matched": "珍珠坊 Pearl River - 台北福華大飯店"
+  },
+  "一稻田": {
+    "category": "亞洲 Fusion 菜餐廳",
+    "matched": "一稻田"
+  },
+  "日向洋食": {
+    "category": "日式西餐廳",
+    "matched": "日向洋食"
+  },
+  "加爾各答印度料理": {
+    "category": "印度餐廳",
+    "matched": "加爾各答印度料理"
+  },
+  "Snail 蝸牛義大利餐廳 民生店": {
+    "category": "意大利餐廳",
+    "matched": "Snail 蝸牛義大利餐廳 民生店"
+  },
+  "parco義大利麵店": {
+    "category": "意大利餐廳",
+    "matched": "結果"
+  },
+  "道食樂韓式小吃": {
+    "category": "韓國餐廳",
+    "matched": "道食樂韓式小吃"
+  },
+  "滇味廚房": {
+    "category": "亞洲菜餐廳",
+    "matched": "結果"
+  },
+  "武鼎越豐": {
+    "category": "越南餐廳",
+    "matched": "武鼎越豐"
+  },
+  "鯨落食館": {
+    "category": "食堂與定食餐廳",
+    "matched": "鯨落食館"
+  },
+  "來得福川菜客家菜餐廳": {
+    "category": "中菜館",
+    "matched": "來得福川菜客家菜餐廳"
+  },
+  "熬SAUCE PASTA": {
+    "category": "餐廳",
+    "matched": "熬SAUCE PASTA"
+  },
+  "享點港式飲茶｜推薦養茶 點心餐廳｜人氣下午茶美食 家庭聚餐": {
+    "category": "港式茶餐廳",
+    "matched": "享點港式飲茶"
+  },
+  "泰美": {
+    "category": "泰國餐廳",
+    "matched": "泰美"
+  },
+  "Lisa泰式美食": {
+    "category": "泰國餐廳",
+    "matched": "Lisa泰式美食"
+  },
+  "阿叔燒肉 台北店 大巨蛋 國父紀念館 台北美食 聚餐 包廂 東區燒肉": {
+    "category": "日式燒肉餐廳",
+    "matched": "阿叔燒肉 台北店"
+  },
+  "波麗士美食廣場": {
+    "category": "餐廳",
+    "matched": "波麗士美食廣場"
+  },
+  "無理 WULI": {
+    "category": "餐廳",
+    "matched": "無理 WULI"
+  },
+  "Hooked burger": {
+    "category": "漢堡包餐廳",
+    "matched": "Hooked burger"
+  },
+  "上旺農家樂-預約制": {
+    "category": "餐廳",
+    "matched": "上旺農家樂-預約制"
+  },
+  "不一樣義大利麵、焗烤": {
+    "category": "意大利餐廳",
+    "matched": "不一樣義大利麵、焗烤"
+  },
+  "朱雀 𝑺𝑼𝒁𝑨𝑲𝑼 𝑪𝑼𝑹𝑹𝒀 𝑺𝑯𝑶𝑷": {
+    "category": "日式咖哩餐廳",
+    "matched": "結果"
+  },
+  "Benjamin Butter Steak & Frites": {
+    "category": "法國餐廳",
+    "matched": "Benjamin Butter Steak & Frites"
+  },
+  "善川食堂": {
+    "category": "餐廳",
+    "matched": "善川食堂"
+  },
+  "（บ้านกะเพรา)": {
+    "category": "ภัตตาคารอาหารไทย",
+    "matched": "（บ้านกะเพรา)"
+  },
+  "泰 Chill The Riverfront | 公館泰式料理 | 台北景觀餐廳 | 泰國餐廳": {
+    "category": "泰國餐廳",
+    "matched": "泰 Chill The Riverfront | 公館泰式料理 | 台北景觀餐廳 | 泰國餐廳"
+  },
+  "Runnyegg Burger": {
+    "category": "餐廳",
+    "matched": "Runnyegg Burger"
+  },
+  "七里亭茶食館": {
+    "category": "餐廳",
+    "matched": "七里亭茶食館"
+  },
+  "老童小吃部": {
+    "category": "台灣餐廳",
+    "matched": "老童小吃部"
+  },
+  "豪爽料理亭": {
+    "category": "小餐館",
+    "matched": "豪爽料理亭"
+  },
+  "炒燴香": {
+    "category": "中菜館",
+    "matched": "炒燴香"
+  },
+  "泰美利": {
+    "category": "泰國餐廳",
+    "matched": "泰美利"
+  },
+  "食勾伊の弁当": {
+    "category": "日本餐廳",
+    "matched": "食勾伊の弁当"
+  },
+  "燒肉 Aburu。大塚店": {
+    "category": "日式燒肉餐廳",
+    "matched": "燒肉 Aburu。大塚店"
+  },
+  "Meat Up 覓晌 台北西門店": {
+    "category": "現代美式餐廳",
+    "matched": "Meat Up 覓晌 台北西門店"
+  },
+  "泰不道地": {
+    "category": "泰國餐廳",
+    "matched": "泰不道地"
+  },
+  "拾煎鐵板燒": {
+    "category": "鐵板燒餐廳",
+    "matched": "拾煎鐵板燒"
+  },
+  "Open開房間桌遊餐酒館": {
+    "category": "餐廳",
+    "matched": "Open開房間桌遊餐酒館"
+  },
+  "泰純小吃部": {
+    "category": "泰國餐廳",
+    "matched": "泰純小吃部"
+  },
+  "哈哈羅55泰式船麵(信義店)": {
+    "category": "供應泰式麵食的休閒店鋪",
+    "matched": "結果"
+  },
+  "易歡美麻辣燙板橋館前店": {
+    "category": "餐廳",
+    "matched": "易歡美麻辣燙板橋館前店"
+  },
+  "夜暹羅": {
+    "category": "小餐館",
+    "matched": "夜暹羅"
+  },
+  "貝斯薇榳婚宴會館": {
+    "category": "婚禮場地",
+    "matched": "貝斯薇榳婚宴會館"
+  },
+  "蘿森麵麵": {
+    "category": "意大利麵食店",
+    "matched": "蘿森麵麵"
+  },
+  "Pasta Notte夜義": {
+    "category": "小餐館",
+    "matched": "Pasta Notte夜義"
+  },
+  "清珍鴨肉焿6/2、10、27-28店休": {
+    "category": "台灣餐廳",
+    "matched": "清珍鴨肉焿"
+  },
+  "IMOMENT CAFÉ 享當下 台南旗艦店": {
+    "category": "餐廳",
+    "matched": "IMOMENT CAFÉ 享當下 台南旗艦店"
+  },
+  "林太太手工石烤披薩(蘆洲店)炸雞/紙包雞/通心麵": {
+    "category": "薄餅外賣自取",
+    "matched": "林太太手工石烤披薩(蘆洲店)炸雞/紙包雞/通心麵"
+  },
+  "茂樹先生日本料理定食": {
+    "category": "日本餐廳",
+    "matched": "茂樹先生日本料理定食"
+  },
+  "HOLI Indian Restaurant (Chenggong) 活力印度餐廳 (竹北成功店)": {
+    "category": "印度餐廳",
+    "matched": "HOLI Indian Restaurant (Chenggong) 活力印度餐廳 (竹北成功店)"
+  },
+  "Lucky Da Dhaba": {
+    "category": "印度餐廳",
+    "matched": "Lucky Da Dhaba"
+  },
+  "閒人義麵屋/Restaurant/行天宮/一個人吃飯": {
+    "category": "意大利餐廳",
+    "matched": "閒人義麵屋/Restaurant/行天宮/一個人吃飯"
+  },
+  "0.0BurgerIn(重新裝潢中預計到6/20)": {
+    "category": "漢堡包餐廳",
+    "matched": "0.0BurgerIn"
+  },
+  "孔雀Le Paon（店休看IG）": {
+    "category": "小餐館",
+    "matched": "孔雀Le Paon"
+  },
+  "不好說。咖喱": {
+    "category": "日式咖哩餐廳",
+    "matched": "不好說。咖喱"
+  },
+  "貓捲蛋": {
+    "category": "日本餐廳",
+    "matched": "貓捲蛋"
+  },
+  "南野常作 - minamino": {
+    "category": "港式快餐店",
+    "matched": "南野常作 - minamino"
+  },
+  "金池Golden Pool - 大同店｜台南美食 ｜泰國料理｜寵物友善": {
+    "category": "泰國餐廳",
+    "matched": "金池Golden Pool"
+  },
+  "小王煮瓜": {
+    "category": "台灣餐廳",
+    "matched": "小王煮瓜"
+  },
+  "巷口船麵": {
+    "category": "泰國餐廳",
+    "matched": "巷口船麵"
+  },
+  "Kanokwan 老麵攤": {
+    "category": "泰國餐廳",
+    "matched": "Kanokwan 老麵攤"
+  },
+  "日落之後 11:00～21:00（或提早售完）私訊訂位用餐": {
+    "category": "餐廳",
+    "matched": "日落之後，"
+  },
+  "人和園餐廳": {
+    "category": "中菜館",
+    "matched": "人和園餐廳"
+  },
+  "小鳳泰式料理餐廳": {
+    "category": "泰國餐廳",
+    "matched": "小鳳泰式料理餐廳"
+  },
+  "永和樓(영화루)韓式中華料理店（直營信義店）": {
+    "category": "韓國餐廳",
+    "matched": "永和樓(영화루)韓式中華料理店（直營信義店）"
+  },
+  "正太酸菜魚&699起川菜吃到飽餐廳": {
+    "category": "餐廳",
+    "matched": "正太酸菜魚&788起川菜吃到飽餐廳"
+  },
+  "FINE PASTA": {
+    "category": "意大利餐廳",
+    "matched": "FINE PASTA"
+  },
+  "靜壽司": {
+    "category": "日本餐廳",
+    "matched": "靜壽司"
+  },
+  "小品雅廚": {
+    "category": "台灣餐廳",
+    "matched": "小品雅廚"
+  },
+  "鮮定味生猛海鮮": {
+    "category": "海鮮餐廳",
+    "matched": "結果"
+  },
+  "桃子日式小吃店": {
+    "category": "日本餐廳",
+    "matched": "桃子日式小吃店"
+  },
+  "人生豆腐": {
+    "category": "韓國餐廳",
+    "matched": "人生豆腐"
+  },
+  "焞粹": {
+    "category": "意大利餐廳",
+    "matched": "焞粹"
+  },
+  "凌晨湯品I棧": {
+    "category": "湯羹餐廳",
+    "matched": "凌晨湯品I棧"
+  },
+  "萬得富爸爸肉骨茶王中王美食網紅店": {
+    "category": "馬來西亞餐廳",
+    "matched": "萬得富爸爸肉骨茶王中王"
+  },
+  "肉骨潘 巴生肉骨茶專賣": {
+    "category": "馬來西亞餐廳",
+    "matched": "肉骨潘 巴生肉骨茶專賣"
+  },
+  "小樂精緻麵食館耕莘店": {
+    "category": "中式麵食店",
+    "matched": "小樂精緻麵食館耕莘店"
+  },
+  "巴生仔大馬料理店": {
+    "category": "馬來西亞餐廳",
+    "matched": "巴生仔大馬料理店"
+  },
+  "Burger O'clock": {
+    "category": "漢堡包餐廳",
+    "matched": "Burger O'clock"
+  },
+  "Tacos Luca #1": {
+    "category": null,
+    "matched": null
+  },
+  "東京。酒食製作所": {
+    "category": "餐廳",
+    "matched": "東京。酒食製作所"
+  },
+  "咖哩鬥陣": {
+    "category": "餐廳",
+    "matched": "咖哩鬥陣"
+  },
+  "雙月食品社 青島店": {
+    "category": "餐廳",
+    "matched": "雙月食品社 青島店"
+  },
+  "花琢日式料理": {
+    "category": "日本餐廳",
+    "matched": "花琢日式料理"
+  },
+  "爆汁老上海生煎內湖旗艦店": {
+    "category": "中菜館",
+    "matched": "爆汁老上海生煎內湖旗艦店"
+  },
+  "8818 比薩屋": {
+    "category": "薄餅餐廳",
+    "matched": "結果"
+  },
+  "Pasta & Co.": {
+    "category": "美式餐廳",
+    "matched": "Pasta & Co."
+  },
+  "漁寮食堂（週一、二公休｜寵物友善）": {
+    "category": "餐廳",
+    "matched": "漁寮食堂（汽車請停” 淡江大橋南側平面停車場”｜週一、二公休｜寵物友善）"
+  },
+  "大盛大叔 新台式蒙古烤肉": {
+    "category": "蒙古烤肉餐廳",
+    "matched": "大盛大叔 新台式蒙古烤肉"
+  },
+  "密·靈魂修復所MI/Soulrepair": {
+    "category": "多國菜餐廳",
+    "matched": "密·靈魂修復所MI/Soulrepair"
+  },
+  "吃麵(กินก๋วยเตี๋ยว)": {
+    "category": null,
+    "matched": null
+  },
+  "晉江茶堂": {
+    "category": "客家菜館",
+    "matched": "晉江茶堂"
+  },
+  "HiBoRu 嗨啵嚕 ハイボール": {
+    "category": null,
+    "matched": null
+  },
+  "MOOKU": {
+    "category": null,
+    "matched": null
+  },
+  "Meat Up 覓晌 中山店": {
+    "category": "美式餐廳",
+    "matched": "Meat Up 覓晌 中山店"
+  },
+  "温家堡燒肉吃到飽": {
+    "category": "日式燒肉餐廳",
+    "matched": "温家堡燒肉吃到飽"
+  },
+  "肉次方 燒肉放題 台北峨眉店": {
+    "category": "日式燒肉餐廳",
+    "matched": "肉次方 燒肉放題 台北峨眉店"
+  },
+  "上村牧場微風北車店": {
+    "category": null,
+    "matched": null
+  },
+  "Chris Cafe （港式餐廳）": {
+    "category": "港式茶餐廳",
+    "matched": "Chris Cafe （港式餐廳)"
+  },
+  "喃Nán": {
+    "category": "亞洲 Fusion 菜餐廳",
+    "matched": "喃Nán"
+  },
+  "Kagurazaka Cococino": {
+    "category": "意大利餐廳",
+    "matched": "Kagurazaka Cococino"
+  },
+  "Mr.uncle-大叔先生(公休和最新菜單請看FB或IG)": {
+    "category": "早午餐餐廳",
+    "matched": "Mr.uncle-大叔先生(公休和最新菜單請看FB或IG)"
+  },
+  "春川韓式小館": {
+    "category": "韓國餐廳",
+    "matched": "春川韓式小館"
+  },
+  "瑞波咖哩Rebel curry|無訂位|寵物友善|台中晚餐|台中宵夜|西區美食": {
+    "category": "日式咖哩餐廳",
+    "matched": "瑞波咖哩Rebel curry|無訂位|寵物友善|台中晚餐|台中宵夜|西區美食"
+  },
+  "峰巢堂料理廳": {
+    "category": "多國菜餐廳",
+    "matched": "峰巢堂料理廳"
+  },
+  "今鶴 - 安平店": {
+    "category": null,
+    "matched": null
+  },
+  "誠序臺菜料理｜中式熱炒餐廳、商務 家庭 尾牙聚餐｜麥田生啤｜母親節首選（5/2、3、9、10）": {
+    "category": "台灣餐廳",
+    "matched": "誠序臺菜料理"
+  },
+  "Luby Kitchen 義式料理X義式鍋物": {
+    "category": "意大利餐廳",
+    "matched": "Luby Kitchen 義式料理X義式鍋物"
+  },
+  "火星 Cafe Mars & Puppet Works": {
+    "category": "餐廳",
+    "matched": "火星 Cafe Mars & Puppet Works"
+  },
+  "喫飯食堂": {
+    "category": "台灣餐廳",
+    "matched": "喫飯食堂"
+  },
+  "阿西小吃店": {
+    "category": "台灣餐廳",
+    "matched": "阿西小吃店"
+  },
+  "永林綜合料理 Yonlin Restaurant": {
+    "category": "餐廳",
+    "matched": "永林綜合料理 Yonlin Restaurant"
+  },
+  "韓味食足鳳山店": {
+    "category": "韓國餐廳",
+    "matched": "韓味食足鳳山店"
+  },
+  "湫禾 和牛壽喜燒": {
+    "category": "壽喜燒餐廳",
+    "matched": "湫禾 和牛壽喜燒"
+  },
+  "阿嬤家漁村料理": {
+    "category": "台灣餐廳",
+    "matched": "阿嬤家漁村料理"
+  },
+  "啢啢餐桌 Liang Liang Table": {
+    "category": "亞洲菜餐廳",
+    "matched": "啢啢餐桌"
+  },
+  "椰兄泰式料理餐廳 中山店": {
+    "category": "泰國餐廳",
+    "matched": "椰兄泰式料理餐廳 中山店"
+  },
+  "HALOA POKE 夏威夷拌飯 中山店": {
+    "category": "夏威夷餐廳",
+    "matched": "HALOA POKE 夏威夷拌飯 中山店"
+  },
+  "金沐子健康餐盒": {
+    "category": "健康食品餐廳",
+    "matched": "金沐子健康餐盒"
+  },
+  "貓薄荷披薩": {
+    "category": "薄餅餐廳",
+    "matched": "貓薄荷披薩"
+  },
+  "gros bec 法式烤雞": {
+    "category": null,
+    "matched": null
+  },
+  "霞飛驛歐法西餐": {
+    "category": "意大利餐廳",
+    "matched": "霞飛驛歐法西餐"
+  },
+  "笠原麵食館": {
+    "category": "中式麵食店",
+    "matched": "笠原麵食館"
+  },
+  "重順川菜餐廳": {
+    "category": "四川酒家",
+    "matched": "重順川菜餐廳"
+  },
+  "BONA您好": {
+    "category": "餐廳",
+    "matched": "BONA您好"
+  },
+  "御田屋台.日式關東煮.おでん": {
+    "category": "關東煮餐廳",
+    "matched": "御田屋台.日式關東煮.おでん"
+  },
+  "港Soul港式料理餐廳-中壢店": {
+    "category": "港式茶餐廳",
+    "matched": "港Soul港式料理餐廳-中壢店"
+  },
+  "阿銘越南法國麵包(原阿箴越南法國麵包)": {
+    "category": "越南餐廳",
+    "matched": "阿銘越南法國麵包(原阿箴越南法國麵包)"
+  },
+  "司機俱樂部": {
+    "category": "台灣餐廳",
+    "matched": "司機俱樂部"
+  },
+  "Garden 313": {
+    "category": "韓國餐廳",
+    "matched": "Garden 313"
+  },
+  "坐著做。海鮮丼飯專門店（大同店）": {
+    "category": "海鮮丼餐廳",
+    "matched": "坐著做。海鮮丼飯專門店（大同店）"
+  },
+  "印渡風情印度餐廳師大店": {
+    "category": "印度餐廳",
+    "matched": "印渡風情印度餐廳師大店"
+  },
+  "和也 串燒專門 桃園中正店": {
+    "category": "日式烤雞串餐廳",
+    "matched": "結果"
+  },
+  "日日享食（無訂位服務，最後點餐15:30，國定假日酌收5%服務費": {
+    "category": "早午餐餐廳",
+    "matched": "日日享食"
+  },
+  "LA-墨川樟茶烤鴨/安平店": {
+    "category": "四川酒家",
+    "matched": "LA-墨川樟茶烤鴨/安平店"
+  },
+  "ORIGEN 純正西班牙餐廳": {
+    "category": "餐廳",
+    "matched": "ORIGEN 純正西班牙餐廳"
+  },
+  "Arang雅朗韓食堂": {
+    "category": "韓國餐廳",
+    "matched": "Arang雅朗韓食堂"
+  },
+  "屬於你的咖喱Sunil's Curry": {
+    "category": "印度餐廳",
+    "matched": "屬於你的咖喱Sunil's Curry"
+  },
+  "日鏟鐵板燒炒飯（怡東店）": {
+    "category": "餐廳",
+    "matched": "日鏟鐵板燒炒飯（怡東店）"
+  },
+  "肥窩咖啡": {
+    "category": "早午餐餐廳",
+    "matched": "肥窩咖啡"
+  },
+  "上享庭園餐廳": {
+    "category": "粵菜館",
+    "matched": "上享庭園餐廳"
+  },
+  "一樣 YEE YUNG": {
+    "category": "韓國餐廳",
+    "matched": "一樣 YEE YUNG"
+  },
+  "汐止天然茶莊田媽媽": {
+    "category": "餐廳",
+    "matched": "汐止天然茶莊田媽媽"
+  },
+  "幸福小廚": {
+    "category": "餐廳",
+    "matched": "幸福小廚"
+  },
+  "大丸家": {
+    "category": "餐廳",
+    "matched": "大丸家"
+  },
+  "黑馬小廚": {
+    "category": "餐廳",
+    "matched": "黑馬小廚"
+  },
+  "吃飯看海": {
+    "category": "餐廳",
+    "matched": "吃飯看海"
+  },
+  "秈鮨和食行": {
+    "category": "餐廳",
+    "matched": "秈鮨和食行"
+  },
+  "橋山.壽喜燒 すき焼き專門店 はしやま": {
+    "category": "餐廳",
+    "matched": "橋山.壽喜燒 すき焼き專門店 はしやま"
+  },
+  "TAVOLA di ISOLA": {
+    "category": null,
+    "matched": null
+  },
+  "台南孔廟前巷50號廚房": {
+    "category": "餐廳",
+    "matched": "台南孔廟前巷50號廚房"
+  },
+  "YoYo韓式飯捲-鐵粉們我們回來了啦!💖LINE也可以線上點餐唷💖美味甜點全日供應，歡迎大家來品嚐超好吃的甜點😋": {
+    "category": "米食餐廳",
+    "matched": "YoYo韓式飯捲"
+  },
+  "LOST and Found": {
+    "category": "早午餐餐廳",
+    "matched": "結果"
+  },
+  "MR87": {
+    "category": null,
+    "matched": null
+  },
+  "富林（饗林）鐵板燒": {
+    "category": "鐵板燒餐廳",
+    "matched": "富林（饗林）鐵板燒"
+  },
+  "BON MEINGERDA": {
+    "category": null,
+    "matched": null
+  },
+  "宮本武丼 | 直火燒肉丼 x 拉麵專門店 | 彰化市彰美店": {
+    "category": "日本餐廳",
+    "matched": "宮本武丼 | 直火燒肉丼 x 拉麵專門店 | 彰化市彰美店"
+  },
+  "見麵聊 CAFE 行善店": {
+    "category": "餐廳",
+    "matched": "見麵聊 CAFE 行善店"
+  },
+  "稲町家香料咖哩 中山本舖(中山運動中心旁)": {
+    "category": "日式咖哩餐廳",
+    "matched": "稲町家香料咖哩 中山本舖"
+  },
+  "九月茶餐廳": {
+    "category": "港式茶餐廳",
+    "matched": "九月茶餐廳"
+  },
+  "春月日式食堂": {
+    "category": "日本餐廳",
+    "matched": "春月日式食堂"
+  },
+  "JAI宅 義大利麵 西門店": {
+    "category": "意大利餐廳",
+    "matched": "JAI宅 義大利麵 西門店"
+  },
+  "艾隆義式美食": {
+    "category": "意大利餐廳",
+    "matched": "艾隆義式美食"
+  },
+  "祇園.禪院壽喜燒專門店 すき焼き專門店": {
+    "category": "餐廳",
+    "matched": "祇園.禪院壽喜燒專門店"
+  },
+  "小螺波 西門店 - 台灣螺螄粉領導品牌": {
+    "category": "餐廳",
+    "matched": "小螺波 西門店 - 台灣螺螄粉領導品牌"
+  },
+  "禾記茶餐廳大安店": {
+    "category": "港式茶餐廳",
+    "matched": "禾記茶餐廳大安店"
+  },
+  "樂野食": {
+    "category": "西餐廳",
+    "matched": "樂野食"
+  },
+  "山壹旗魚3/27~29(五～日）下午公休": {
+    "category": null,
+    "matched": null
+  },
+  "青嬌膠原麵館": {
+    "category": "台灣餐廳",
+    "matched": "青嬌膠原麵館"
+  },
+  "金晶雞 | GINGIN CHICKEN | 最後加點時間為營業時間結束的半小時以前": {
+    "category": "亞洲菜餐廳",
+    "matched": "金晶雞 | GINGIN CHICKEN | 最後加點時間為營業時間結束的半小時以前"
+  },
+  "GYUU NIKU ステーキ專門店": {
+    "category": "牛丼屋",
+    "matched": "GYUU NIKU ステーキ專門店"
+  },
+  "Aroma Trattoria Toscana": {
+    "category": "意大利餐廳",
+    "matched": "Aroma Trattoria Toscana"
+  },
+  "泰國小館": {
+    "category": "供應泰國美食的簡約餐館",
+    "matched": "結果"
+  },
+  "POPINA": {
+    "category": "歐陸餐廳",
+    "matched": "POPINA"
+  },
+  "Casanova 義大利餐廳": {
+    "category": "意大利餐廳",
+    "matched": "Casanova 義大利餐廳"
+  },
+  "漢南洞24小時馬鈴薯豬骨湯": {
+    "category": null,
+    "matched": null
+  },
+  "胖胖豬": {
+    "category": "加工肉品店",
+    "matched": "胖胖豬 Panpanju"
+  },
+  "百年土種蔘雞湯": {
+    "category": "韓國餐廳",
+    "matched": "백년토종삼계탕 百年土種蔘雞湯 大安忠孝店"
+  },
+  "慕十里韓式燒肉高雄左營店": {
+    "category": "韓式燒烤餐廳",
+    "matched": "慕十里韓式燒肉高雄左營店"
+  },
+  "鳥苑Torien Yakitori": {
+    "category": "日式烤雞串餐廳",
+    "matched": "鳥苑Torien Yakitori"
+  },
+  "樂壽司 美式加州壽司": {
+    "category": null,
+    "matched": null
+  },
+  "參食穗咖哩 30CURRY": {
+    "category": "餐廳",
+    "matched": "參食穗咖哩 30CURRY"
+  },
+  "梨谷-韓式鐵板炭火烤肉 信義ATT店": {
+    "category": "餐廳",
+    "matched": "梨谷-韓式鐵板炭火烤肉 信義ATT店"
+  },
+  "旭集 和食集錦 微風店": {
+    "category": "日本餐廳",
+    "matched": "旭集 和食集錦 微風店"
+  },
+  "hechino做茶菜大墩店": {
+    "category": "台灣餐廳",
+    "matched": "hechino做茶菜大墩店"
+  },
+  "蓋子普拉斯小餐館-新生店": {
+    "category": "餐廳",
+    "matched": "蓋子普拉斯小餐館-新生店"
+  },
+  "米家廚房義大利麵": {
+    "category": "意大利餐廳",
+    "matched": "米家廚房義大利麵"
+  },
+  "安平貴記美食文化館": {
+    "category": "台灣餐廳",
+    "matched": "安平貴記美食文化館"
+  },
+  "五月雪客家私房珍釀": {
+    "category": "客家菜館",
+    "matched": "五月雪客家私房珍釀"
+  },
+  "今鶴義式餐酒館逢甲店": {
+    "category": "意大利餐廳",
+    "matched": "今鶴義式料理Jinher - 逢甲店｜生日慶生｜早午餐｜逢甲美食｜寵物友善"
+  },
+  "哞屋Mon wo": {
+    "category": "日本餐廳",
+    "matched": "哞屋Mon wo"
+  },
+  "十巷咖哩": {
+    "category": "日式咖哩餐廳",
+    "matched": "十巷咖哩"
+  },
+  "佐藤咖哩 復興店": {
+    "category": "日式咖哩餐廳",
+    "matched": "佐藤咖哩 復興店"
+  },
+  "小狐狸咖哩 LITTLE FOX CURRY": {
+    "category": "餐廳",
+    "matched": "小狐狸咖哩 LITTLE FOX CURRY"
+  },
+  "通庵 熟成咖哩": {
+    "category": "日式咖哩餐廳",
+    "matched": "結果"
+  },
+  "澄居燒肉-公益店": {
+    "category": "日式燒肉餐廳",
+    "matched": "澄居燒肉-公益店"
+  },
+  "与玥樓頂級粵菜餐廳": {
+    "category": "粵菜館",
+    "matched": "与玥樓頂級粵菜餐廳"
+  },
+  "Curry Lab. Tokyo": {
+    "category": "日式咖哩餐廳",
+    "matched": "結果"
+  },
+  "知心寮": {
+    "category": "關東煮餐廳",
+    "matched": "知心寮"
+  },
+  "505 thai泰式餐廳 ~星期六及國定假日沒有開放訂位/沒有提供外帶外送的服務": {
+    "category": null,
+    "matched": null
+  },
+  "冬蒔茶屋 (冬天限定4/13開始休假) 安永心食館內3樓，現場人潮不定為避免等候，請先線上預約": {
+    "category": "餐廳",
+    "matched": "冬蒔茶屋，安永心食館內3樓"
+  },
+  "諾諾索 Non Lo So 義式料理一中店": {
+    "category": "意大利餐廳",
+    "matched": "諾諾索 Non Lo So 義式料理一中店"
+  },
+  "番紅花城土耳其餐廳": {
+    "category": "土耳其餐廳",
+    "matched": "番紅花城土耳其餐廳"
+  },
+  "港都熱炒 民生東旗艦店Gandou restaurant(Minsheng East Road store)": {
+    "category": "台灣餐廳",
+    "matched": "港都熱炒 民生東旗艦店"
+  },
+  "風火山林": {
+    "category": "輕食餐廳",
+    "matched": "風火山林"
+  },
+  "飯後Shokugo｜波奇碗｜夏威夷生魚飯｜新鮮果昔 Yogurt Smoothies｜居酒食堂": {
+    "category": "餐廳",
+    "matched": "飯後Shokugo｜波奇碗｜夏威夷生魚飯｜新鮮果昔 Yogurt Smoothies｜居酒食堂"
+  },
+  "MR.GAPAO嘎拋先生-打拋專賣店": {
+    "category": "泰國餐廳",
+    "matched": "MR.GAPAO嘎拋先生-打拋專賣店"
+  },
+  "MOGU": {
+    "category": "時裝店",
+    "matched": "然後furthermore by MOGU"
+  },
+  "IKIGAI燒肉專門店 三越A8店": {
+    "category": "日式燒肉餐廳",
+    "matched": "IKIGAI燒肉專門店 三越A8店"
+  },
+  "食堂大河 (預約請line) 電話17時後接聽": {
+    "category": "日本餐廳",
+    "matched": "食堂大河(預約請Line，電話5點後接聽)"
+  },
+  "串燒殿 敦南本店": {
+    "category": "餐廳",
+    "matched": "串燒殿 敦南本店"
+  },
+  "佐樂和食": {
+    "category": "日本餐廳",
+    "matched": "佐樂和食"
+  },
+  "Vie a la 鄉食村活 restaurant & cafe": {
+    "category": "法國餐廳",
+    "matched": "Vie a la 鄉食村活 restaurant & cafe"
+  },
+  "小松丼丼": {
+    "category": "日本餐廳",
+    "matched": "結果"
+  },
+  "石對 小料理所/日式刨冰": {
+    "category": "和菓子餐廳",
+    "matched": "石對 小料理所/日式刨冰"
+  },
+  "Noki 洋和食": {
+    "category": "日式西餐廳",
+    "matched": "Noki 洋和食"
+  },
+  "釜山韓式料理": {
+    "category": "韓國餐廳",
+    "matched": "結果"
+  },
+  "青沐河粉": {
+    "category": "越式河粉餐廳",
+    "matched": "青沐河粉"
+  },
+  "八棧食堂": {
+    "category": "台灣餐廳",
+    "matched": "八棧食堂"
+  },
+  "AGA DELI a.k.a. AGA BURGER": {
+    "category": "漢堡包餐廳",
+    "matched": "AGA DELI (AGA BURGER)"
+  },
+  "Brayy 茶食空間 彰化店": {
+    "category": "餐廳",
+    "matched": "Brayy 茶食空間 彰化店"
+  },
+  "得魚食堂": {
+    "category": "日本餐廳",
+    "matched": "得魚食堂"
+  },
+  "國王の大肉排": {
+    "category": "日式咖哩餐廳",
+    "matched": "國王の大肉排"
+  },
+  "泰市場 大直英迪格店": {
+    "category": "泰國餐廳",
+    "matched": "泰市場 大直英迪格店"
+  },
+  "羊老饕 吃到飽（原不打羊-麥寮店）": {
+    "category": "餐廳",
+    "matched": "羊老饕 吃到飽"
+  },
+  "猿燒 季節料理-羅東店": {
+    "category": "日本餐廳",
+    "matched": "猿燒 季節料理-羅東店"
+  },
+  "鰻胖子": {
+    "category": "日本餐廳",
+    "matched": "結果"
+  },
+  "菁芳園 落羽松景觀餐廳": {
+    "category": "餐廳",
+    "matched": "菁芳園 落羽松景觀餐廳"
+  },
+  "台中市東區高麗屋": {
+    "category": "韓國餐廳",
+    "matched": "台中市東區高麗屋"
+  },
+  "午鯖": {
+    "category": "食堂與定食餐廳",
+    "matched": "午鯖"
+  },
+  "伍参港.熱炒.定食": {
+    "category": "海鮮餐廳",
+    "matched": "伍参港.熱炒.定食"
+  },
+  "蔚稻食堂": {
+    "category": "食堂與定食餐廳",
+    "matched": "蔚稻食堂"
+  },
+  "樂翔港式飲茶-板橋美食-餐廳-Restaurants": {
+    "category": "酒樓",
+    "matched": "樂翔港式飲茶-板橋美食-餐廳-Restaurants"
+  },
+  "小仙粥麵館": {
+    "category": null,
+    "matched": null
+  },
+  "森林仁 親蔬食coffee&brunch(10歲以下禁止內用)": {
+    "category": "素食餐廳",
+    "matched": "森林仁 親蔬食 10歲以下建議外帶"
+  },
+  "南山炸豬排남산돈까스 中山南西": {
+    "category": null,
+    "matched": null
+  },
+  "拌公室": {
+    "category": "韓國餐廳",
+    "matched": "拌公室"
+  },
+  "RJ Lazy Cheese": {
+    "category": "美式餐廳",
+    "matched": "RJ Lazy Cheese"
+  },
+  "義麵屋 南京店": {
+    "category": "意大利餐廳",
+    "matched": "義麵屋 南京店"
+  },
+  "螺螄福rose food正宗柳州螺螄粉(信義店)": {
+    "category": null,
+    "matched": null
+  },
+  "桂田酒店_阿力海百匯餐廳": {
+    "category": "自助餐餐廳",
+    "matched": "桂田酒店_阿力海百匯餐廳"
+  },
+  "鴻園海鮮餐廳": {
+    "category": "海鮮餐廳",
+    "matched": "鴻園海鮮餐廳"
+  },
+  "鳳城燒臘粵菜": {
+    "category": "供應經典熱炒料理的愜意餐廳",
+    "matched": "結果"
+  },
+  "江浙知味村": {
+    "category": "浙菜/浙江菜館",
+    "matched": "江浙知味村"
+  },
+  "羊哥炒飯【天天吃羊哥younger and younger😁】、三重美食、三和夜市美食、三重炒飯、三重炒羊肉、文化北路美食、排隊美食、台北橋美食、附近美食、隱藏美食": {
+    "category": "餐廳",
+    "matched": "羊哥炒飯【天天吃羊哥younger and younger😁】、三重美食、三和夜市美食、三重炒飯、三重炒羊肉、文化北路美食、排隊美食、台北橋美食、附近美食、隱藏美食"
+  },
+  "Chef 78": {
+    "category": "雞肉料理餐廳",
+    "matched": "Chef 78"
+  },
+  "味珍香卜肉店": {
+    "category": "台灣餐廳",
+    "matched": "味珍香卜肉店"
+  },
+  "十六宅燒肉": {
+    "category": "餐廳",
+    "matched": "十六宅燒肉"
+  },
+  "十六鮨 割烹": {
+    "category": "壽司店",
+    "matched": "十六鮨"
+  },
+  "Whole康私廚": {
+    "category": "健康食品餐廳",
+    "matched": "Whole康私廚"
+  },
+  "首爾豬": {
+    "category": "韓式燒烤餐廳",
+    "matched": "首爾豬"
+  },
+  "鐵F.f Teppanyaki台中博館店": {
+    "category": "鐵板燒餐廳",
+    "matched": "鐵F.f Teppanyaki台中博館店"
+  },
+  "哈喀Pizza城": {
+    "category": "薄餅餐廳",
+    "matched": "哈喀Pizza城"
+  },
+  "大王韓式烤鰻魚 대왕장어구이": {
+    "category": "韓國餐廳",
+    "matched": "大王韓式烤鰻魚 대왕장어구이"
+  },
+  "霸味薑母鴨-內湖旗艦店": {
+    "category": "簡樸的火鍋餐廳",
+    "matched": "結果"
+  },
+  "豬豬 JUJU POCHA 쭈쭈포차": {
+    "category": "한식당",
+    "matched": "豬豬 JUJU POCHA 쭈쭈포차"
+  },
+  "一千零一夜廚房": {
+    "category": "中東餐廳",
+    "matched": "一千零一夜廚房"
+  },
+  "蝦味鮮 活蝦料理": {
+    "category": "海鮮餐廳",
+    "matched": "蝦味鮮 活蝦料理"
+  },
+  "중앙해장 中央韓鍋酒舍 台中公益店": {
+    "category": null,
+    "matched": null
+  },
+  "FORE 直火料理 台中店": {
+    "category": null,
+    "matched": null
+  },
+  "Restaurant Go.老吳的西洋料理": {
+    "category": "現代法國餐廳",
+    "matched": "Restaurant Go.老吳的西洋料理"
+  },
+  "常綠燒肉": {
+    "category": "日式燒肉餐廳",
+    "matched": "常綠燒肉"
+  },
+  "男朋友•家/男朋友餐盒": {
+    "category": "健康食品餐廳",
+    "matched": "男朋友•家/男朋友餐盒"
+  },
+  "武吉蛋包飯": {
+    "category": "日式西餐廳",
+    "matched": "武吉蛋包飯"
+  },
+  "大鮨灣 日本料理": {
+    "category": "日本餐廳",
+    "matched": "大鮨灣 日本料理"
+  },
+  "邀月茶坊Yaoyue Teahouse24H": {
+    "category": "茶藝館",
+    "matched": "邀月茶坊Yaoyue Teahouse24H"
+  },
+  "小主廚鐡板料理": {
+    "category": "鐵板燒餐廳",
+    "matched": "小主廚鐡板料理"
+  },
+  "屋台天川（無法先訂位）": {
+    "category": "餐廳",
+    "matched": "屋台天川"
+  },
+  "은하동(銀河洞-韓式pocha)": {
+    "category": "하이킹코스",
+    "matched": "銀河洞"
+  },
+  "SALT&STONE 南港Lalaport餐廳": {
+    "category": "加州餐廳",
+    "matched": "SALT&STONE LaLaport 南港餐廳"
+  },
+  "Sky Lab": {
+    "category": "餐廳",
+    "matched": "結果"
+  },
+  "又一間商行SPAGHETTI（無訂位服務，營業時間為最後點餐時間）": {
+    "category": "意大利餐廳",
+    "matched": "又一間商行SPAGHETTI（無訂位服務，營業時間為最後點餐時間）"
+  },
+  "猿燒さる宜蘭店": {
+    "category": "日本餐廳",
+    "matched": "猿燒さる宜蘭店"
+  },
+  "夏夕夏景 桃園景觀餐廳": {
+    "category": "台灣餐廳",
+    "matched": "夏夕夏景"
+  },
+  "空蟬亭": {
+    "category": "日本餐廳",
+    "matched": "空蟬亭 Taipei"
+  },
+  "吉比鮮釀餐廳 - 台北南西店 GBA Brewery Restaurant - Taipei Nanxi Store": {
+    "category": "餐廳",
+    "matched": "吉比鮮釀餐廳 - 台北南西店 GBA Brewery Restaurant - Taipei Nanxi Store"
+  },
+  "月見 Meet the Moon日式料理": {
+    "category": "食堂與定食餐廳",
+    "matched": "月見 Meet the Moon日式料理"
+  },
+  "羅本家咖哩大同店（恕不接受訂位）": {
+    "category": "日式咖哩餐廳",
+    "matched": "羅本家咖哩大同店"
+  },
+  "waku waku burger 101店": {
+    "category": "漢堡包餐廳",
+    "matched": "waku waku burger"
+  },
+  "Oldies Burger 歐帝斯美墨餐廳": {
+    "category": "美式墨西哥菜餐廳",
+    "matched": "Oldies Burger 歐帝斯美墨餐廳"
+  },
+  "老阿太餐館 | 東北鐵鍋燉 | 眷村菜 | 台中宵夜餐廳": {
+    "category": "中菜館",
+    "matched": "老阿太餐館 | 東北鐵鍋燉 | 眷村菜 | 台中宵夜餐廳"
+  },
+  "竺扶大班燒味": {
+    "category": "粵菜館",
+    "matched": "竺扶大班燒味(灣仔)"
+  },
+  "萩椛牛かつ專門店（安平店）炸牛排燒肉｜燒肉定食｜個人燒肉｜商業午餐（打烊前一小時最後點餐）": {
+    "category": "日本餐廳",
+    "matched": "萩椛牛かつ專門店(安平店)"
+  },
+  "Sober & Burger": {
+    "category": "漢堡包餐廳",
+    "matched": "Sober & Burger"
+  },
+  "一品活蝦市府店": {
+    "category": "海鮮餐廳",
+    "matched": "一品活蝦市府店"
+  },
+  "螺絲瑪莉義麵坊": {
+    "category": "意大利餐廳",
+    "matched": "螺絲瑪莉義麵坊"
+  },
+  "鐵 F.f 小餐廳(無菜單1F)": {
+    "category": null,
+    "matched": null
+  },
+  "榕髦 · Rong mau": {
+    "category": "意大利餐廳",
+    "matched": "榕髦 · Rong mau"
+  },
+  "絨比喫茶のんびり": {
+    "category": "日本餐廳",
+    "matched": "絨比喫茶"
+  },
+  "青沐 (中山店)": {
+    "category": "供應西式料理的時髦餐廳",
+    "matched": "結果"
+  },
+  "今日魚市 光華三創店": {
+    "category": "日本餐廳",
+    "matched": "今日魚市 光華三創店"
+  },
+  "路易奇電力公司 信義電廠 | 信義區燒肉": {
+    "category": "日式燒肉餐廳",
+    "matched": "路易奇電力公司 信義電廠"
+  },
+  "雙月食品社 板橋店": {
+    "category": "台灣餐廳",
+    "matched": "雙月食品社 板橋店"
+  },
+  "DOUBLE SINGLE 2（西門街頭店）": {
+    "category": "美式餐廳",
+    "matched": "DOUBLE SINGLE 2（西門街頭店）"
+  },
+  "新田鰻味屋 中山店": {
+    "category": "鰻魚料理餐廳",
+    "matched": "新田鰻味屋 中山店"
+  },
+  "北方便當": {
+    "category": "餐廳",
+    "matched": "北方便當"
+  },
+  "職人丼深夜食堂 信義店": {
+    "category": "餐廳",
+    "matched": "職人丼深夜食堂 信義店"
+  },
+  "觀荷": {
+    "category": "餐廳",
+    "matched": "觀荷"
+  },
+  "豆哥冰淇淋豆腐(一心店）": {
+    "category": "餐廳",
+    "matched": "豆哥冰淇淋豆腐(一心店）"
+  },
+  "檳榔律馳名叻沙": {
+    "category": "餐廳",
+    "matched": "檳榔律馳名叻沙"
+  },
+  "亞丁尼義式麵屋 一中店": {
+    "category": "餐廳",
+    "matched": "亞丁尼義式麵屋 一中店"
+  },
+  "貓頭鷹廣場": {
+    "category": "餐廳",
+    "matched": "貓頭鷹廣場"
+  },
+  "貓門珈琲": {
+    "category": "咖啡店",
+    "matched": "貓門珈琲"
+  },
+  "Encore Là par Yao丨法式餐酒館": {
+    "category": "法國餐廳",
+    "matched": "結果"
+  },
+  "0km山物所": {
+    "category": "商店",
+    "matched": "0km山物所"
+  },
+  "寶藏巖文化村–寶村柑仔店": {
+    "category": "商店",
+    "matched": "寶藏巖文化村–寶村柑仔店"
+  },
+  "乾杯燒肉居酒屋 台中中港店": {
+    "category": null,
+    "matched": null
+  },
+  "皮諾可泡沫紅茶店": {
+    "category": "小餐館",
+    "matched": "皮諾可泡沫紅茶店"
+  },
+  "烏崁99食堂 [土雞城|燒烤|熱炒|啤酒Bar]": {
+    "category": null,
+    "matched": null
+  },
+  "今鶴Jinher 義式咖啡早午餐餐酒館 -安平店": {
+    "category": "餐廳",
+    "matched": "今鶴Jinher 義式咖啡早午餐餐酒館 -安平店"
+  },
+  "燒究食寓 萬華店": {
+    "category": "餐廳",
+    "matched": "燒究食寓 萬華店"
+  },
+  "inari Izakaya 現代居酒屋": {
+    "category": null,
+    "matched": null
+  },
+  "彌室 The Miz 珈琲餐酒": {
+    "category": null,
+    "matched": null
+  },
+  "CAJU": {
+    "category": null,
+    "matched": null
+  },
+  "Hërs biströ她/的餐酒": {
+    "category": null,
+    "matched": null
+  },
+  "茶航AirlineTeaShop南機場第一航廈": {
+    "category": null,
+    "matched": null
+  },
+  "岑林綠豆沙 南京店": {
+    "category": null,
+    "matched": null
+  },
+  "參杯Threecups-永和店": {
+    "category": null,
+    "matched": null
+  },
+  "北門綠豆沙牛乳大王": {
+    "category": null,
+    "matched": null
+  },
+  "曾氏福建炒麵 高雄楠梓店": {
+    "category": "麵店",
+    "matched": "曾氏福建炒麵 高雄楠梓店"
+  },
+  "一樂涼麵.牛肉湯": {
+    "category": "餐廳",
+    "matched": "一樂涼麵.牛肉湯"
+  },
+  "台南飲料店": {
+    "category": null,
+    "matched": null
+  },
+  "龍仔の麵": {
+    "category": "餐廳",
+    "matched": "龍仔の麵"
+  },
+  "巷仔麵": {
+    "category": "餐廳",
+    "matched": "巷仔麵"
+  },
+  "大舅媽鍋貼": {
+    "category": null,
+    "matched": null
+  },
+  "Pasta à Pepe 佩佩奶奶大份量義大利麵 民生敦化店": {
+    "category": "餐廳",
+    "matched": "Pasta à Pepe 佩佩奶奶大份量義大利麵 民生敦化店"
+  },
+  "姥饕雞肉飯 乾拌麵": {
+    "category": "餐廳",
+    "matched": "姥饕雞肉飯 乾拌麵"
+  },
+  "享食義大利麵": {
+    "category": "餐廳",
+    "matched": "結果"
+  },
+  "麵老大 中正區美食": {
+    "category": null,
+    "matched": null
+  },
+  "拉麵らぁ麺魚堺-中山店": {
+    "category": "拉麵店",
+    "matched": "拉麵らぁ麺魚堺-中山店"
+  },
+  "鎮源麵攤": {
+    "category": "麵店",
+    "matched": "鎮源麵攤"
+  },
+  "食為天麵食館": {
+    "category": "中式麵食店",
+    "matched": "食為天麵食館"
+  },
+  "麵屋海鳴": {
+    "category": "拉麵店",
+    "matched": "麵屋海鳴"
+  },
+  "面線町": {
+    "category": "麵店",
+    "matched": "面線町"
+  },
+  "采岩堂 抄手麵食館-京站店": {
+    "category": "中式麵食店",
+    "matched": "采岩堂 抄手麵食館-京站店"
+  },
+  "二屋牡蠣拉麵": {
+    "category": "拉麵店",
+    "matched": "二屋牡蠣拉麵"
+  },
+  "Churchill's Sausages": {
+    "category": null,
+    "matched": null
+  },
+  "HALAL MOON CURRY HOUSE穆屋咖哩": {
+    "category": "中東餐廳",
+    "matched": "HALAL MOON CURRY HOUSE穆屋咖哩"
+  },
+  "mois cafe": {
+    "category": "餐廳",
+    "matched": "mois cafe"
   }
 }

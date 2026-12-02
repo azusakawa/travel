@@ -82,7 +82,8 @@ npm run dev
 2. 清單列上抓到的 Google 類別
 3. `data/categories.json`（`npm run resolve` 逐筆查到的商家類別）
 4. 清單名稱的預設類別（例如「咖啡店」清單裡的漏網地點）
-5. 未分類
+5. 店名關鍵字（僅在 Google 只給「餐廳」這種籠統值時，用 `scripts/category-map.json` 補成咖哩店、壽司店等）
+6. 未分類
 
 同一種地點的寫法會收斂（`CATEGORY_CANON`，例如「咖啡店／咖啡專賣店 → 咖啡廳」）；大類判斷在 `CATEGORY_GROUP_RULES`，可自行增減關鍵字。
 
