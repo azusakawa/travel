@@ -1,107 +1,302 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { places, categories, GROUP_ORDER, GROUP_COLORS } from '../lib/data';
+import { places, categories, GROUP_ORDER } from '../lib/data';
 
 const base = import.meta.env.BASE_URL;
-const compact = places.map((p) => ({ id: p.id, name: p.name, category: p.category }));
-
-const groupCounts = places.reduce<Record<string, number>>((acc, p) => {
-  acc[p.categoryGroup] = (acc[p.categoryGroup] ?? 0) + 1;
-  return acc;
-}, {});
-
-const groups = GROUP_ORDER.map((group) => {
-  const cats = categories.filter((c) => c.group === group);
-  return {
-    group,
-    color: GROUP_COLORS[group] ?? '#64748b',
-    count: groupCounts[group] ?? 0,
-    cats,
-    top: cats.slice(0, 12),
-    rest: cats.slice(12),
-  };
-}).filter((g) => g.cats.length > 0);
+const countyCounts = new Map<string, number>();
+for (const p of places) {
+  if (p.county) countyCounts.set(p.county, (countyCounts.get(p.county) ?? 0) + 1);
+}
+const counties = [...countyCounts.keys()].sort(
+  (a, b) => (countyCounts.get(b) ?? 0) - (countyCounts.get(a) ?? 0) || a.localeCompare(b, 'zh-Hant'),
+);
+const shortCounts = new Map<string, number>();
+for (const c of counties) {
+  const s = c.replace(/[市縣]$/, '');
+  shortCounts.set(s, (shortCounts.get(s) ?? 0) + 1);
+}
+const countyLabel = (c: string) => {
+  const s = c.replace(/[市縣]$/, '');
+  return (shortCounts.get(s) ?? 0) > 1 ? c : s;
+};
+const withCoord = places.filter((p) => p.lat != null).length;
 ---
 
 <BaseLayout title="我的旅遊地圖">
-  <section class="mb-8">
+  <section class="mb-6">
     <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">TRAVEL JOURNAL</p>
     <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">我的旅遊地圖</h1>
-    <p class="mt-3 text-[var(--color-muted)] max-w-xl">把 Google Maps 儲存的地點，依商家類別整理成一本可以分享的旅遊手冊。</p>
-    <div class="mt-6 flex gap-8 text-sm">
-      <div><div class="font-serif text-2xl tabular-nums">{places.length}</div><div class="text-[var(--color-muted)]">地點</div></div>
-      <div><div class="font-serif text-2xl tabular-nums">{categories.length}</div><div class="text-[var(--color-muted)]">類別</div></div>
+    <p class="mt-3 text-[var(--color-muted)] max-w-xl">依商家類別與縣市瀏覽，用目前位置排距離，全部在同一頁完成。</p>
+    <div class="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      <div><span class="font-serif text-2xl tabular-nums">{places.length}</span> <span class="text-[var(--color-muted)]">地點</span></div>
+      <div><span class="font-serif text-2xl tabular-nums">{categories.length}</span> <span class="text-[var(--color-muted)]">類別</span></div>
+      <div><span class="font-serif text-2xl tabular-nums">{counties.length}</span> <span class="text-[var(--color-muted)]">縣市</span></div>
+      <div><span class="font-serif text-2xl tabular-nums">{withCoord}</span> <span class="text-[var(--color-muted)]">可算距離</span></div>
     </div>
   </section>
 
-  <div class="mb-10">
-    <label for="global-search" class="sr-only">搜尋全部地點</label>
-    <input id="global-search" type="search" placeholder="搜尋全部地點（名稱、類別）…" class="w-full px-4 py-3 border border-[var(--color-line)] rounded bg-transparent" />
-    <ul id="search-results" class="mt-2 border border-[var(--color-line)] rounded divide-y divide-[var(--color-line)] hidden"></ul>
+  <section aria-label="篩選" class="space-y-3 mb-5">
+    <div class="flex flex-col sm:flex-row gap-2">
+      <label class="sr-only" for="q">搜尋</label>
+      <input id="q" type="search" placeholder="搜尋名稱、類別、縣市…" autocomplete="off"
+        class="flex-1 px-4 py-2.5 border border-[var(--color-line)] rounded bg-transparent" />
+      <label class="sr-only" for="cat">類別</label>
+      <select id="cat" class="px-3 py-2.5 border border-[var(--color-line)] rounded bg-transparent sm:max-w-[16rem]">
+        <option value="">所有類別</option>
+        {GROUP_ORDER.map((g) => (
+          <optgroup label={g}>
+            {categories.filter((c) => c.group === g).map((c) => (
+              <option value={c.name}>{c.name}（{c.count}）</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+      <label class="sr-only" for="sort">排序</label>
+      <select id="sort" class="px-3 py-2.5 border border-[var(--color-line)] rounded bg-transparent">
+        <option value="name">名稱</option>
+        <option value="rating">評分</option>
+        <option value="distance">距離（需定位）</option>
+      </select>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="大類">
+      <button class="chip" data-group="" aria-pressed="true">全部</button>
+      {GROUP_ORDER.map((g) => <button class="chip" data-group={g} aria-pressed="false">{g}</button>)}
+    </div>
+
+    <div id="county-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="縣市">
+      <button class="chip chip-sm" data-county="" aria-pressed="true">全臺</button>
+      {counties.map((c) => (
+        <button class="chip chip-sm" data-county={c} title={c} aria-pressed="false">
+          {countyLabel(c)}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <div class="flex items-baseline justify-between gap-3 border-b border-[var(--color-line)] pb-2 mb-3">
+    <p id="summary" class="text-sm text-[var(--color-muted)] tabular-nums">載入中…</p>
+    <button id="locate" class="text-sm underline text-[var(--color-muted)] hover:text-[var(--color-ink)]">使用我的位置</button>
   </div>
 
-  <div class="space-y-10">
-    {groups.map((g) => (
-      <section id={`g-${g.group}`} class="scroll-mt-24">
-        <div class="flex items-baseline justify-between gap-4 border-b border-[var(--color-line)] pb-2 mb-4">
-          <h2 class="font-serif text-2xl font-bold" style={`color:${g.color};`}>{g.group}</h2>
-          <p class="text-sm text-[var(--color-muted)] tabular-nums">{g.cats.length} 個類別 · {g.count} 個地點</p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {g.top.map((c) => (
-            <a
-              href={`${base}categories/${c.id}/`}
-              class="flex items-center justify-between gap-3 px-4 py-3 border border-[var(--color-line)] rounded-sm hover:bg-[var(--color-paper)] transition-colors"
-              style={`border-left: 3px solid ${g.color};`}
-            >
-              <span class="truncate">{c.name}</span>
-              <span class="text-sm text-[var(--color-muted)] tabular-nums shrink-0">{c.count}</span>
-            </a>
-          ))}
-        </div>
-        {g.rest.length > 0 && (
-          <details class="mt-3 group">
-            <summary class="cursor-pointer text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-              顯示全部 {g.cats.length} 個類別
-            </summary>
-            <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {g.rest.map((c) => (
-                <a
-                  href={`${base}categories/${c.id}/`}
-                  class="flex items-center justify-between gap-3 px-4 py-3 border border-[var(--color-line)] rounded-sm hover:bg-[var(--color-paper)] transition-colors"
-                  style={`border-left: 3px solid ${g.color};`}
-                >
-                  <span class="truncate">{c.name}</span>
-                  <span class="text-sm text-[var(--color-muted)] tabular-nums shrink-0">{c.count}</span>
-                </a>
-              ))}
-            </div>
-          </details>
-        )}
-      </section>
-    ))}
+  <div id="list" class="divide-y divide-[var(--color-line)] border border-[var(--color-line)] rounded-sm"></div>
+  <div class="mt-4 text-center">
+    <button id="more" class="hidden px-4 py-2 border border-[var(--color-line)] rounded">載入更多</button>
   </div>
 
-  <script define:vars={{ compact, base }}>
-    const input = document.getElementById('global-search');
-    const results = document.getElementById('search-results');
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      if (!q) {
-        results.classList.add('hidden');
-        results.innerHTML = '';
-        return;
+  <dialog id="detail" class="w-[min(92vw,34rem)] rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] text-[var(--color-ink)] p-0 backdrop:bg-black/40">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="d-cat" class="text-xs tracking-[0.2em] uppercase text-[var(--color-muted)]"></p>
+          <h2 id="d-name" class="font-serif text-2xl font-bold mt-1"></h2>
+        </div>
+        <button id="d-close" class="text-2xl leading-none px-2" aria-label="關閉">×</button>
+      </div>
+      <p id="d-meta" class="mt-2 text-sm text-[var(--color-muted)]"></p>
+      <p id="d-address" class="mt-3 text-sm"></p>
+      <p id="d-lists" class="mt-2 text-sm text-[var(--color-muted)]"></p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a id="d-maps" target="_blank" rel="noopener" class="px-4 py-2 bg-[var(--color-ink)] text-[var(--color-paper)] rounded-sm">在 Google Maps 開啟</a>
+        <button id="d-copy" class="px-4 py-2 border border-[var(--color-line)] rounded-sm">複製連結</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script define:vars={{ base }}>
+    const fmtDistance = (km) => (km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km');
+    const haversine = (lat1, lng1, lat2, lng2) => {
+      const R = 6371, rad = Math.PI / 180;
+      const dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    };
+    const state = { q: '', group: '', county: '', cat: '', sort: 'name', loc: null, shown: 0, rows: [], place: '' };
+    const PAGE = 60;
+    const $ = (id) => document.getElementById(id);
+    const list = $('list');
+    const more = $('more');
+    const summary = $('summary');
+    const detail = $('detail');
+    const byId = new Map();
+
+    const applyChip = (nodes, active) =>
+      nodes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[b.dataset.group !== undefined ? 'group' : 'county'] === active)));
+
+    function syncUrl() {
+      const p = new URLSearchParams();
+      if (state.q) p.set('q', state.q);
+      if (state.group) p.set('g', state.group);
+      if (state.county) p.set('county', state.county);
+      if (state.cat) p.set('cat', state.cat);
+      if (state.sort !== 'name') p.set('sort', state.sort);
+      if (state.place) p.set('place', state.place);
+      const url = location.pathname + (p.toString() ? '?' + p : '');
+      history.replaceState(null, '', url);
+    }
+
+    function readUrl() {
+      const p = new URLSearchParams(location.search);
+      state.q = p.get('q') || '';
+      state.group = p.get('g') || '';
+      state.county = p.get('county') || '';
+      state.cat = p.get('cat') || '';
+      state.sort = p.get('sort') || 'name';
+      state.place = p.get('place') || '';
+      $('q').value = state.q;
+      $('cat').value = state.cat;
+      $('sort').value = state.sort;
+      applyChip([...document.querySelectorAll('[data-group]')], state.group);
+      applyChip([...document.querySelectorAll('[data-county]')], state.county);
+    }
+
+    function filtered() {
+      const q = state.q.trim().toLowerCase();
+      let rows = state.rows.filter(
+        (r) =>
+          (!state.group || r[3] === state.group) &&
+          (!state.county || r[4] === state.county) &&
+          (!state.cat || r[2] === state.cat) &&
+          (!q || (r[1] + r[2] + r[4] + r[10]).toLowerCase().includes(q)),
+      );
+      if (state.sort === 'rating') rows = rows.slice().sort((a, b) => (b[5] || 0) - (a[5] || 0));
+      else if (state.sort === 'distance' && state.loc) {
+        const { lat, lng } = state.loc;
+        rows = rows.slice().sort((a, b) => {
+          const da = a[6] ? haversine(lat, lng, a[6], a[7]) : Infinity;
+          const db = b[6] ? haversine(lat, lng, b[6], b[7]) : Infinity;
+          return da - db;
+        });
+      } else rows = rows.slice().sort((a, b) => a[1].localeCompare(b[1], 'zh-Hant'));
+      return rows;
+    }
+
+    const rowHtml = (r) => {
+      const dist = state.loc && r[6]
+        ? fmtDistance(haversine(state.loc.lat, state.loc.lng, r[6], r[7]))
+        : '';
+      return `<button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-[var(--color-paper)]" data-id="${r[0]}">
+        <span class="flex-1 min-w-0">
+          <span class="flex items-center gap-2">
+            <span class="font-medium truncate">${r[1]}</span>
+            ${r[8] ? '<span class="text-[11px] px-1.5 py-0.5 border border-[var(--color-line)] rounded text-[var(--color-muted)] shrink-0">已歇業</span>' : ''}
+          </span>
+          <span class="block text-xs text-[var(--color-muted)] mt-0.5 truncate">${r[2]}${r[4] ? ' · ' + r[4] : ''}</span>
+        </span>
+        ${dist ? `<span class="text-xs tabular-nums text-[var(--color-muted)] shrink-0">${dist}</span>` : ''}
+        ${r[5] ? `<span class="text-sm tabular-nums text-[var(--color-muted)] shrink-0">★ ${r[5]}</span>` : ''}
+      </button>`;
+    };
+
+    function render(reset) {
+      const rows = filtered();
+      if (reset) {
+        list.innerHTML = '';
+        state.shown = 0;
       }
-      const hits = compact.filter((p) => (p.name + p.category).toLowerCase().includes(q)).slice(0, 20);
-      results.innerHTML = hits
-        .map(
-          (p) => `<li><a href="${base}places/${p.id}" class="block px-4 py-2 hover:bg-[var(--color-paper)]">
-          <span class="font-medium">${p.name}</span>
-          <span class="text-xs text-[var(--color-muted)] ml-2">${p.category}</span>
-        </a></li>`,
-        )
-        .join('');
-      results.classList.toggle('hidden', hits.length === 0);
+      list.insertAdjacentHTML('beforeend', rows.slice(state.shown, state.shown + PAGE).map(rowHtml).join(''));
+      state.shown = Math.min(rows.length, state.shown + PAGE);
+      more.classList.toggle('hidden', state.shown >= rows.length);
+      summary.textContent = `${rows.length} 個地點${state.county ? ' · ' + state.county : ''}${state.cat ? ' · ' + state.cat : ''}`;
+      if (!rows.length) list.innerHTML = '<p class="p-6 text-center text-[var(--color-muted)]">沒有符合的地點。</p>';
+      syncUrl();
+    }
+
+    function openDetail(id) {
+      const r = byId.get(id);
+      if (!r) return;
+      state.place = id;
+      $('d-cat').textContent = r[3];
+      $('d-name').textContent = r[1];
+      $('d-meta').textContent = [r[2], r[4], r[5] ? '★ ' + r[5] : '', r[8] ? '已歇業' : ''].filter(Boolean).join(' · ');
+      $('d-address').textContent = r[10] || '';
+      $('d-lists').textContent = r[9] ? '來源清單：' + r[9] : '';
+      $('d-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r[1] + ' ' + r[10]).trim());
+      syncUrl();
+      detail.showModal();
+    }
+
+    function closeDetail() {
+      state.place = '';
+      syncUrl();
+      detail.close();
+    }
+
+    function setLocate(label) {
+      $('locate').textContent = label;
+    }
+
+    $('q').addEventListener('input', (e) => { state.q = e.target.value; render(true); });
+    $('cat').addEventListener('change', (e) => { state.cat = e.target.value; render(true); });
+    $('sort').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      if (state.sort === 'distance' && !state.loc) locate();
+      else render(true);
     });
+    document.querySelectorAll('[data-group]').forEach((b) =>
+      b.addEventListener('click', () => { state.group = b.dataset.group; applyChip([...document.querySelectorAll('[data-group]')], state.group); render(true); }),
+    );
+    document.querySelectorAll('[data-county]').forEach((b) =>
+      b.addEventListener('click', () => { state.county = b.dataset.county; applyChip([...document.querySelectorAll('[data-county]')], state.county); render(true); }),
+    );
+    more.addEventListener('click', () => render(false));
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-id]');
+      if (btn) openDetail(btn.dataset.id);
+    });
+    $('d-close').addEventListener('click', closeDetail);
+    $('d-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        $('d-copy').textContent = '已複製';
+        setTimeout(() => { $('d-copy').textContent = '複製連結'; }, 1500);
+      } catch {}
+    });
+    detail.addEventListener('click', (e) => { if (e.target === detail) closeDetail(); });
+    detail.addEventListener('close', () => { if (state.place) { state.place = ''; syncUrl(); } });
+
+    function locate() {
+      if (!navigator.geolocation) { setLocate('此瀏覽器不支援定位'); return; }
+      setLocate('定位中…');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.loc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.sort = 'distance';
+          $('sort').value = 'distance';
+          setLocate('已定位');
+          render(true);
+        },
+        () => { setLocate('定位失敗，改用名稱'); state.sort = 'name'; $('sort').value = 'name'; render(true); },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 },
+      );
+    }
+    $('locate').addEventListener('click', locate);
+
+    fetch(base + 'data/places.json', { cache: 'force-cache' })
+      .then((r) => r.json())
+      .then((rows) => {
+        state.rows = rows;
+        rows.forEach((r) => byId.set(r[0], r));
+        readUrl();
+        render(true);
+        if (state.place) openDetail(state.place);
+      })
+      .catch(() => { summary.textContent = '資料載入失敗，請重新整理。'; });
   </script>
+
+  <style>
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--color-line);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+    .chip-sm { padding: 0.2rem 0.6rem; font-size: 0.8125rem; }
+    .chip[aria-pressed='true'] {
+      background: var(--color-ink);
+      color: var(--color-paper);
+      border-color: var(--color-ink);
+    }
+  </style>
 </BaseLayout>

@@ -15,18 +15,20 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+import { countyOf } from './geo.mjs';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const RAW_DIR = path.join(ROOT, 'data', 'raw');
 const CONFIG_PATH = path.join(ROOT, 'lists.config.json');
 const OVERRIDES_PATH = path.join(ROOT, 'data', 'overrides.json');
 const RESOLVED_PATH = path.join(ROOT, 'data', 'categories.json');
+const META_PATH = path.join(ROOT, 'data', 'places-meta.json');
 const MAP_PATH = path.join(ROOT, 'scripts', 'category-map.json');
 const OUT_PLACES = path.join(ROOT, 'src', 'data', 'places.json');
-const OUT_LISTS = path.join(ROOT, 'src', 'data', 'lists.json');
 const OUT_CATEGORIES = path.join(ROOT, 'src', 'data', 'categories.json');
+const OUT_PUBLIC = path.join(ROOT, 'public', 'data', 'places.json');
 
-const PALETTE = ['#0ea5e9', '#8b5cf6', '#f59e0b', '#10b981', '#f43f5e', '#6366f1', '#14b8a6', '#d946ef'];
 const GROUPS = new Set(['景點', '美食', '購物', '住宿', '其他']);
 const GROUP_ORDER = ['美食', '景點', '購物', '住宿', '其他'];
 
@@ -128,6 +130,7 @@ async function main() {
   const excluded = config.excluded ?? [];
   const overrides = (await readJson(OVERRIDES_PATH, {})) ?? {};
   const resolved = (await readJson(RESOLVED_PATH, {})) ?? {};
+  const placesMeta = (await readJson(META_PATH, {})) ?? {};
   const existing = (await readJson(OUT_PLACES, [])) ?? [];
   const keywordMap = Object.entries((await readJson(MAP_PATH, {})) ?? {})
     .map(([keyword, value]) => ({ keyword, ...value }))
@@ -141,20 +144,10 @@ async function main() {
 
   const previousById = new Map(existing.map((p) => [p.id, p]));
   const byKey = new Map();
-  const listMeta = [];
   const sources = { google: 0, lookup: 0, list: 0, override: 0, unknown: 0 };
 
-  for (const [index, list] of keptLists.entries()) {
+  for (const list of keptLists) {
     const raw = await readJson(path.join(RAW_DIR, `${list.slug}.json`), null);
-    const color = list.color ?? PALETTE[index % PALETTE.length];
-    listMeta.push({
-      id: list.slug,
-      name: list.name,
-      sourceName: list.name,
-      description: list.description ?? '',
-      color,
-      count: raw?.places?.length ?? 0,
-    });
     if (!raw?.places?.length) continue;
 
     for (const rawPlace of raw.places) {
@@ -210,13 +203,23 @@ async function main() {
       if (!categoryGroup) categoryGroup = hitOn(category)?.categoryGroup ?? null;
       if (!categoryGroup || !GROUPS.has(categoryGroup)) categoryGroup = '其他';
 
-      const closed = STATUS_RE.test(rawCategory) || STATUS_RE.test(resolved[name]?.category ?? '');
-      const id = idOf(name, rawPlace.address ?? '');
+      const closed =
+        STATUS_RE.test(rawCategory) ||
+        STATUS_RE.test(resolved[name]?.category ?? '') ||
+        placesMeta[name]?.closed === true;
+
+      const meta = placesMeta[name] ?? null;
+      const address = clean(rawPlace.address) || clean(meta?.address) || '';
+      const lat = rawPlace.lat ?? meta?.lat ?? null;
+      const lng = rawPlace.lng ?? meta?.lng ?? null;
+      const county = countyOf(address, lat, lng) || meta?.county || null;
+
+      const id = idOf(name, address);
       const previous = previousById.get(id) ?? null;
       const mapsUrl =
         rawPlace.mapsUrl ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-          `${name} ${rawPlace.address ?? ''}`.trim(),
+          `${name} ${address}`.trim(),
         )}`;
 
       const entry = {
@@ -228,9 +231,10 @@ async function main() {
         categorySource,
         list: list.name,
         lists: [list.name],
-        address: clean(rawPlace.address),
-        lat: rawPlace.lat ?? null,
-        lng: rawPlace.lng ?? null,
+        county,
+        address,
+        lat,
+        lng,
         mapsUrl,
         notes: override?.notes || '',
         rating: override?.rating ?? rawPlace.rating ?? previous?.rating ?? null,
@@ -246,6 +250,12 @@ async function main() {
         if (!found.lists.includes(list.name)) found.lists.push(list.name);
         found.closed = found.closed || closed;
         if (!found.rating && entry.rating) found.rating = entry.rating;
+        if (!found.county && entry.county) found.county = entry.county;
+        if (!found.address && entry.address) found.address = entry.address;
+        if (found.lat == null && entry.lat != null) {
+          found.lat = entry.lat;
+          found.lng = entry.lng;
+        }
         continue;
       }
       byKey.set(key, entry);
@@ -280,8 +290,25 @@ async function main() {
   }
 
   await fs.writeFile(OUT_PLACES, `${JSON.stringify(places, null, 2)}\n`, 'utf8');
-  await fs.writeFile(OUT_LISTS, `${JSON.stringify(listMeta, null, 2)}\n`, 'utf8');
   await fs.writeFile(OUT_CATEGORIES, `${JSON.stringify(categories, null, 2)}\n`, 'utf8');
+
+  // 前端一次性載入的精簡資料（陣列格式省空間）
+  const payload = places.map((p) => [
+    p.id,
+    p.name,
+    p.category,
+    p.categoryGroup,
+    p.county ?? '',
+    p.rating ?? 0,
+    p.lat ?? 0,
+    p.lng ?? 0,
+    p.closed ? 1 : 0,
+    p.lists.join('、'),
+    p.address,
+  ]);
+  await fs.mkdir(path.dirname(OUT_PUBLIC), { recursive: true });
+  const payloadText = JSON.stringify(payload);
+  await fs.writeFile(OUT_PUBLIC, payloadText, 'utf8');
 
   const groupCounts = {};
   for (const p of places) groupCounts[p.categoryGroup] = (groupCounts[p.categoryGroup] ?? 0) + 1;
@@ -297,6 +324,10 @@ async function main() {
     `類別來源：Google 清單列 ${sources.google}　查詢補齊 ${sources.lookup}　名稱補強 ${sources.name ?? 0}　清單預設 ${sources.list}　手動 ${sources.override}`,
   );
   console.log(`類別數：${categories.length}　已歇業：${places.filter((p) => p.closed).length}`);
+  console.log(`前端資料：${Math.round(payloadText.length / 1024)} KB（public/data/places.json）`);
+  const noCounty = places.filter((p) => !p.county).length;
+  const noCoord = places.filter((p) => p.lat == null).length;
+  console.log(`縣市：${places.length - noCounty}/${places.length} 已判定　座標：${places.length - noCoord}/${places.length}`);
 }
 
 main().catch((err) => {

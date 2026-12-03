@@ -9,9 +9,9 @@
     "preview": "astro preview",
     "scrape": "node scripts/scrape.mjs",
     "scrape:saved": "node scripts/scrape-saved.mjs",
+    "meta": "node scripts/scrape-meta.mjs",
     "discover": "node scripts/discover.mjs",
     "resolve": "node scripts/resolve-categories.mjs",
-    "enrich": "node scripts/enrich.mjs",
     "normalize": "node scripts/normalize.mjs"
   },
   "dependencies": {

@@ -25,12 +25,16 @@ data/raw/<清單>.json                 每份清單的原始地點
         │  npm run resolve        （逐筆查 Google 商家檔案類別）
         ▼
 data/categories.json                 名稱 → 商家類別（可中斷續跑）
-        │  npm run normalize       （排除清單、去重、分類、排序）
+        │  npm run meta           （讀清單頁內嵌資料，補地址、座標、縣市）
+        ▼
+data/places-meta.json                名稱 → 地址／座標／縣市
+        │  npm run normalize       （排除清單、去重、分類、縣市、排序）
         ▼
 src/data/places.json + categories.json
+public/data/places.json              前端一次載入的精簡資料
         │  npm run build
         ▼
-dist/                                GitHub Pages
+dist/                                GitHub Pages（只有一頁）
 ```
 
 ### 第一次設定（只需一次）
@@ -47,9 +51,12 @@ npm run scrape -- --login           # 開瀏覽器，登入 Google，然後關�
 ```bash
 npm run scrape:saved     # 自動探索所有清單並抓取，同時更新 lists.config.json
 npm run resolve          # 補齊商家類別（不需登入，可中斷續跑）
+npm run meta             # 補地址、座標、縣市（讀清單頁內嵌資料，約 3 分鐘）
 npm run normalize        # 產生 src/data/places.json 與 categories.json
 npm run dev
 ```
+
+`npm run meta` 只載入 25 份清單頁，不會逐一查 2,400 個地點，因此比逐筆查詢快上百倍。少數清單頁沒帶到的地點，可再跑 `node scripts/fill-meta.mjs` 逐一補齊。
 
 常用參數：
 
@@ -61,6 +68,8 @@ npm run dev
 | `npm run scrape:saved -- --headed` | 顯示瀏覽器，除錯用 |
 | `npm run resolve -- --limit=50` | 只查 50 筆類別（測試） |
 | `npm run resolve -- --concurrency=6` | 調整同時查詢的分頁數 |
+| `npm run meta -- --only=咖啡店` | 只補某份清單的地址座標 |
+| `node scripts/fill-meta.mjs --limit=20` | 逐一補齊缺座標的地點（少量用） |
 | `npm run discover` | 只列出偵測到的清單與網址，不抓取 |
 
 `scrape:saved` 會跳過已經抓過且筆數足夠的清單；`resolve` 會跳過 `data/categories.json` 已查過的名稱。兩者都可以中斷後繼續跑。
@@ -111,7 +120,18 @@ npm run dev
 >
 > 只有座標、沒有名稱的儲存點會被略過，因為無法顯示成有意義的地點。
 >
-> 已歇業的地點仍會保留，在地點頁標記「已歇業」。
+> 已歇業的地點仍會保留，在清單與詳細視窗標記「已歇業」。
+
+## 網站結構
+
+整個網站只有**一頁**：`src/pages/index.astro`。
+
+- 搜尋、大類、類別、縣市、排序、地點詳細資料全部在同一頁完成，不跳頁
+- 縣市只做到縣市層級（地址優先，缺地址時用座標推最近縣市）
+- 按「使用我的位置」後以 Haversine 距離由近到遠排列，並在每列顯示距離
+- 地點詳細資料用 `<dialog>` 顯示；每個地點都有 `?place=<id>` 深連結，開啟即彈出
+- 資料由 `public/data/places.json` 一次載入（單一請求、瀏覽器快取），首頁 HTML 維持在幾十 KB
+- 沒有類別頁、沒有地點頁、沒有清單頁，建置只需產生一個 HTML
 
 ## 部署到 GitHub Pages
 
@@ -135,7 +155,7 @@ Workflow 會自動處理 `base`：repo 名稱是 `<帳號>.github.io` 時用根�
 | 某清單筆數少於 Google 顯示的數字 | 捲動沒載完，重跑該清單（`--only=名稱 --force`） |
 | 分類幾乎都是「其他」 | 類別名稱不在 `CATEGORY_GROUP_RULES` 內，補關鍵字或用 `overrides.json` |
 | 地點被歸到清單預設類別 | 該地點查不到商家類別（常見於已歇業），用 `overrides.json` 指定 |
-| 建置很久 | 頁面數量多（數千頁），正常；Astro 約 15–60 秒 |
+| 建置很久 | 現在只有一頁，正常約 1–2 秒 |
 | 地圖空白 | 地點沒有座標，改用名稱嵌入 Google Maps；確認名稱正確 |
 
 > 抓取 Google Maps 頁面屬於非官方作法，可能因改版或風控失效，且受 Google 服務條款限制；這是私人備份用途。
