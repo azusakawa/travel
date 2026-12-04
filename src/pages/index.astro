@@ -82,10 +82,6 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-line)] pb-2 mb-3">
     <p id="summary" aria-live="polite" class="text-sm text-[var(--color-muted)] tabular-nums">載入中…</p>
     <div class="flex flex-wrap items-center gap-2">
-      <div class="seg" role="group" aria-label="檢視方式">
-        <button type="button" data-view="list" aria-pressed="true">清單</button>
-        <button type="button" data-view="map" aria-pressed="false">地圖</button>
-      </div>
       <button id="closed-toggle" type="button" class="pill" aria-pressed="false">顯示歇業</button>
       <button id="locate" type="button" class="pill">
         <span aria-hidden="true" class="mr-1.5">◎</span>使用我的位置
@@ -103,7 +99,6 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
 
   <div id="layout" class="layout">
     <div id="list-pane" class="min-w-0">
-      <div id="map" class="map" role="region" aria-label="地點地圖" hidden></div>
       <div id="list" class="divide-y divide-[var(--color-line)] border border-[var(--color-line)] rounded-sm"></div>
       <div class="mt-4 text-center">
         <button id="more" type="button" class="pill hidden">載入更多</button>
@@ -141,6 +136,13 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
             <button id="d-copy" type="button" class="btn-secondary">複製地點連結</button>
             <p id="copy-status" role="status" class="sr-only"></p>
           </div>
+
+          <div id="d-map-wrap" class="detail-map-wrap">
+            <p class="detail-map-label">周邊地點</p>
+            <div id="d-map" class="detail-map" role="region" aria-label="地點位置與清單中的周邊地點"></div>
+            <p class="detail-map-hint">圖中其他點是清單裡的地點，可拖曳地圖查看附近還有什麼。</p>
+          </div>
+          <p id="d-map-note" class="detail-map-note" hidden>此地點沒有座標，無法顯示地圖。</p>
         </div>
       </div>
     </aside>
@@ -369,6 +371,33 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
       display: grid;
       gap: 0.5rem;
     }
+    .detail-map-wrap {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-line);
+    }
+    .detail-map-label {
+      margin-bottom: 0.45rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--color-muted);
+    }
+    .detail-map {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 15rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.125rem;
+      background: var(--color-paper);
+    }
+    .detail-map-hint,
+    .detail-map-note {
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+    }
     .btn-primary,
     .btn-secondary {
       display: inline-flex;
@@ -464,38 +493,10 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
       }
     }
 
-    .seg {
-      display: inline-flex;
-      border: 1px solid var(--color-line);
-      border-radius: 9999px;
-      overflow: hidden;
-    }
-    .seg button {
-      min-height: 2.375rem;
-      padding: 0 0.8rem;
-      font-size: 0.875rem;
-    }
-    .seg button + button {
-      border-left: 1px solid var(--color-line);
-    }
-    .seg button[aria-pressed='true'] {
-      background: var(--color-ink);
-      color: var(--color-paper);
-    }
-
     .pill.hidden {
       display: none;
     }
 
-    .map {
-      position: relative;
-      z-index: 0;
-      width: 100%;
-      height: clamp(420px, 68vh, 720px);
-      border: 1px solid var(--color-line);
-      border-radius: 0.125rem;
-      background: var(--color-paper);
-    }
     .leaflet-container {
       font-family: var(--font-sans);
       background: var(--color-paper);
@@ -505,11 +506,6 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
     }
     [data-theme='dark'] .leaflet-tile-pane {
       filter: invert(1) hue-rotate(180deg) brightness(0.86) contrast(0.92) saturate(0.7);
-    }
-    @media (max-width: 1023.98px) {
-      .map {
-        height: 62vh;
-      }
     }
   </style>
 </BaseLayout>

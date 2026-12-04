@@ -18,7 +18,6 @@ const state = {
   loc: null,
   radius: 0,
   showClosed: false,
-  view: 'list',
   shown: 0,
   rows: [],
   place: '',
@@ -26,7 +25,7 @@ const state = {
 const PAGE = 60;
 const $ = (id) => document.getElementById(id);
 const list = $('list');
-const mapEl = $('map');
+const mapEl = $('d-map');
 const more = $('more');
 const summary = $('summary');
 const detail = $('detail');
@@ -48,7 +47,6 @@ function syncUrl() {
   if (state.sort !== 'name') p.set('sort', state.sort);
   if (state.radius) p.set('r', state.radius);
   if (state.showClosed) p.set('closed', '1');
-  if (state.view === 'map') p.set('view', 'map');
   if (state.place) p.set('place', state.place);
   const url = location.pathname + (p.toString() ? '?' + p : '');
   history.replaceState(null, '', url);
@@ -63,7 +61,6 @@ function readUrl() {
   state.sort = p.get('sort') || 'name';
   state.radius = Number(p.get('r')) || 0;
   state.showClosed = p.get('closed') === '1';
-  state.view = p.get('view') === 'map' ? 'map' : 'list';
   state.place = p.get('place') || '';
   $('q').value = state.q;
   $('cat').value = state.cat;
@@ -72,7 +69,6 @@ function readUrl() {
   setChips('group', state.group);
   setChips('county', state.county);
   setChips('radius', String(state.radius));
-  setViewButtons(state.view);
 }
 
 const distanceOf = (r) =>
@@ -133,6 +129,7 @@ function markSelected(id) {
 
 function render(reset, opts = {}) {
   const rows = filtered();
+  if (state.place && !rows.some((r) => r[0] === state.place)) closeDetail({ restore: false });
   if (reset) {
     list.innerHTML = '';
     state.shown = 0;
@@ -144,7 +141,7 @@ function render(reset, opts = {}) {
   } else {
     list.insertAdjacentHTML('beforeend', rows.slice(state.shown, state.shown + PAGE).map(rowHtml).join(''));
     state.shown = Math.min(rows.length, state.shown + PAGE);
-    more.classList.toggle('hidden', state.view === 'map' || state.shown >= rows.length);
+    more.classList.toggle('hidden', state.shown >= rows.length);
   }
   const hiddenClosed = state.showClosed ? 0 : state.rows.filter((r) => matches(r, true) && r[8]).length;
   summary.textContent =
@@ -155,7 +152,10 @@ function render(reset, opts = {}) {
     (hiddenClosed ? ` · 另有 ${hiddenClosed} 間歇業` : '');
   if (state.place) markSelected(state.place);
   syncUrl();
-  if (state.view === 'map') scheduleMap(opts.fitMap !== false);
+  if (map) {
+    clearTimeout(mapUpdateTimer);
+    mapUpdateTimer = setTimeout(updateMap, 120);
+  }
 }
 
 function setPanel(open) {
@@ -165,7 +165,7 @@ function setPanel(open) {
   if (open) detail.removeAttribute('inert');
   else detail.setAttribute('inert', '');
   document.body.classList.toggle('is-panel-open', open && !desktop.matches);
-  if (map && desktop.matches) setTimeout(() => map.invalidateSize(), 260);
+  if (map) setTimeout(() => map.invalidateSize(), 260);
 }
 
 function updateDistance(r) {
@@ -186,10 +186,22 @@ function openDetail(id, opts = {}) {
   updateDistance(r);
   markSelected(id);
   lastTrigger = list.querySelector(`[data-id="${id}"]`) || lastTrigger;
-  detailBody.scrollTop = 0;
+  const hasMap = !!(r[6] && r[7]);
+  $('d-map-wrap').hidden = !hasMap;
+  $('d-map-note').hidden = hasMap;
   setPanel(true);
   syncUrl();
+  if (hasMap) {
+    ensureMap().then(() => {
+      clearTimeout(mapUpdateTimer);
+      map.invalidateSize();
+      updateMap();
+      centerOn(r, { keepZoom: !!opts.fromMap });
+      drawUser();
+    });
+  }
   if (opts.focus !== false) {
+    detailBody.scrollTop = 0;
     detail.focus({ preventScroll: true });
     requestAnimationFrame(() => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -228,23 +240,14 @@ let map = null;
 let markerLayer = null;
 let userLayer = null;
 const markers = new Map();
-let mapTimer = 0;
-let mapFit = true;
 let mapThemeObserver = null;
-
-const radiusZoom = (km) => (km <= 1 ? 15 : km <= 5 ? 13 : km <= 20 ? 11 : 12);
-
-function scheduleMap(fit = true) {
-  mapFit = fit;
-  clearTimeout(mapTimer);
-  mapTimer = setTimeout(() => updateMap(mapFit), 180);
-}
+let mapUpdateTimer = 0;
 
 async function ensureMap() {
   if (map) return;
   const mod = await import('leaflet');
   L = mod.default;
-  map = L.map(mapEl, { preferCanvas: true, worldCopyJump: true, minZoom: 3 }).setView([23.7, 120.96], 7);
+  map = L.map(mapEl, { preferCanvas: true, minZoom: 3 }).setView([23.7, 120.96], 8);
   markerLayer = L.layerGroup().addTo(map);
   userLayer = L.layerGroup().addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -252,43 +255,35 @@ async function ensureMap() {
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
-  mapThemeObserver = new MutationObserver(() => updateMap(false));
+  mapThemeObserver = new MutationObserver(() => updateMap());
   mapThemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   map.on('zoomend', () => syncMarkerSelection(state.place));
   window.__travelMap = map;
-  if (state.loc) map.setView([state.loc.lat, state.loc.lng], radiusZoom(state.radius));
-  updateMap(true);
 }
 
-function updateMap(fit) {
+function centerOn(r, opts = {}) {
+  if (!map || !r || !r[6] || !r[7]) return;
+  const z = opts.keepZoom && map.getZoom() >= 12 ? map.getZoom() : 15;
+  map.setView([r[6], r[7]], z, { animate: false });
+}
+
+function updateMap() {
   if (!map) return;
   markerLayer.clearLayers();
   markers.clear();
-  const css = getComputedStyle(document.body);
-  const ink = css.color;
-  const paper = css.backgroundColor;
-  const pts = [];
-  const homePts = [];
+  const ink = getComputedStyle(document.body).color;
   for (const r of filtered()) {
     if (!r[6] || !r[7]) continue;
     const m = L.circleMarker([r[6], r[7]], {
       radius: 6,
-      weight: 1.5,
-      color: paper,
+      weight: 0,
       fillColor: ink,
-      fillOpacity: 0.6,
+      fillOpacity: 0.5,
     }).addTo(markerLayer);
-    m.on('click', () => openDetail(r[0]));
+    m.on('click', () => openDetail(r[0], { fromMap: true, focus: false }));
     markers.set(r[0], m);
-    pts.push([r[6], r[7]]);
-    if (r[4] !== '海外' && r[4] !== '金門縣' && r[4] !== '連江縣') homePts.push([r[6], r[7]]);
   }
   syncMarkerSelection(state.place);
-  if (fit && pts.length) {
-    const fitPts = state.county || !homePts.length ? pts : homePts;
-    if (fitPts.length === 1) map.setView(fitPts[0], 14);
-    else map.fitBounds(L.latLngBounds(fitPts), { padding: [28, 28], maxZoom: 13 });
-  }
 }
 
 function baseRadius() {
@@ -328,27 +323,6 @@ function drawUser() {
   }).addTo(userLayer);
 }
 
-function setViewButtons(view) {
-  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-}
-
-function setView(view) {
-  state.view = view;
-  setViewButtons(view);
-  const isMap = view === 'map';
-  mapEl.hidden = !isMap;
-  list.hidden = isMap;
-  more.classList.toggle('hidden', isMap || state.shown >= filtered().length);
-  syncUrl();
-  if (isMap) {
-    ensureMap().then(() => {
-      map.invalidateSize();
-      drawUser();
-      updateMap(true);
-    });
-  }
-}
-
 /* ---------- events ---------- */
 
 $('q').addEventListener('input', (e) => { state.q = e.target.value; render(true); });
@@ -364,7 +338,6 @@ document.querySelectorAll('[data-group]').forEach((b) =>
 document.querySelectorAll('[data-county]').forEach((b) =>
   b.addEventListener('click', () => { state.county = b.dataset.county; setChips('county', state.county); render(true); }),
 );
-document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 document.querySelectorAll('[data-radius]').forEach((b) =>
   b.addEventListener('click', () => {
     state.radius = Number(b.dataset.radius);
@@ -424,10 +397,10 @@ function locate() {
       setLocate('已定位');
       $('radius-row').hidden = false;
       if (state.place && byId.has(state.place)) updateDistance(byId.get(state.place));
-      render(true, { fitMap: false });
+      render(true);
       if (map) {
         drawUser();
-        map.setView([state.loc.lat, state.loc.lng], radiusZoom(state.radius));
+        if (!state.place) map.setView([state.loc.lat, state.loc.lng], 14);
       }
     },
     () => {
@@ -450,16 +423,14 @@ fetch(base + 'data/places.json', { cache: 'force-cache' })
     state.rows = rows;
     rows.forEach((r) => byId.set(r[0], r));
     readUrl();
+    const linked = state.place ? byId.get(state.place) : null;
+    if (linked && linked[8] && !state.showClosed) {
+      state.showClosed = true;
+      $('closed-toggle').setAttribute('aria-pressed', 'true');
+    }
     $('radius-row').hidden = !state.loc;
     render(true);
-    if (state.view === 'map') setView('map');
     if (state.place) {
-      const linked = byId.get(state.place);
-      if (linked && linked[8] && !state.showClosed) {
-        state.showClosed = true;
-        $('closed-toggle').setAttribute('aria-pressed', 'true');
-        render(true);
-      }
       ensureRow(state.place);
       openDetail(state.place, { focus: false });
     }
