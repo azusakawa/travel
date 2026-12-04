@@ -4,6 +4,7 @@
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
   --color-paper: #f6f1e7;
+  --color-card: #fffdf8;
   --color-ink: #1c1a17;
   --color-muted: #6b6256;
   --color-line: #d9d0bf;
@@ -24,9 +25,19 @@
   }
   :root[data-theme='dark'] {
     --color-paper: #14120f;
+    --color-card: #1d1a15;
     --color-ink: #e8e2d6;
     --color-muted: #a89e8c;
     --color-line: #2e2a23;
+  }
+  :where(a, button, input, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  @media (max-width: 1023.98px) {
+    body.is-panel-open {
+      overflow: hidden;
+    }
   }
 }
 

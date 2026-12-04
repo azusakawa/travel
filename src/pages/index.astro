@@ -35,13 +35,12 @@ const withCoord = places.filter((p) => p.lat != null).length;
     </div>
   </section>
 
-  <section aria-label="篩選" class="space-y-3 mb-5">
+  <section aria-label="篩選" class="space-y-3 mb-4">
     <div class="flex flex-col sm:flex-row gap-2">
       <label class="sr-only" for="q">搜尋</label>
-      <input id="q" type="search" placeholder="搜尋名稱、類別、縣市…" autocomplete="off"
-        class="flex-1 px-4 py-2.5 border border-[var(--color-line)] rounded bg-transparent" />
+      <input id="q" type="search" placeholder="搜尋名稱、類別、縣市…" autocomplete="off" class="field flex-1" />
       <label class="sr-only" for="cat">類別</label>
-      <select id="cat" class="px-3 py-2.5 border border-[var(--color-line)] rounded bg-transparent sm:max-w-[16rem]">
+      <select id="cat" class="field sm:max-w-[17rem]">
         <option value="">所有類別</option>
         {GROUP_ORDER.map((g) => (
           <optgroup label={g}>
@@ -52,56 +51,82 @@ const withCoord = places.filter((p) => p.lat != null).length;
         ))}
       </select>
       <label class="sr-only" for="sort">排序</label>
-      <select id="sort" class="px-3 py-2.5 border border-[var(--color-line)] rounded bg-transparent">
+      <select id="sort" class="field sm:max-w-[11rem]">
         <option value="name">名稱</option>
         <option value="rating">評分</option>
         <option value="distance">距離（需定位）</option>
       </select>
     </div>
 
-    <div class="flex flex-wrap gap-2" role="group" aria-label="大類">
-      <button class="chip" data-group="" aria-pressed="true">全部</button>
-      {GROUP_ORDER.map((g) => <button class="chip" data-group={g} aria-pressed="false">{g}</button>)}
+    <div class="chips flex flex-wrap gap-2" role="group" aria-label="大類">
+      <button type="button" class="chip" data-group="" aria-pressed="true">全部</button>
+      {GROUP_ORDER.map((g) => <button type="button" class="chip" data-group={g} aria-pressed="false">{g}</button>)}
     </div>
 
-    <div id="county-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="縣市">
-      <button class="chip chip-sm" data-county="" aria-pressed="true">全臺</button>
+    <div class="chips flex flex-wrap gap-1.5" role="group" aria-label="縣市">
+      <button type="button" class="chip chip-sm" data-county="" aria-pressed="true">全臺</button>
       {counties.map((c) => (
-        <button class="chip chip-sm" data-county={c} title={c} aria-pressed="false">
+        <button type="button" class="chip chip-sm" data-county={c} title={c} aria-pressed="false">
           {countyLabel(c)}
         </button>
       ))}
     </div>
   </section>
 
-  <div class="flex items-baseline justify-between gap-3 border-b border-[var(--color-line)] pb-2 mb-3">
-    <p id="summary" class="text-sm text-[var(--color-muted)] tabular-nums">載入中…</p>
-    <button id="locate" class="text-sm underline text-[var(--color-muted)] hover:text-[var(--color-ink)]">使用我的位置</button>
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] pb-2 mb-3">
+    <p id="summary" aria-live="polite" class="text-sm text-[var(--color-muted)] tabular-nums">載入中…</p>
+    <button id="locate" type="button" class="pill">
+      <span aria-hidden="true" class="mr-1.5">◎</span>使用我的位置
+    </button>
   </div>
 
-  <div id="list" class="divide-y divide-[var(--color-line)] border border-[var(--color-line)] rounded-sm"></div>
-  <div class="mt-4 text-center">
-    <button id="more" class="hidden px-4 py-2 border border-[var(--color-line)] rounded">載入更多</button>
-  </div>
-
-  <dialog id="detail" class="w-[min(92vw,34rem)] rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] text-[var(--color-ink)] p-0 backdrop:bg-black/40">
-    <div class="p-6">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p id="d-cat" class="text-xs tracking-[0.2em] uppercase text-[var(--color-muted)]"></p>
-          <h2 id="d-name" class="font-serif text-2xl font-bold mt-1"></h2>
-        </div>
-        <button id="d-close" class="text-2xl leading-none px-2" aria-label="關閉">×</button>
-      </div>
-      <p id="d-meta" class="mt-2 text-sm text-[var(--color-muted)]"></p>
-      <p id="d-address" class="mt-3 text-sm"></p>
-      <p id="d-lists" class="mt-2 text-sm text-[var(--color-muted)]"></p>
-      <div class="mt-5 flex flex-wrap gap-2">
-        <a id="d-maps" target="_blank" rel="noopener" class="px-4 py-2 bg-[var(--color-ink)] text-[var(--color-paper)] rounded-sm">在 Google Maps 開啟</a>
-        <button id="d-copy" class="px-4 py-2 border border-[var(--color-line)] rounded-sm">複製連結</button>
+  <div id="layout" class="layout">
+    <div class="min-w-0">
+      <div id="list" class="divide-y divide-[var(--color-line)] border border-[var(--color-line)] rounded-sm"></div>
+      <div class="mt-4 text-center">
+        <button id="more" type="button" class="pill hidden">載入更多</button>
       </div>
     </div>
-  </dialog>
+
+    <aside id="detail" class="detail" aria-labelledby="d-name" aria-hidden="true" inert tabindex="-1">
+      <div class="detail-card">
+        <div class="detail-head">
+          <button id="d-close" type="button" class="detail-close" aria-label="關閉地點詳情">
+            <span class="detail-back"><span aria-hidden="true">←</span> 返回</span>
+            <span class="detail-x" aria-hidden="true">✕</span>
+          </button>
+          <div class="min-w-0 flex-1">
+            <p id="d-cat" class="detail-eyebrow"></p>
+            <h2 id="d-name" class="detail-title"></h2>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <p id="d-meta" class="detail-meta"></p>
+          <dl class="detail-facts">
+            <div>
+              <dt>地址</dt>
+              <dd id="d-address"></dd>
+            </div>
+            <div id="d-lists-row" hidden>
+              <dt>來源清單</dt>
+              <dd id="d-lists"></dd>
+            </div>
+            <div id="d-dist-row" hidden>
+              <dt>距離</dt>
+              <dd id="d-dist"></dd>
+            </div>
+          </dl>
+
+          <div class="detail-actions">
+            <a id="d-maps" target="_blank" rel="noopener" class="btn-primary">在 Google Maps 開啟</a>
+            <button id="d-copy" type="button" class="btn-secondary">複製地點連結</button>
+            <p id="copy-status" role="status" class="sr-only"></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <script define:vars={{ base }}>
     const fmtDistance = (km) => (km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km');
@@ -111,6 +136,8 @@ const withCoord = places.filter((p) => p.lat != null).length;
       const s = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(s));
     };
+    const esc = (v) =>
+      String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const state = { q: '', group: '', county: '', cat: '', sort: 'name', loc: null, shown: 0, rows: [], place: '' };
     const PAGE = 60;
     const $ = (id) => document.getElementById(id);
@@ -118,10 +145,14 @@ const withCoord = places.filter((p) => p.lat != null).length;
     const more = $('more');
     const summary = $('summary');
     const detail = $('detail');
+    const detailBody = detail.querySelector('.detail-body');
+    const layout = $('layout');
     const byId = new Map();
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let lastTrigger = null;
 
-    const applyChip = (nodes, active) =>
-      nodes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[b.dataset.group !== undefined ? 'group' : 'county'] === active)));
+    const setChips = (key, active) =>
+      document.querySelectorAll('[data-' + key + ']').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === active)));
 
     function syncUrl() {
       const p = new URLSearchParams();
@@ -146,8 +177,8 @@ const withCoord = places.filter((p) => p.lat != null).length;
       $('q').value = state.q;
       $('cat').value = state.cat;
       $('sort').value = state.sort;
-      applyChip([...document.querySelectorAll('[data-group]')], state.group);
-      applyChip([...document.querySelectorAll('[data-county]')], state.county);
+      setChips('group', state.group);
+      setChips('county', state.county);
     }
 
     function filtered() {
@@ -171,22 +202,32 @@ const withCoord = places.filter((p) => p.lat != null).length;
       return rows;
     }
 
+    const distanceOf = (r) =>
+      state.loc && r[6] ? fmtDistance(haversine(state.loc.lat, state.loc.lng, r[6], r[7])) : '';
+
     const rowHtml = (r) => {
-      const dist = state.loc && r[6]
-        ? fmtDistance(haversine(state.loc.lat, state.loc.lng, r[6], r[7]))
-        : '';
-      return `<button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-[var(--color-paper)]" data-id="${r[0]}">
-        <span class="flex-1 min-w-0">
-          <span class="flex items-center gap-2">
-            <span class="font-medium truncate">${r[1]}</span>
-            ${r[8] ? '<span class="text-[11px] px-1.5 py-0.5 border border-[var(--color-line)] rounded text-[var(--color-muted)] shrink-0">已歇業</span>' : ''}
+      const dist = distanceOf(r);
+      return `<button type="button" class="row" data-id="${r[0]}" aria-current="false">
+        <span class="row-main">
+          <span class="row-name-line">
+            <span class="row-name">${esc(r[1])}</span>
+            ${r[8] ? '<span class="badge-closed">已歇業</span>' : ''}
           </span>
-          <span class="block text-xs text-[var(--color-muted)] mt-0.5 truncate">${r[2]}${r[4] ? ' · ' + r[4] : ''}</span>
+          <span class="row-meta">${esc(r[2])}${r[4] ? ' · ' + esc(r[4]) : ''}</span>
         </span>
-        ${dist ? `<span class="text-xs tabular-nums text-[var(--color-muted)] shrink-0">${dist}</span>` : ''}
-        ${r[5] ? `<span class="text-sm tabular-nums text-[var(--color-muted)] shrink-0">★ ${r[5]}</span>` : ''}
+        ${dist ? `<span class="row-dist">${dist}</span>` : ''}
+        ${r[5] ? `<span class="row-rating">★ ${r[5]}</span>` : ''}
       </button>`;
     };
+
+    const emptyHtml = `<div class="empty">
+      <p>沒有符合的地點。</p>
+      <button type="button" class="pill" data-reset>清除全部篩選</button>
+    </div>`;
+
+    function markSelected(id) {
+      list.querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === id)));
+    }
 
     function render(reset) {
       const rows = filtered();
@@ -194,36 +235,84 @@ const withCoord = places.filter((p) => p.lat != null).length;
         list.innerHTML = '';
         state.shown = 0;
       }
+      if (!rows.length) {
+        list.innerHTML = emptyHtml;
+        state.shown = 0;
+        more.classList.add('hidden');
+        summary.textContent = '0 個地點';
+        syncUrl();
+        return;
+      }
       list.insertAdjacentHTML('beforeend', rows.slice(state.shown, state.shown + PAGE).map(rowHtml).join(''));
       state.shown = Math.min(rows.length, state.shown + PAGE);
       more.classList.toggle('hidden', state.shown >= rows.length);
       summary.textContent = `${rows.length} 個地點${state.county ? ' · ' + state.county : ''}${state.cat ? ' · ' + state.cat : ''}`;
-      if (!rows.length) list.innerHTML = '<p class="p-6 text-center text-[var(--color-muted)]">沒有符合的地點。</p>';
+      if (state.place) markSelected(state.place);
       syncUrl();
     }
 
-    function openDetail(id) {
+    function setPanel(open) {
+      detail.classList.toggle('is-open', open);
+      layout.classList.toggle('is-open', open);
+      detail.setAttribute('aria-hidden', String(!open));
+      if (open) detail.removeAttribute('inert');
+      else detail.setAttribute('inert', '');
+      document.body.classList.toggle('is-panel-open', open && !desktop.matches);
+    }
+
+    function updateDistance(r) {
+      const dist = distanceOf(r);
+      $('d-dist-row').hidden = !dist;
+      $('d-dist').textContent = dist ? `距你 ${dist}` : '';
+    }
+
+    function openDetail(id, opts = {}) {
       const r = byId.get(id);
       if (!r) return;
       state.place = id;
-      $('d-cat').textContent = r[3];
+      $('d-cat').textContent = [r[3], r[2]].filter(Boolean).join(' · ');
       $('d-name').textContent = r[1];
-      $('d-meta').textContent = [r[2], r[4], r[5] ? '★ ' + r[5] : '', r[8] ? '已歇業' : ''].filter(Boolean).join(' · ');
-      $('d-address').textContent = r[10] || '';
-      $('d-lists').textContent = r[9] ? '來源清單：' + r[9] : '';
+      $('d-meta').textContent = [r[4], r[5] ? '★ ' + r[5] : '', r[8] ? '已歇業' : ''].filter(Boolean).join(' · ');
+      $('d-address').textContent = r[10] || '未提供地址';
+      $('d-lists').textContent = r[9] || '未記錄';
+      $('d-lists-row').hidden = !r[9];
       $('d-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r[1] + ' ' + r[10]).trim());
+      updateDistance(r);
+      markSelected(id);
+      lastTrigger = list.querySelector(`[data-id="${id}"]`) || lastTrigger;
+      detailBody.scrollTop = 0;
+      setPanel(true);
       syncUrl();
-      detail.showModal();
+      if (opts.focus !== false) {
+        detail.focus({ preventScroll: true });
+        requestAnimationFrame(() => {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          detail.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        });
+      }
     }
 
-    function closeDetail() {
+    function closeDetail(opts = {}) {
+      if (!state.place) return;
       state.place = '';
+      setPanel(false);
+      markSelected('');
       syncUrl();
-      detail.close();
+      if (opts.restore !== false && lastTrigger) lastTrigger.focus({ preventScroll: true });
+    }
+
+    function findRow(id) {
+      return list.querySelector(`[data-id="${id}"]`);
+    }
+
+    function ensureRow(id) {
+      let guard = 0;
+      while (!findRow(id) && state.shown < filtered().length && guard++ < 40) render(false);
+      return findRow(id);
     }
 
     function setLocate(label) {
-      $('locate').textContent = label;
+      $('locate').lastChild.textContent = ' ' + label;
     }
 
     $('q').addEventListener('input', (e) => { state.q = e.target.value; render(true); });
@@ -234,26 +323,40 @@ const withCoord = places.filter((p) => p.lat != null).length;
       else render(true);
     });
     document.querySelectorAll('[data-group]').forEach((b) =>
-      b.addEventListener('click', () => { state.group = b.dataset.group; applyChip([...document.querySelectorAll('[data-group]')], state.group); render(true); }),
+      b.addEventListener('click', () => { state.group = b.dataset.group; setChips('group', state.group); render(true); }),
     );
     document.querySelectorAll('[data-county]').forEach((b) =>
-      b.addEventListener('click', () => { state.county = b.dataset.county; applyChip([...document.querySelectorAll('[data-county]')], state.county); render(true); }),
+      b.addEventListener('click', () => { state.county = b.dataset.county; setChips('county', state.county); render(true); }),
     );
     more.addEventListener('click', () => render(false));
     list.addEventListener('click', (e) => {
+      if (e.target.closest('[data-reset]')) {
+        state.q = ''; state.group = ''; state.county = ''; state.cat = '';
+        $('q').value = ''; $('cat').value = '';
+        setChips('group', ''); setChips('county', '');
+        render(true);
+        return;
+      }
       const btn = e.target.closest('[data-id]');
       if (btn) openDetail(btn.dataset.id);
     });
-    $('d-close').addEventListener('click', closeDetail);
+    $('d-close').addEventListener('click', () => closeDetail());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.place) closeDetail();
+    });
     $('d-copy').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(location.href);
-        $('d-copy').textContent = '已複製';
-        setTimeout(() => { $('d-copy').textContent = '複製連結'; }, 1500);
-      } catch {}
+        $('d-copy').textContent = '已複製連結';
+        $('copy-status').textContent = '地點連結已複製到剪貼簿';
+        setTimeout(() => { $('d-copy').textContent = '複製地點連結'; }, 1800);
+      } catch {
+        $('copy-status').textContent = '複製失敗，請手動複製網址';
+      }
     });
-    detail.addEventListener('click', (e) => { if (e.target === detail) closeDetail(); });
-    detail.addEventListener('close', () => { if (state.place) { state.place = ''; syncUrl(); } });
+    desktop.addEventListener('change', () => {
+      document.body.classList.toggle('is-panel-open', !!state.place && !desktop.matches);
+    });
 
     function locate() {
       if (!navigator.geolocation) { setLocate('此瀏覽器不支援定位'); return; }
@@ -264,6 +367,7 @@ const withCoord = places.filter((p) => p.lat != null).length;
           state.sort = 'distance';
           $('sort').value = 'distance';
           setLocate('已定位');
+          if (state.place && byId.has(state.place)) updateDistance(byId.get(state.place));
           render(true);
         },
         () => { setLocate('定位失敗，改用名稱'); state.sort = 'name'; $('sort').value = 'name'; render(true); },
@@ -279,24 +383,324 @@ const withCoord = places.filter((p) => p.lat != null).length;
         rows.forEach((r) => byId.set(r[0], r));
         readUrl();
         render(true);
-        if (state.place) openDetail(state.place);
+        if (state.place) {
+          ensureRow(state.place);
+          openDetail(state.place, { focus: false });
+        }
       })
       .catch(() => { summary.textContent = '資料載入失敗，請重新整理。'; });
   </script>
 
-  <style>
+  <style is:global>
+    .field {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0 0.75rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.125rem;
+      background: transparent;
+      color: inherit;
+      font-size: 1rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.375rem;
+      padding: 0 0.9rem;
+      border: 1px solid var(--color-line);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+    }
+    .pill:hover {
+      background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    }
     .chip {
-      padding: 0.35rem 0.75rem;
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0 0.75rem;
       border: 1px solid var(--color-line);
       border-radius: 9999px;
       font-size: 0.875rem;
       line-height: 1.25rem;
+      white-space: nowrap;
     }
-    .chip-sm { padding: 0.2rem 0.6rem; font-size: 0.8125rem; }
+    .chip-sm {
+      min-height: 2.125rem;
+      padding: 0 0.6rem;
+      font-size: 0.8125rem;
+    }
+    @media (pointer: coarse) {
+      .chip,
+      .chip-sm {
+        min-height: 2.5rem;
+      }
+    }
+    @media (max-width: 639.98px) {
+      .chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.25rem;
+      }
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+    }
     .chip[aria-pressed='true'] {
       background: var(--color-ink);
       color: var(--color-paper);
       border-color: var(--color-ink);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .row {
+      display: flex;
+      width: 100%;
+      min-height: 3.25rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+    .row:hover {
+      background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+    }
+    .row[aria-current='true'] {
+      background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+      box-shadow: inset 3px 0 0 var(--color-ink);
+    }
+    .row-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .row-name-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .row-name {
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row-meta {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.8125rem;
+      color: var(--color-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row-dist,
+    .row-rating {
+      flex-shrink: 0;
+      font-size: 0.8125rem;
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-closed {
+      flex-shrink: 0;
+      padding: 0.05rem 0.4rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.125rem;
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 2.5rem 1rem;
+      color: var(--color-muted);
+    }
+
+    .detail {
+      background: var(--color-card);
+      color: var(--color-ink);
+      pointer-events: auto;
+    }
+    .detail[aria-hidden='true'] {
+      pointer-events: none;
+    }
+    .detail-card {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      width: 24rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-line);
+      border-radius: 0.125rem;
+      overflow: hidden;
+    }
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .detail-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0 0.6rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.125rem;
+      font-size: 0.875rem;
+    }
+    .detail-close:hover {
+      background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    }
+    .detail-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--color-muted);
+    }
+    .detail-title {
+      margin-top: 0.15rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.25rem 1.35rem;
+    }
+    .detail-meta {
+      font-size: 0.875rem;
+      color: var(--color-muted);
+    }
+    .detail-facts {
+      margin-top: 1.1rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .detail-facts dt {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      margin-bottom: 0.2rem;
+    }
+    .detail-facts dd {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .detail-actions {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      border-radius: 0.125rem;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+    .btn-secondary {
+      border: 1px solid var(--color-line);
+    }
+    .btn-secondary:hover {
+      background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    }
+    .detail-back {
+      display: inline;
+    }
+    .detail-x {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr) 0rem;
+        transition: grid-template-columns 220ms cubic-bezier(0.22, 0.61, 0.36, 1), gap 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .layout.is-open {
+        grid-template-columns: minmax(0, 1fr) 24rem;
+        gap: 1.75rem;
+      }
+      .detail {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100dvh - 2rem);
+        overflow: hidden;
+      }
+      .detail-card {
+        height: auto;
+        max-height: calc(100dvh - 2rem);
+      }
+      .detail[aria-hidden='true'] .detail-card {
+        visibility: hidden;
+      }
+      .detail-close {
+        order: 2;
+        min-width: auto;
+        min-height: 2.375rem;
+      }
+      .detail-back {
+        display: none;
+      }
+      .detail-x {
+        display: inline;
+      }
+    }
+
+    @media (max-width: 1023.98px) {
+      .detail {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        height: 100dvh;
+        transform: translateX(100%);
+        transition: transform 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .detail.is-open {
+        transform: translateX(0);
+      }
+      .detail-card {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+      }
+      .detail-close {
+        order: -1;
+      }
+      .detail-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--color-card);
+        padding-top: max(0.85rem, env(safe-area-inset-top));
+      }
+      .detail-body {
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
     }
   </style>
 </BaseLayout>
