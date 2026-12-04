@@ -26,7 +26,7 @@ const withCoord = places.filter((p) => p.lat != null).length;
   <section class="mb-6">
     <p class="text-xs tracking-[0.3em] uppercase text-[var(--color-muted)] mb-2">TRAVEL JOURNAL</p>
     <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight">我的旅遊地圖</h1>
-    <p class="mt-3 text-[var(--color-muted)] max-w-xl">依商家類別與縣市瀏覽，用目前位置排距離，全部在同一頁完成。</p>
+    <p class="mt-3 text-[var(--color-muted)] max-w-xl">依商家類別與縣市瀏覽，用目前位置排出距離。</p>
     <div class="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
       <div><span class="font-serif text-2xl tabular-nums">{places.length}</span> <span class="text-[var(--color-muted)]">地點</span></div>
       <div><span class="font-serif text-2xl tabular-nums">{categories.length}</span> <span class="text-[var(--color-muted)]">類別</span></div>
@@ -107,10 +107,6 @@ const withCoord = places.filter((p) => p.lat != null).length;
             <div>
               <dt>地址</dt>
               <dd id="d-address"></dd>
-            </div>
-            <div id="d-lists-row" hidden>
-              <dt>來源清單</dt>
-              <dd id="d-lists"></dd>
             </div>
             <div id="d-dist-row" hidden>
               <dt>距離</dt>
@@ -274,8 +270,6 @@ const withCoord = places.filter((p) => p.lat != null).length;
       $('d-name').textContent = r[1];
       $('d-meta').textContent = [r[4], r[5] ? '★ ' + r[5] : '', r[8] ? '已歇業' : ''].filter(Boolean).join(' · ');
       $('d-address').textContent = r[10] || '未提供地址';
-      $('d-lists').textContent = r[9] || '未記錄';
-      $('d-lists-row').hidden = !r[9];
       $('d-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r[1] + ' ' + r[10]).trim());
       updateDistance(r);
       markSelected(id);
