@@ -303,7 +303,6 @@ async function main() {
     p.lat ?? 0,
     p.lng ?? 0,
     p.closed ? 1 : 0,
-    p.lists.join('、'),
     p.address,
   ]);
   await fs.mkdir(path.dirname(OUT_PUBLIC), { recursive: true });
