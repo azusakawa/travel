@@ -139,8 +139,9 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
 
           <div id="d-map-wrap" class="detail-map-wrap">
             <p class="detail-map-label">周邊地點</p>
+            <div id="d-map-legend" class="detail-map-legend" aria-hidden="true"></div>
             <div id="d-map" class="detail-map" role="region" aria-label="地點位置與清單中的周邊地點"></div>
-            <p class="detail-map-hint">圖中其他點是清單裡的地點，可拖曳地圖查看附近還有什麼。</p>
+            <p class="detail-map-hint">圖中其他點是清單裡的地點，顏色代表類別；可拖曳地圖查看附近還有什麼。</p>
           </div>
           <p id="d-map-note" class="detail-map-note" hidden>此地點沒有座標，無法顯示地圖。</p>
         </div>
@@ -381,6 +382,28 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
       font-size: 0.75rem;
       letter-spacing: 0.12em;
       color: var(--color-muted);
+    }
+    .detail-map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.7rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .detail-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .detail-map-legend i {
+      display: inline-block;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 9999px;
+    }
+    .detail-map-legend[hidden] {
+      display: none;
     }
     .detail-map {
       position: relative;

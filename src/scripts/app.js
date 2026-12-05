@@ -243,6 +243,26 @@ const markers = new Map();
 let mapThemeObserver = null;
 let mapUpdateTimer = 0;
 
+const GROUP_ORDER = ['美食', '景點', '購物', '住宿', '其他'];
+const GROUP_COLORS = {
+  light: { 美食: '#c2410c', 景點: '#0f766e', 購物: '#1d4ed8', 住宿: '#7e22ce', 其他: '#6b6256' },
+  dark: { 美食: '#fb923c', 景點: '#5eead4', 購物: '#93c5fd', 住宿: '#d8b4fe', 其他: '#cbbfae' },
+};
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+const groupColor = (group) => {
+  const palette = GROUP_COLORS[isDark() ? 'dark' : 'light'];
+  return palette[group] || palette['其他'];
+};
+
+function renderLegend(seen) {
+  const el = $('d-map-legend');
+  const items = GROUP_ORDER.filter((g) => seen.has(g));
+  el.innerHTML = items
+    .map((g) => `<span><i style="background:${groupColor(g)}"></i>${g}</span>`)
+    .join('');
+  el.hidden = !items.length;
+}
+
 async function ensureMap() {
   if (map) return;
   const mod = await import('leaflet');
@@ -271,19 +291,22 @@ function updateMap() {
   if (!map) return;
   markerLayer.clearLayers();
   markers.clear();
-  const ink = getComputedStyle(document.body).color;
+  const seen = new Set();
   for (const r of filtered()) {
     if (!r[6] || !r[7]) continue;
+    const group = GROUP_ORDER.includes(r[3]) ? r[3] : '其他';
     const m = L.circleMarker([r[6], r[7]], {
       radius: 6,
       weight: 0,
-      fillColor: ink,
-      fillOpacity: 0.5,
+      fillColor: groupColor(group),
+      fillOpacity: 0.9,
     }).addTo(markerLayer);
     m.on('click', () => openDetail(r[0], { fromMap: true, focus: false }));
     markers.set(r[0], m);
+    seen.add(group);
   }
   syncMarkerSelection(state.place);
+  renderLegend(seen);
 }
 
 function baseRadius() {
@@ -293,9 +316,10 @@ function baseRadius() {
 
 function syncMarkerSelection(id) {
   const r = baseRadius();
+  const ring = getComputedStyle(document.body).color;
   for (const [key, m] of markers) {
     const on = key === id;
-    m.setStyle({ radius: on ? r + 3 : r, weight: on ? 2 : 0, fillOpacity: on ? 1 : 0.5 });
+    m.setStyle({ radius: on ? r + 3 : r, weight: on ? 3 : 0, color: ring, fillOpacity: on ? 1 : 0.9 });
     if (on) m.bringToFront();
   }
 }
