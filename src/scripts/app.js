@@ -195,8 +195,8 @@ function openDetail(id, opts = {}) {
     ensureMap().then(() => {
       clearTimeout(mapUpdateTimer);
       map.invalidateSize();
-      updateMap();
       centerOn(r, { keepZoom: !!opts.fromMap });
+      updateMap();
       drawUser();
     });
   }
@@ -240,34 +240,218 @@ let map = null;
 let markerLayer = null;
 let userLayer = null;
 const markers = new Map();
-let mapThemeObserver = null;
+let mapMoveTimer = 0;
 let mapUpdateTimer = 0;
 
-const GROUP_ORDER = ['美食', '景點', '購物', '住宿', '其他'];
-const GROUP_COLORS = {
-  light: { 美食: '#c2410c', 景點: '#0f766e', 購物: '#1d4ed8', 住宿: '#7e22ce', 其他: '#6b6256' },
-  dark: { 美食: '#fb923c', 景點: '#5eead4', 購物: '#93c5fd', 住宿: '#d8b4fe', 其他: '#cbbfae' },
-};
-const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
-const groupColor = (group) => {
-  const palette = GROUP_COLORS[isDark() ? 'dark' : 'light'];
-  return palette[group] || palette['其他'];
+/* 類別 → emoji；順序即優先序，先比對完整類別字樣，再退回大類 */
+const EMOJI_RULES = [
+  [/超級市場|超市/, '🛒'],
+  [/動物收容/, '🐾'],
+  [/貓咪?咖啡|貓咖啡/, '🐱'],
+  [/狗兒?咖啡|狗咖啡/, '🐶'],
+  [/動物咖啡/, '🐾'],
+  [/漫畫咖啡/, '📖'],
+  [/咖啡|カフェ|喫茶/, '☕'],
+  [/珍珠奶茶|奶茶/, '🧋'],
+  [/果汁/, '🧃'],
+  [/冰沙/, '🥤'],
+  [/飲料|無酒精/, '🥤'],
+  [/冰淇淋|冰品|冰店/, '🍦'],
+  [/冬甩|甜甜圈/, '🍩'],
+  [/班戟|鬆餅/, '🥞'],
+  [/麵包圈/, '🥯'],
+  [/三文治|三明治/, '🥪'],
+  [/麵包|烘焙|吐司/, '🥐'],
+  [/曲奇|餅乾/, '🍪'],
+  [/糖果|和菓子/, '🍬'],
+  [/中式糕餅|月餅|糕餅|餅店/, '🥮'],
+  [/甜品|甜點|蛋糕|甜/, '🍰'],
+  [/漢堡/, '🍔'],
+  [/披薩|薄餅|比薩/, '🍕'],
+  [/拉麵/, '🍜'],
+  [/意大利麵|義大利麵|意大利|義式/, '🍝'],
+  [/冷麵|涼麵|蕎麥|烏龍/, '🍜'],
+  [/壽司|海鮮丼|丼|鰻魚|魚料理/, '🍣'],
+  [/日本料理|日式料理/, '🍣'],
+  [/咖哩|咖喱/, '🍛'],
+  [/火鍋|涮涮|壽喜燒|關東煮/, '🍲'],
+  [/炸雞|雞肉料理/, '🍗'],
+  [/炸豬扒|炸豬排/, '🍱'],
+  [/中東|土耳其|沙威瑪/, '🥙'],
+  [/墨西哥/, '🌮'],
+  [/燒肉|燒烤|烤肉|串燒|串炸|烤雞串|鐵板燒/, '🍖'],
+  [/餃子|餃|包點|小籠|湯包|餡餅/, '🥟'],
+  [/粥|湯品|湯羹|湯圓|湯/, '🥣'],
+  [/便當|飯盒|定食|熟食|自助餐|食堂/, '🍱'],
+  [/牛丼|米食/, '🍚'],
+  [/生蠔|蠔/, '🦪'],
+  [/市場|街市/, '🧺'],
+  [/海鮮|蝦|蟹/, '🦐'],
+  [/素食|健康食品|輕食|沙拉|豆腐/, '🥗'],
+  [/越南|越式/, '🍜'],
+  [/韓國|韓式|한식/, '🍲'],
+  [/泰國|泰式|東南亞|馬來西亞|印度|亞洲|泛亞|多國|Fusion|南洋|ภัตตาคาร/, '🍛'],
+  [/酒吧|雞尾酒|啤酒|餐酒館/, '🍸'],
+  [/居酒屋/, '🏮'],
+  [/港式茶餐廳|茶餐廳/, '🥟'],
+  [/茶藝|茶館|茶葉|茶批發|茶/, '🍵'],
+  [/夜市/, '🏮'],
+  [/小吃|攤/, '🥟'],
+  [/早餐|早午餐/, '🍳'],
+  [/快餐/, '🍟'],
+  [/麵/, '🍜'],
+  [/四川|麻辣|川菜/, '🌶️'],
+  [/台菜|中菜|中式|客家|粵菜|酒樓|蘇菜|浙菜|江蘇|浙江/, '🥢'],
+  [/法國|法式/, '🥐'],
+  [/美式/, '🍔'],
+  [/外燴|食品供應|食品製造|食品生產|食品批發/, '🏭'],
+  [/溫泉/, '♨️'],
+  [/日式西餐廳/, '🍽️'],
+  [/日本|日式/, '🍣'],
+  [/旅遊景點|景點/, '📷'],
+  [/港口|碼頭|渡輪/, '⚓'],
+  [/行山|健行|步道|하이킹/, '🥾'],
+  [/燈塔/, '🗼'],
+  [/沙灘|海灘|海濱|海岸/, '🏖️'],
+  [/島嶼|島|湖泊/, '🏝️'],
+  [/水庫|池塘/, '🌊'],
+  [/沙丘/, '🏜️'],
+  [/山峰|山|懸崖|岩層|峭壁|岩/, '⛰️'],
+  [/橋/, '🌉'],
+  [/隧道/, '🚇'],
+  [/教堂|教會/, '⛪'],
+  [/寺|廟|宗教|道觀|神社|祠堂/, '⛩️'],
+  [/博物館|美術館|文物館/, '🏛️'],
+  [/科學館|科學教育/, '🔬'],
+  [/藝術中心|藝術工作室|現代中心/, '🎨'],
+  [/文化中心|表演|歌劇|劇院|展演|音樂廳/, '🎭'],
+  [/觀景|展望|夜景/, '🌅'],
+  [/遊客中心|旅客中心|旅遊服務|服務中心/, 'ℹ️'],
+  [/動物園|野生動物|水族館|動物/, '🦁'],
+  [/遊樂|主題公園|樂園|機動遊戲/, '🎡'],
+  [/遊戲機/, '🕹️'],
+  [/游泳池|游泳/, '🏊'],
+  [/浮潛|潛水/, '🤿'],
+  [/高爾夫|球場/, '⛳'],
+  [/農場|牧場|有機農/, '🚜'],
+  [/植物園|自然保護|森林|生態|國家公園/, '🌲'],
+  [/公園|花園|草地|綠地/, '🌳'],
+  [/果園/, '🍎'],
+  [/觀光鐵路/, '🚂'],
+  [/火車站|車站|鐵路|火車/, '🚉'],
+  [/公車|巴士/, '🚏'],
+  [/機場/, '✈️'],
+  [/圖書館/, '📚'],
+  [/地標|紀念碑/, '🗿'],
+  [/歷史建築|古蹟|遺址|文化遺產|歷史重演|部落總部/, '🏛️'],
+  [/百貨|商場|購物中心/, '🏬'],
+  [/便利商店|便利店/, '🏪'],
+  [/書店|文具/, '📚'],
+  [/服裝|服飾|時裝|復古/, '👗'],
+  [/鞋/, '👟'],
+  [/眼鏡/, '👓'],
+  [/珠寶|首飾|鑽石/, '💎'],
+  [/精品|手袋|皮件/, '👜'],
+  [/玩具|公仔/, '🧸'],
+  [/花店|花市/, '💐'],
+  [/香水|美妝|化妝|護膚/, '🧴'],
+  [/相機|攝影/, '📷'],
+  [/家品|寢具|傢俬|家具/, '🛋️'],
+  [/寵物/, '🐾'],
+  [/紀念品|禮品|伴手禮/, '🎁'],
+  [/雜貨/, '🧺'],
+  [/古董|收藏|陶器/, '🏺'],
+  [/加工肉品|肉品/, '🥓'],
+  [/米店/, '🌾'],
+  [/食品/, '🥫'],
+  [/民宿|農莊住宿/, '🏡'],
+  [/營地|露營/, '🏕️'],
+  [/飯店|酒店|旅館|住宿|青年旅館|公寓|度假|渡假/, '🏨'],
+  [/醫院|診所|醫療|藥局|藥房|醫生|醫師/, '🩺'],
+  [/學校|大學|學院|教育|小學|中學/, '🎓'],
+  [/銀行|郵局|公所|政府|註冊處/, '🏦'],
+  [/住宅|社區|部落/, '🏘️'],
+  [/休息站/, '🚗'],
+  [/停車/, '🅿️'],
+  [/充電/, '🔌'],
+  [/加油站/, '⛽'],
+  [/按摩|水療|SPA|整體/, '💆'],
+  [/健身|運動中心/, '🏋️'],
+  [/髮型|美容|理髮/, '💇'],
+  [/旅行社/, '✈️'],
+  [/婚禮/, '💒'],
+  [/網吧/, '🖥️'],
+  [/租賃|租借/, '🔑'],
+  [/牧牛|乳牛|鮮乳/, '🐄'],
+  [/養殖|魚場/, '🐟'],
+  [/醬油|蒸餾|酒廠/, '🍶'],
+  [/消防/, '🚒'],
+  [/釣蝦|釣魚/, '🎣'],
+  [/賽車|卡丁/, '🏎️'],
+  [/馬術|馬場|馬棚/, '🐎'],
+];
+
+/* 類別太籠統（例如「餐廳」）時，用店名再猜一次 */
+const NAME_RULES = [
+  [/漢堡/, '🍔'],
+  [/披薩|比薩/, '🍕'],
+  [/拉麵/, '🍜'],
+  [/烏龍|蕎麥/, '🍜'],
+  [/義大利麵|義麵|pasta/i, '🍝'],
+  [/壽司|丼|生魚片|刺身/, '🍣'],
+  [/咖哩|咖喱/, '🍛'],
+  [/火鍋|涮涮|壽喜燒/, '🍲'],
+  [/燒肉|燒烤|烤肉|串燒/, '🍖'],
+  [/牛排|和牛/, '🥩'],
+  [/水餃|餃子|鍋貼|小籠/, '🥟'],
+  [/粥/, '🥣'],
+  [/牛肉麵|麵線|麵/, '🍜'],
+  [/海鮮|蝦|蟹|魚/, '🦐'],
+  [/炸雞/, '🍗'],
+  [/素食|蔬食|沙拉/, '🥗'],
+  [/便當|定食|丼飯/, '🍱'],
+  [/甜點|蛋糕|塔|派|布丁/, '🍰'],
+  [/咖啡/, '☕'],
+  [/奶茶/, '🧋'],
+  [/茶/, '🍵'],
+  [/霜淇淋/, '🍦'],
+  [/早餐|蛋餅|吐司|早午餐/, '🍳'],
+  [/麵包|烘焙/, '🥐'],
+  [/酒吧|酒館|餐酒/, '🍸'],
+];
+
+const GROUP_EMOJI = { 美食: '🍽️', 景點: '📍', 購物: '🛍️', 住宿: '🏨', 其他: '📌' };
+
+function pickEmoji(r) {
+  const cat = r[2] || '';
+  for (const [re, emoji] of EMOJI_RULES) if (re.test(cat)) return emoji;
+  if (r[3] === '美食') {
+    const name = r[1] || '';
+    for (const [re, emoji] of NAME_RULES) if (re.test(name)) return emoji;
+  }
+  return GROUP_EMOJI[r[3]] || GROUP_EMOJI['其他'];
+}
+
+const zoomTier = () => {
+  const z = map ? map.getZoom() : 15;
+  return z >= 13 ? 'hi' : z >= 10 ? 'mid' : 'low';
 };
 
-function renderLegend(seen) {
-  const el = $('d-map-legend');
-  const items = GROUP_ORDER.filter((g) => seen.has(g));
-  el.innerHTML = items
-    .map((g) => `<span><i style="background:${groupColor(g)}"></i>${g}</span>`)
-    .join('');
-  el.hidden = !items.length;
+function emojiIcon(emoji) {
+  return L.divIcon({
+    className: 'mk',
+    html: `<span aria-hidden="true">${emoji}</span>`,
+    iconSize: [1, 1],
+    iconAnchor: [0, 0],
+  });
 }
 
 async function ensureMap() {
   if (map) return;
   const mod = await import('leaflet');
+  if (map) return;
   L = mod.default;
-  map = L.map(mapEl, { preferCanvas: true, minZoom: 3 }).setView([23.7, 120.96], 8);
+  map = L.map(mapEl, { minZoom: 3 }).setView([23.7, 120.96], 8);
   markerLayer = L.layerGroup().addTo(map);
   userLayer = L.layerGroup().addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -275,9 +459,14 @@ async function ensureMap() {
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
-  mapThemeObserver = new MutationObserver(() => updateMap());
-  mapThemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  map.on('zoomend', () => syncMarkerSelection(state.place));
+  mapEl.dataset.z = zoomTier();
+  const refresh = () => {
+    mapEl.dataset.z = zoomTier();
+    clearTimeout(mapMoveTimer);
+    mapMoveTimer = setTimeout(updateMap, 90);
+  };
+  map.on('zoomend', refresh);
+  map.on('moveend', refresh);
   window.__travelMap = map;
 }
 
@@ -287,40 +476,58 @@ function centerOn(r, opts = {}) {
   map.setView([r[6], r[7]], z, { animate: false });
 }
 
-function updateMap() {
-  if (!map) return;
-  markerLayer.clearLayers();
-  markers.clear();
-  const seen = new Set();
-  for (const r of filtered()) {
-    if (!r[6] || !r[7]) continue;
-    const group = GROUP_ORDER.includes(r[3]) ? r[3] : '其他';
-    const m = L.circleMarker([r[6], r[7]], {
-      radius: 6,
-      weight: 0,
-      fillColor: groupColor(group),
-      fillOpacity: 0.9,
-    }).addTo(markerLayer);
-    m.on('click', () => openDetail(r[0], { fromMap: true, focus: false }));
-    markers.set(r[0], m);
-    seen.add(group);
-  }
-  syncMarkerSelection(state.place);
-  renderLegend(seen);
+function addMarker(r) {
+  const m = L.marker([r[6], r[7]], {
+    icon: emojiIcon(pickEmoji(r)),
+    title: r[1],
+    keyboard: false,
+    riseOnHover: true,
+  }).addTo(markerLayer);
+  m.on('click', () => openDetail(r[0], { fromMap: true, focus: false }));
+  markers.set(r[0], m);
 }
 
-function baseRadius() {
-  const z = map ? map.getZoom() : 7;
-  return z >= 12 ? 7 : z >= 10 ? 5.5 : z >= 8 ? 4 : 2.5;
+/* 只畫出目前視窗附近的地點，避免上百個 emoji 同時擠在 DOM 裡 */
+const MAX_MARKERS = 400;
+
+function updateMap() {
+  if (!map) return;
+  clearTimeout(mapMoveTimer);
+  markerLayer.clearLayers();
+  markers.clear();
+  const bounds = map.getBounds().pad(0.2);
+  const candidates = [];
+  for (const r of filtered()) {
+    if (!r[6] || !r[7]) continue;
+    if (bounds.contains([r[6], r[7]])) candidates.push(r);
+  }
+  let shown = candidates;
+  if (candidates.length > MAX_MARKERS) {
+    const cell = 16;
+    const seen = new Set();
+    shown = [];
+    for (const r of candidates) {
+      if (shown.length >= MAX_MARKERS) break;
+      const pt = map.latLngToContainerPoint([r[6], r[7]]);
+      const key = `${Math.floor(pt.x / cell)}:${Math.floor(pt.y / cell)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      shown.push(r);
+    }
+  }
+  for (const r of shown) addMarker(r);
+  if (state.place && !markers.has(state.place)) {
+    const sel = byId.get(state.place);
+    if (sel && sel[6] && sel[7]) addMarker(sel);
+  }
+  syncMarkerSelection(state.place);
 }
 
 function syncMarkerSelection(id) {
-  const r = baseRadius();
-  const ring = getComputedStyle(document.body).color;
   for (const [key, m] of markers) {
-    const on = key === id;
-    m.setStyle({ radius: on ? r + 3 : r, weight: on ? 3 : 0, color: ring, fillOpacity: on ? 1 : 0.9 });
-    if (on) m.bringToFront();
+    const el = m.getElement();
+    if (el) el.classList.toggle('is-sel', key === id);
+    m.setZIndexOffset(key === id ? 1000 : 0);
   }
 }
 

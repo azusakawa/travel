@@ -139,9 +139,8 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
 
           <div id="d-map-wrap" class="detail-map-wrap">
             <p class="detail-map-label">周邊地點</p>
-            <div id="d-map-legend" class="detail-map-legend" aria-hidden="true"></div>
             <div id="d-map" class="detail-map" role="region" aria-label="地點位置與清單中的周邊地點"></div>
-            <p class="detail-map-hint">圖中其他點是清單裡的地點，顏色代表類別；可拖曳地圖查看附近還有什麼。</p>
+            <p class="detail-map-hint">圖中其他點是清單裡的地點，圖示代表類別；可拖曳地圖查看附近還有什麼。</p>
           </div>
           <p id="d-map-note" class="detail-map-note" hidden>此地點沒有座標，無法顯示地圖。</p>
         </div>
@@ -383,28 +382,6 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
       letter-spacing: 0.12em;
       color: var(--color-muted);
     }
-    .detail-map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem 0.7rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-    .detail-map-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    .detail-map-legend i {
-      display: inline-block;
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 9999px;
-    }
-    .detail-map-legend[hidden] {
-      display: none;
-    }
     .detail-map {
       position: relative;
       z-index: 0;
@@ -420,6 +397,49 @@ const withCoord = places.filter((p) => p.lat != null && p.lng != null).length;
       font-size: 0.75rem;
       line-height: 1.5;
       color: var(--color-muted);
+    }
+    .mk {
+      border: 0;
+      background: none;
+    }
+    .mk > span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      font-size: 1.1rem;
+      line-height: 1;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+      transition: transform 120ms ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .detail-map[data-z='mid'] .mk > span {
+      width: 1.55rem;
+      height: 1.55rem;
+      font-size: 1rem;
+    }
+    .detail-map[data-z='low'] .mk > span {
+      width: 1.45rem;
+      height: 1.45rem;
+      font-size: 0.9rem;
+    }
+    .mk.is-sel > span {
+      transform: translate(-50%, -50%) scale(1.45);
+      z-index: 2;
+    }
+    .mk.is-sel > span::after {
+      content: '';
+      position: absolute;
+      inset: 0.1rem;
+      border: 2px solid var(--color-ink);
+      border-radius: 9999px;
+      box-shadow: 0 0 0 2px var(--color-card);
+      pointer-events: none;
     }
     .btn-primary,
     .btn-secondary {
